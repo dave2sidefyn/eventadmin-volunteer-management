@@ -320,6 +320,10 @@ function eventadmin_plugin_register_settings(): void
         'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
     ]);
 
+    register_setting('eventadmin_plugin_settings_display', 'eventadmin_show_credit', [
+        'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
+    ]);
+
     register_setting('eventadmin_plugin_settings_general', 'eventadmin_unassign_limit_hours', [
         'sanitize_callback' => 'absint',
     ]);
@@ -753,6 +757,18 @@ function eventadmin_plugin_register_settings(): void
             }
 
             echo '<p class="description">' . esc_html__('Choose which filter controls appear on the volunteer shift selector.', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-display',
+        'eventadmin_display_shift_selector'
+    );
+
+    add_settings_field(
+        'eventadmin_show_credit',
+        esc_html__('Help other events find EventAdmin', 'eventadmin-volunteer-management'),
+        static function () {
+            echo '<label><input type="checkbox" name="eventadmin_show_credit" value="1" ' . checked(1, get_option('eventadmin_show_credit', 0), false) . '> ';
+            echo esc_html__('Show a small "Volunteer scheduling with EventAdmin" note', 'eventadmin-volunteer-management') . '</label>';
+            echo '<p class="description">' . esc_html__('Adds one discreet line with a link to the plugin page under the shift list, the open positions and the sign-up form. Off by default. It helps other events and associations discover the free plugin.', 'eventadmin-volunteer-management') . '</p>';
         },
         'eventadmin-settings-display',
         'eventadmin_display_shift_selector'

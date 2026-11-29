@@ -66,10 +66,6 @@ msgstr "Doner"
 msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s er her!"
 
-#: eventadmin-volunteer-management.php:278
-msgid "Ready for WordPress 7.2: with \"Allow API access\" on, AI assistants can now find and use EventAdmin directly through WordPress (Abilities API, WordPress 6.9 and later)."
-msgstr "Klar for WordPress 7.2: Med «Tillat API-tilgang» slått på kan KI-assistenter nå finne og bruke EventAdmin direkte via WordPress (Abilities API, WordPress 6.9 og nyere)."
-
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
 msgstr "Lukk"
@@ -5441,6 +5437,135 @@ msgstr "Send e-post til arrangøren når en frivillig melder seg på"
 #: includes/admin/settings.php:1031
 msgid "Email the organizer when a volunteer cancels"
 msgstr "Send e-post til arrangøren når en frivillig melder seg av"
+
+#: eventadmin-volunteer-management.php
+msgid "New: help other events find EventAdmin with an optional \"Volunteer scheduling with EventAdmin\" note under your shift list. It stays off until you switch it on under Settings → Display."
+msgstr "Nytt: Hjelp andre arrangementer med å finne EventAdmin med en valgfri merknad «Frivilligplanlegging med EventAdmin» under vaktlisten din. Den er av til du slår den på under Innstillinger → Visning."
+
+#: eventadmin-volunteer-management.php
+msgid "Tell us about your event"
+msgstr "Fortell oss om arrangementet ditt"
+
+#: eventadmin-volunteer-management.php
+msgid "Our event with EventAdmin"
+msgstr "Arrangementet vårt med EventAdmin"
+
+#: eventadmin-volunteer-management.php
+msgid ""
+"Hi David,\n"
+"\n"
+"Our event / association:\n"
+"Website:\n"
+"What we use EventAdmin for:\n"
+"What would make it even better:\n"
+msgstr ""
+"Hei David,\n"
+"\n"
+"Arrangementet / foreningen vår:\n"
+"Nettsted:\n"
+"Hva vi bruker EventAdmin til:\n"
+"Hva som ville gjort det enda bedre:\n"
+
+#. translators: %s is a link with the plugin name "EventAdmin".
+#: includes/helpers.php
+msgid "Volunteer scheduling with %s"
+msgstr "Frivilligplanlegging med %s"
+
+#: includes/admin/settings.php
+msgid "Help other events find EventAdmin"
+msgstr "Hjelp andre arrangementer med å finne EventAdmin"
+
+#: includes/admin/settings.php
+msgid "Show a small \"Volunteer scheduling with EventAdmin\" note"
+msgstr "Vis en liten merknad «Frivilligplanlegging med EventAdmin»"
+
+#: includes/admin/settings.php
+msgid "Adds one discreet line with a link to the plugin page under the shift list, the open positions and the sign-up form. Off by default. It helps other events and associations discover the free plugin."
+msgstr "Legger til én diskret linje med lenke til utvidelsessiden under vaktlisten, de ledige plassene og påmeldingsskjemaet. Av som standard. Det hjelper andre arrangementer og foreninger å oppdage den gratis utvidelsen."
+
+#: includes/admin/deactivation-feedback.php
+msgid "I was just trying it out"
+msgstr "Jeg prøvde det bare ut"
+
+#: includes/admin/deactivation-feedback.php
+msgid "A feature I need is missing"
+msgstr "Det mangler en funksjon jeg trenger"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which feature would you need?"
+msgstr "Hvilken funksjon trenger du?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "It is too complicated"
+msgstr "Det er for komplisert"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What was hard to use?"
+msgstr "Hva var vanskelig å bruke?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Something is not working"
+msgstr "Noe fungerer ikke"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What happened?"
+msgstr "Hva skjedde?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "I am switching to another tool"
+msgstr "Jeg bytter til et annet verktøy"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which tool?"
+msgstr "Hvilket verktøy?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Our event is over, we only need it again next time"
+msgstr "Arrangementet vårt er over, vi trenger det først neste gang"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Good to know: your shifts, volunteers and settings stay saved while the plugin is deactivated."
+msgstr "Greit å vite: vaktene, de frivillige og innstillingene dine blir lagret mens utvidelsen er deaktivert."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Other reason"
+msgstr "Annen grunn"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Quick question before you go"
+msgstr "Et kjapt spørsmål før du går"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Why are you deactivating EventAdmin? Your answer helps me make it better for every event. It is optional, you can skip it."
+msgstr "Hvorfor deaktiverer du EventAdmin? Svaret ditt hjelper meg å gjøre det bedre for alle arrangementer. Det er frivillig, du kan hoppe over det."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Reason for deactivating"
+msgstr "Grunn til deaktivering"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Anything else you would like to tell me? (optional)"
+msgstr "Er det noe annet du vil fortelle meg? (valgfritt)"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Yes, David (the developer) may contact me to look at what EventAdmin still needs."
+msgstr "Ja, David (utvikleren) kan kontakte meg for å se på hva EventAdmin fortsatt trenger."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Your email address"
+msgstr "E-postadressen din"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Only sent if you press \"Send & deactivate\": your answer, the plugin version and the site language, by email to the developer. Your website address and email address are only included if you tick the box above."
+msgstr "Sendes bare hvis du trykker på «Send og deaktiver»: svaret ditt, utvidelsesversjonen og språket på nettstedet, på e-post til utvikleren. Nettstedsadressen og e-postadressen din tas bare med hvis du krysser av i boksen over."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Skip & deactivate"
+msgstr "Hopp over og deaktiver"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Send & deactivate"
+msgstr "Send og deaktiver"
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "

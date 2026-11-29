@@ -27,7 +27,7 @@ This is a traditional WordPress plugin. To develop:
 - **Taxonomy:** `eventadmin_shift_category` – hierarchical departments with color term meta (`term_color`)
 - **Shift meta keys:** `shift_start`, `shift_end`, `max_volunteers`, `assigned_user_{USER_ID}` (one entry per assigned volunteer)
 - **User meta keys:** `eventadmin_phone`, `magic_login_token`, `magic_login_expire`, `eventadmin_password_set` (volunteer chose their own password — accounts otherwise only hold a random one), `eventadmin_password_prompt_dismissed`, `eventadmin_department` (department term ID, one entry per linked department — admin-assigned via user-edit.php or self-subscribed via `[eventadmin_profile]`; used to target department-specific announcements independent of shift history), `eventadmin_shift_access_department` (department term ID, one entry per department the volunteer may sign up in — admin-only via the Volunteers page "Edit departments" modal, deliberately separate from `eventadmin_department` so a volunteer can't widen their access by ticking a notification box; only enforced while `eventadmin_restrict_shifts_to_departments` is on)
-- **Plugin options:** prefixed `eventadmin_*` (limits, notification templates, sender config)
+- **Plugin options:** prefixed `eventadmin_*` (limits, notification templates, sender config). `eventadmin_show_credit` (Settings → Display, default 0 — wordpress.org requires credit links to be opt-in) adds a "Volunteer scheduling with EventAdmin" line via `eventadmin_credit_html()` under the shift selector, open positions and sign-up form, once per page
 
 No custom database tables – everything uses WP post meta, user meta, and options.
 
@@ -51,6 +51,7 @@ No custom database tables – everything uses WP post meta, user meta, and optio
 | `admin/shift-metaboxes.php` | Custom metaboxes on shift edit screen (start/end datetime, max volunteers) |
 | `admin/quick-edit.php` | Inline quick-edit for shifts in post list |
 | `admin/import.php` | Demo data import and bulk delete tools |
+| `admin/deactivation-feedback.php` | Optional survey when clicking "Deactivate" on the Plugins screen (3.14.0): native `<dialog>` with reasons, detail field, free text and a "David may contact me" box (email field only then). Never blocks deactivation (Skip, 4 s timeout, bulk deactivation untouched). Only "Send & deactivate" sends one plain-text `wp_mail()` to `EVENTADMIN_FEEDBACK_EMAIL` (dave@sidefyn.ch): reason, text, plugin version, site language; website + email only with consent. Markup on `admin_footer` (not `admin_footer-plugins.php`, which runs after the footer scripts). Filter `eventadmin_deactivation_feedback_enabled`. The update notice's "Tell us about your event" is a `mailto:` to the same address (`eventadmin_tell_us_mailto()`) |
 | `rest-api.php` | WP REST API (`/wp-json/eventadmin/v1/`) for shifts and dashboard data — for MCP/external integrations |
 | `abilities.php` | WordPress Abilities API (WP 6.9+, 3.13.0): the eight REST operations as abilities `eventadmin/list-shifts`, `get-shift`, `create-shift`, `get-dashboard`, `list-departments`, `notify-shift-volunteers`, `get-settings`, `get-documentation` (category `eventadmin`). Thin wrappers that call the `eventadmin_rest_*()` callbacks with a `WP_REST_Request`, so behaviour never drifts; same `eventadmin_enable_rest_api` switch and permission callbacks. Only uses arguments available since 6.9 (`permission_callback`, not 7.2's `required_capabilities`, which older versions reject); meta `show_in_rest`/`public`/`mcp.public` true. An input schema without required fields needs `'default' => []`, or a call with no input fails validation |
 
@@ -109,4 +110,5 @@ All AJAX actions use WP nonce verification and are registered in `shiftselector.
 - CSS files in `assets/css/` correspond 1:1 to their PHP counterparts
 
 ### Internationalization
+Regional locales without their own bundled file (fr_CH, fr_CA, nl_BE, de_LU, …) fall back to the bundled main file of their language (`load_textdomain_mofile` filter in the main plugin file) instead of a possibly incomplete wordpress.org language pack.
 All strings use `__()` / `esc_html__()` with the text domain. The `.pot` template is at `languages/eventadmin-volunteer-management.pot`.

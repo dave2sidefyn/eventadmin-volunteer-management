@@ -67,10 +67,6 @@ msgstr "Doneren"
 msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s is er!"
 
-#: eventadmin-volunteer-management.php:278
-msgid "Ready for WordPress 7.2: with \"Allow API access\" on, AI assistants can now find and use EventAdmin directly through WordPress (Abilities API, WordPress 6.9 and later)."
-msgstr "Klaar voor WordPress 7.2: met \"API-toegang toestaan\" aan kunnen AI-assistenten EventAdmin nu rechtstreeks via WordPress vinden en gebruiken (Abilities API, WordPress 6.9 en hoger)."
-
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
 msgstr "Sluiten"
@@ -5495,6 +5491,135 @@ msgstr "De organisator e-mailen wanneer een vrijwilliger zich aanmeldt"
 #: includes/admin/settings.php:1031
 msgid "Email the organizer when a volunteer cancels"
 msgstr "De organisator e-mailen wanneer een vrijwilliger afzegt"
+
+#: eventadmin-volunteer-management.php
+msgid "New: help other events find EventAdmin with an optional \"Volunteer scheduling with EventAdmin\" note under your shift list. It stays off until you switch it on under Settings → Display."
+msgstr "Nieuw: help andere evenementen EventAdmin te vinden met een optionele vermelding \"Vrijwilligersplanning met EventAdmin\" onder je dienstenlijst. Die blijft uit tot je hem aanzet onder Instellingen → Weergave."
+
+#: eventadmin-volunteer-management.php
+msgid "Tell us about your event"
+msgstr "Vertel ons over je evenement"
+
+#: eventadmin-volunteer-management.php
+msgid "Our event with EventAdmin"
+msgstr "Ons evenement met EventAdmin"
+
+#: eventadmin-volunteer-management.php
+msgid ""
+"Hi David,\n"
+"\n"
+"Our event / association:\n"
+"Website:\n"
+"What we use EventAdmin for:\n"
+"What would make it even better:\n"
+msgstr ""
+"Hoi David,\n"
+"\n"
+"Ons evenement / onze vereniging:\n"
+"Website:\n"
+"Waarvoor we EventAdmin gebruiken:\n"
+"Wat het nog beter zou maken:\n"
+
+#. translators: %s is a link with the plugin name "EventAdmin".
+#: includes/helpers.php
+msgid "Volunteer scheduling with %s"
+msgstr "Vrijwilligersplanning met %s"
+
+#: includes/admin/settings.php
+msgid "Help other events find EventAdmin"
+msgstr "Andere evenementen helpen EventAdmin te vinden"
+
+#: includes/admin/settings.php
+msgid "Show a small \"Volunteer scheduling with EventAdmin\" note"
+msgstr "Een kleine vermelding \"Vrijwilligersplanning met EventAdmin\" tonen"
+
+#: includes/admin/settings.php
+msgid "Adds one discreet line with a link to the plugin page under the shift list, the open positions and the sign-up form. Off by default. It helps other events and associations discover the free plugin."
+msgstr "Voegt onder de dienstenlijst, de openstaande plekken en het aanmeldformulier één onopvallende regel toe met een link naar de pluginpagina. Standaard uit. Zo ontdekken andere evenementen en verenigingen de gratis plugin."
+
+#: includes/admin/deactivation-feedback.php
+msgid "I was just trying it out"
+msgstr "Ik was het alleen aan het uitproberen"
+
+#: includes/admin/deactivation-feedback.php
+msgid "A feature I need is missing"
+msgstr "Er ontbreekt een functie die ik nodig heb"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which feature would you need?"
+msgstr "Welke functie zou je nodig hebben?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "It is too complicated"
+msgstr "Het is te ingewikkeld"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What was hard to use?"
+msgstr "Wat was lastig in gebruik?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Something is not working"
+msgstr "Er werkt iets niet"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What happened?"
+msgstr "Wat is er gebeurd?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "I am switching to another tool"
+msgstr "Ik stap over op een andere tool"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which tool?"
+msgstr "Welke tool?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Our event is over, we only need it again next time"
+msgstr "Ons evenement is voorbij, we hebben het pas de volgende keer weer nodig"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Good to know: your shifts, volunteers and settings stay saved while the plugin is deactivated."
+msgstr "Goed om te weten: je diensten, volunteers en instellingen blijven bewaard zolang de plugin gedeactiveerd is."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Other reason"
+msgstr "Andere reden"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Quick question before you go"
+msgstr "Even een vraag voordat je gaat"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Why are you deactivating EventAdmin? Your answer helps me make it better for every event. It is optional, you can skip it."
+msgstr "Waarom deactiveer je EventAdmin? Je antwoord helpt me het voor elk evenement beter te maken. Het is vrijwillig, je kunt het overslaan."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Reason for deactivating"
+msgstr "Reden voor het deactiveren"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Anything else you would like to tell me? (optional)"
+msgstr "Wil je me nog iets anders vertellen? (optioneel)"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Yes, David (the developer) may contact me to look at what EventAdmin still needs."
+msgstr "Ja, David (de ontwikkelaar) mag contact met me opnemen om te bekijken wat EventAdmin nog nodig heeft."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Your email address"
+msgstr "Je e-mailadres"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Only sent if you press \"Send & deactivate\": your answer, the plugin version and the site language, by email to the developer. Your website address and email address are only included if you tick the box above."
+msgstr "Wordt alleen verstuurd als je op \"Versturen en deactiveren\" klikt: je antwoord, de pluginversie en de taal van de site, per e-mail naar de ontwikkelaar. Je websiteadres en e-mailadres worden alleen meegestuurd als je het vakje hierboven aanvinkt."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Skip & deactivate"
+msgstr "Overslaan en deactiveren"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Send & deactivate"
+msgstr "Versturen en deactiveren"
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "

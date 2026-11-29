@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       EventAdmin – Volunteer Management
  * Description:       Manage volunteers for events directly in WordPress. Create and schedule shifts, allow volunteers to sign up and cancel independently, and configure individual rules – e.g., maximum shifts per person per year.
- * Version:           3.13.0
+ * Version:           3.14.0
  * Author:            David Wiedmer, sidefyn GmbH
  * Author URI:        https://profiles.wordpress.org/davesidefyn/
  * Requires at least: 5.8
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') or die('No script kiddies please!');
 
-define('EVENTADMIN_VERSION', '3.13.0');
+define('EVENTADMIN_VERSION', '3.14.0');
 define('EVENTADMIN_REVIEW_URL', 'https://wordpress.org/plugins/eventadmin-volunteer-management/#reviews');
 define('EVENTADMIN_DONATE_URL', 'https://revolut.me/davidwiedmer');
 
@@ -51,6 +51,7 @@ require_once plugin_dir_path(__FILE__) . 'includes/admin/volunteer-list.php';
 require_once plugin_dir_path(__FILE__) . 'includes/admin/user-profile.php';
 require_once plugin_dir_path(__FILE__) . 'includes/admin/shift-details-modal.php';
 require_once plugin_dir_path(__FILE__) . 'includes/admin/getting-started-checklist.php';
+require_once plugin_dir_path(__FILE__) . 'includes/admin/deactivation-feedback.php';
 require_once plugin_dir_path(__FILE__) . 'includes/rest-api.php';
 require_once plugin_dir_path(__FILE__) . 'includes/abilities.php';
 
@@ -79,6 +80,7 @@ function eventadmin_get_option_defaults(): array
         'eventadmin_hide_departments_menu'      => 1,
         // Display
         'eventadmin_show_full_shifts'           => 0,
+        'eventadmin_show_credit'                => 0,
         'eventadmin_shift_date_format'          => 'l, j. F Y, H:i',
         'eventadmin_shift_time_format'          => 'H:i',
         'eventadmin_custom_css'                 => '',
@@ -240,7 +242,20 @@ add_filter( 'load_textdomain_mofile', function( string $mofile, string $domain )
         return $mofile;
     }
     $bundled = plugin_dir_path( __FILE__ ) . 'languages/' . basename( $mofile );
-    return file_exists( $bundled ) ? $bundled : $mofile;
+    if ( file_exists( $bundled ) ) {
+        return $bundled;
+    }
+    // Regional variants without their own bundled file (e.g. Swiss or Canadian French,
+    // Belgian Dutch, Luxembourgish German) use the bundled main translation of their
+    // language rather than a possibly incomplete community language pack.
+    $fallbacks = [ 'fr' => 'fr_FR', 'de' => 'de_DE', 'nl' => 'nl_NL', 'nb' => 'nb_NO', 'nn' => 'nb_NO' ];
+    if ( preg_match( '/-([a-z]{2,3})(?:_[A-Za-z0-9_]+)?\.mo$/', basename( $mofile ), $m ) && isset( $fallbacks[ $m[1] ] ) ) {
+        $fallback = plugin_dir_path( __FILE__ ) . 'languages/eventadmin-volunteer-management-' . $fallbacks[ $m[1] ] . '.mo';
+        if ( file_exists( $fallback ) ) {
+            return $fallback;
+        }
+    }
+    return $mofile;
 }, 10, 2 );
 
 /**
@@ -255,6 +270,18 @@ function eventadmin_plugin_row_meta(array $links, string $file): array
 }
 
 add_filter('plugin_row_meta', 'eventadmin_plugin_row_meta', 10, 2);
+
+/**
+ * "Tell us about your event" link in the update notice: opens the admin's own mail app with
+ * a short, pre-filled email to the developer. Nothing is sent automatically.
+ */
+function eventadmin_tell_us_mailto(): string
+{
+    $subject = __('Our event with EventAdmin', 'eventadmin-volunteer-management');
+    $body    = __("Hi David,\n\nOur event / association:\nWebsite:\nWhat we use EventAdmin for:\nWhat would make it even better:\n", 'eventadmin-volunteer-management');
+
+    return 'mailto:' . EVENTADMIN_FEEDBACK_EMAIL . '?subject=' . rawurlencode($subject) . '&body=' . rawurlencode($body);
+}
 
 /**
  * Shows a dismissible update notice to admins after a plugin update
@@ -276,9 +303,10 @@ function eventadmin_update_notice(): void
             $notice_title = sprintf(__('EventAdmin %s is here!', 'eventadmin-volunteer-management'), EVENTADMIN_VERSION);
             ?>
             <strong><?php echo esc_html($notice_title); ?></strong><br>
-            <?php echo esc_html__('Ready for WordPress 7.2: with "Allow API access" on, AI assistants can now find and use EventAdmin directly through WordPress (Abilities API, WordPress 6.9 and later).', 'eventadmin-volunteer-management'); ?>
+            <?php echo esc_html__('New: help other events find EventAdmin with an optional "Volunteer scheduling with EventAdmin" note under your shift list. It stays off until you switch it on under Settings → Display.', 'eventadmin-volunteer-management'); ?>
             <div style="margin-top:10px;">
                 <a href="<?php echo esc_url(EVENTADMIN_REVIEW_URL); ?>" target="_blank" class="button button-primary" style="margin-right:8px;">⭐ <?php echo esc_html__('Rate 5 stars', 'eventadmin-volunteer-management'); ?></a>
+                <a href="<?php echo esc_url(eventadmin_tell_us_mailto()); ?>" class="button" style="margin-right:8px;">💬 <?php echo esc_html__('Tell us about your event', 'eventadmin-volunteer-management'); ?></a>
                 <a href="<?php echo esc_url(EVENTADMIN_DONATE_URL); ?>" target="_blank" class="button">❤️ <?php echo esc_html__('Donate', 'eventadmin-volunteer-management'); ?></a>
             </div>
         </div>
