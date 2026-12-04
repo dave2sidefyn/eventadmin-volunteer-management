@@ -5604,10 +5604,6 @@ msgstr "Demandes récentes de création de bénévoles, y compris celles qui ont
 msgid "No volunteer creation requests logged yet."
 msgstr "Aucune demande de création de bénévole enregistrée pour l’instant."
 #: eventadmin-volunteer-management.php
-msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
-msgstr "Les bénévoles peuvent désormais désactiver dans leur profil les e-mails de confirmation de leurs propres inscriptions et annulations, et les rappels partent à partir de l’heure de votre choix (Paramètres → Communication → Rappels, 9 h par défaut)."
-
-#: eventadmin-volunteer-management.php
 msgid "Tell us how you use EventAdmin"
 msgstr "Dites-nous comment vous utilisez EventAdmin"
 
@@ -5731,31 +5727,6 @@ msgstr "Passer et désactiver"
 #: includes/admin/deactivation-feedback.php
 msgid "Send & deactivate"
 msgstr "Envoyer et désactiver"
-
-#: includes/profile.php
-msgid "Email me a confirmation when I sign up for a shift"
-msgstr "M’envoyer une confirmation par e-mail quand je m’inscris à un créneau"
-
-#: includes/profile.php
-msgid "Email me a confirmation when I cancel a shift"
-msgstr "M’envoyer une confirmation par e-mail quand j’annule un créneau"
-
-#: includes/profile.php
-msgid "Shift reminders and messages from the organizers are still sent."
-msgstr "Les rappels de créneaux et les messages des organisateurs restent envoyés."
-
-#: includes/admin/settings.php
-msgid "Send reminders from"
-msgstr "Envoyer les rappels à partir de"
-
-#: includes/admin/settings.php
-#, php-format
-msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
-msgstr "Les rappels partent le jour prévu à partir de cette heure (fuseau horaire du site : %s). WordPress exécute les tâches planifiées lors des visites du site ; sur un site peu fréquenté, ils peuvent donc arriver un peu plus tard."
-
-#: includes/admin/documentation.php
-msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
-msgstr "Les rappels partent à partir de l’heure réglée sous « Envoyer les rappels à partir de » (9 h par défaut, fuseau horaire du site). Les bénévoles peuvent désactiver dans leur profil les e-mails de confirmation des inscriptions et annulations qu’ils font eux-mêmes ; les e-mails que vous envoyez en les ajoutant ou en les retirant partent toujours."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "

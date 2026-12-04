@@ -57,6 +57,10 @@ msgstr ""
 msgid "EventAdmin %s is here!"
 msgstr ""
 
+#: eventadmin-volunteer-management.php
+msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
+msgstr ""
+
 #: eventadmin-volunteer-management.php:278
 msgid "Organizer emails for sign-ups and cancellations can now be switched off separately (Settings → Communication), and \"Copy shifts\" can copy the volunteers into a repeating series too."
 msgstr ""
@@ -4404,10 +4408,6 @@ msgid "Email the organizer when a volunteer cancels"
 msgstr ""
 
 #: eventadmin-volunteer-management.php
-msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
-msgstr ""
-
-#: eventadmin-volunteer-management.php
 msgid "Tell us how you use EventAdmin"
 msgstr ""
 
@@ -4524,31 +4524,6 @@ msgstr ""
 
 #: includes/admin/deactivation-feedback.php
 msgid "Send & deactivate"
-msgstr ""
-
-#: includes/profile.php
-msgid "Email me a confirmation when I sign up for a shift"
-msgstr ""
-
-#: includes/profile.php
-msgid "Email me a confirmation when I cancel a shift"
-msgstr ""
-
-#: includes/profile.php
-msgid "Shift reminders and messages from the organizers are still sent."
-msgstr ""
-
-#: includes/admin/settings.php
-msgid "Send reminders from"
-msgstr ""
-
-#: includes/admin/settings.php
-#, php-format
-msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
-msgstr ""
-
-#: includes/admin/documentation.php
-msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
 msgstr ""
 
 #: includes/admin/volunteer-list.php:347

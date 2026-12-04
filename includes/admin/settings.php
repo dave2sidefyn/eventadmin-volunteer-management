@@ -251,18 +251,6 @@ function eventadmin_plugin_placeholders_info(): void
 }
 
 /**
- * Sanitizes the reminder send hour (0–23); anything else falls back to the default 9.
- *
- * @param mixed $value Raw option value.
- * @return int
- */
-function eventadmin_sanitize_reminder_hour($value): int
-{
-    $hour = is_numeric($value) ? (int) $value : -1;
-    return ($hour >= 0 && $hour <= 23) ? $hour : 9;
-}
-
-/**
  * Sanitizes the reminder days input.
  *
  * @param mixed $value Raw option value.
@@ -427,10 +415,6 @@ function eventadmin_plugin_register_settings(): void
 
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_reminder_days', [
         'sanitize_callback' => 'eventadmin_sanitize_reminder_days',
-    ]);
-
-    register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_reminder_hour', [
-        'sanitize_callback' => 'eventadmin_sanitize_reminder_hour',
     ]);
 
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_subject_reminder', [
@@ -1107,28 +1091,6 @@ function eventadmin_plugin_register_settings(): void
             $val = get_option('eventadmin_email_reminder_days', '7, 1');
             echo '<input type="text" name="eventadmin_email_reminder_days" value="' . esc_attr($val) . '" class="regular-text">';
             echo '<p class="description">' . esc_html__('Comma-separated whole days, e.g. 7, 1. Negative or zero values are ignored. Leave empty to turn reminder emails off entirely.', 'eventadmin-volunteer-management') . '</p>';
-        },
-        'eventadmin-settings-communication',
-        'eventadmin_communication_reminders'
-    );
-
-    add_settings_field(
-        'eventadmin_email_reminder_hour',
-        esc_html__('Send reminders from', 'eventadmin-volunteer-management'),
-        static function () {
-            $current = eventadmin_get_reminder_hour();
-            $format  = get_option('time_format') ?: 'H:i';
-            echo '<select name="eventadmin_email_reminder_hour" id="eventadmin_email_reminder_hour">';
-            for ($hour = 0; $hour <= 23; $hour++) {
-                $label = wp_date($format, gmmktime($hour, 0, 0, 1, 1, 2000), new DateTimeZone('UTC'));
-                echo '<option value="' . esc_attr((string) $hour) . '"' . selected($current, $hour, false) . '>' . esc_html($label) . '</option>';
-            }
-            echo '</select>';
-            echo '<p class="description">' . esc_html(sprintf(
-                /* translators: %s: the site's time zone, e.g. "Europe/London" */
-                __('Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later.', 'eventadmin-volunteer-management'),
-                wp_timezone_string()
-            )) . '</p>';
         },
         'eventadmin-settings-communication',
         'eventadmin_communication_reminders'
