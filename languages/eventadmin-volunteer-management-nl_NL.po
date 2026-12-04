@@ -68,8 +68,8 @@ msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s is er!"
 
 #: eventadmin-volunteer-management.php:278
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Shifts → Diagnostics."
-msgstr "Als het aanmaken van een vrijwilliger mislukt, toont het venster nu technische details die je voor support kunt kopiëren, en beheerders vinden de laatste pogingen onder Diensten → Diagnose."
+msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
+msgstr "Als het aanmaken van een vrijwilliger mislukt, toont het venster nu technische details die je voor support kunt kopiëren, en beheerders vinden de laatste pogingen onder Gereedschap → EventAdmin-diagnose."
 
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
@@ -5533,8 +5533,8 @@ msgid "The volunteer account could not be created."
 msgstr "Het vrijwilligersaccount kon niet worden aangemaakt."
 
 #: includes/diagnostics.php
-msgid "Diagnostics"
-msgstr "Diagnose"
+msgid "EventAdmin Diagnostics"
+msgstr "EventAdmin-diagnose"
 
 #: includes/diagnostics.php
 msgid "Recent volunteer creation requests, including completed requests. Stores up to 100 entries and shows the last 30 days; older entries are removed on the next request. An unfinished entry indicates an interrupted request; its stage is the last recorded step. Requests blocked before WordPress starts cannot appear here."
