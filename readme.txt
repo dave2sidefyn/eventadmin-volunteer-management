@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.14.0
+Stable tag: 3.15.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -129,6 +129,10 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 9. Registration page — one-click sign-in via Google, Facebook, or X through the free Nextend Social Login plugin, or a password-free magic email link for everyone else
 
 == Changelog ==
+
+= Version 3.15.0 =
+* New: Volunteers can switch off the confirmation emails for shifts they sign up for or cancel themselves, in their profile. Both stay on by default, and emails sent when a manager adds or removes them still go out
+* New: "Send reminders from" under Settings → Communication → Reminders sets the time of day reminder emails go out. The default is 9:00; before, reminders went out shortly after midnight
 
 = Version 3.14.0 =
 * New: An optional, skippable survey when deactivating EventAdmin on the Plugins screen: pick a reason, add a note, and optionally let the developer contact you about what is missing. It never blocks deactivation, and nothing is sent unless you press "Send & deactivate" (see Privacy / External services)
@@ -292,6 +296,9 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 3.15.0 =
+Volunteers can switch off their own sign-up and cancellation emails, and reminders now go out from 9:00 instead of midnight (adjustable). No breaking changes.
 
 = 3.14.0 =
 Optional deactivation survey, "Tell us about your event" link, and an optional (off by default) "Volunteer scheduling with EventAdmin" note. Complete French for Swiss and Canadian sites. No breaking changes.

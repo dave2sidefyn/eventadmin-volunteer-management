@@ -5600,8 +5600,8 @@ msgstr "Die letzten Anfragen zum Erstellen von Volunteers, auch erfolgreiche. Ge
 msgid "No volunteer creation requests logged yet."
 msgstr "Noch keine Anfragen zum Erstellen von Volunteers protokolliert."
 #: eventadmin-volunteer-management.php
-msgid "New: help other events find EventAdmin with an optional \"Volunteer scheduling with EventAdmin\" note under your shift list. It stays off until you switch it on under Settings → Display."
-msgstr "Neu: Helfen Sie anderen Veranstaltungen, EventAdmin zu finden, mit einem optionalen Hinweis „Helferplanung mit EventAdmin“ unter Ihrer Schichtliste. Er bleibt aus, bis Sie ihn unter Einstellungen → Darstellung einschalten."
+msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
+msgstr "Volunteers können die Bestätigungsmails für ihre eigenen An- und Abmeldungen jetzt im Profil ausschalten, und Erinnerungen gehen ab einer Uhrzeit Ihrer Wahl raus (Einstellungen → Kommunikation → Erinnerungen, standardmäßig 9:00)."
 
 #: eventadmin-volunteer-management.php
 msgid "Tell us about your event"
@@ -5727,6 +5727,31 @@ msgstr "Überspringen & deaktivieren"
 #: includes/admin/deactivation-feedback.php
 msgid "Send & deactivate"
 msgstr "Senden & deaktivieren"
+
+#: includes/profile.php
+msgid "Email me a confirmation when I sign up for a shift"
+msgstr "Bestätigung per E-Mail, wenn ich mich für eine Schicht anmelde"
+
+#: includes/profile.php
+msgid "Email me a confirmation when I cancel a shift"
+msgstr "Bestätigung per E-Mail, wenn ich mich von einer Schicht abmelde"
+
+#: includes/profile.php
+msgid "Shift reminders and messages from the organizers are still sent."
+msgstr "Schicht-Erinnerungen und Nachrichten der Organisatoren bekommen Sie weiterhin."
+
+#: includes/admin/settings.php
+msgid "Send reminders from"
+msgstr "Erinnerungen senden ab"
+
+#: includes/admin/settings.php
+#, php-format
+msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Erinnerungen gehen an ihrem Tag ab dieser Uhrzeit raus (Zeitzone der Website: %s). WordPress führt geplante Aufgaben aus, wenn die Website besucht wird; auf einer ruhigen Website können sie daher etwas später ankommen."
+
+#: includes/admin/documentation.php
+msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
+msgstr "Erinnerungen gehen ab der Uhrzeit unter „Erinnerungen senden ab“ raus (standardmäßig 9:00, Zeitzone der Website). Volunteers können die Bestätigungsmails für An- und Abmeldungen, die sie selbst machen, in ihrem Profil ausschalten; E-Mails, die Sie beim Hinzufügen oder Entfernen verschicken, gehen weiterhin raus."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "
