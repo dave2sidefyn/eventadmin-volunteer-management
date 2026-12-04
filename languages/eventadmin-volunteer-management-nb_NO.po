@@ -67,8 +67,8 @@ msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s er her!"
 
 #: eventadmin-volunteer-management.php:278
-msgid "Ready for WordPress 7.2: with \"Allow API access\" on, AI assistants can now find and use EventAdmin directly through WordPress (Abilities API, WordPress 6.9 and later)."
-msgstr "Klar for WordPress 7.2: Med «Tillat API-tilgang» slått på kan KI-assistenter nå finne og bruke EventAdmin direkte via WordPress (Abilities API, WordPress 6.9 og nyere)."
+msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Shifts → Diagnostics."
+msgstr "Hvis det mislykkes å opprette en frivillig, viser vinduet nå tekniske detaljer du kan kopiere til support, og administratorer finner de siste forsøkene under Vakter → Diagnostikk."
 
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
@@ -5441,6 +5441,54 @@ msgstr "Send e-post til arrangøren når en frivillig melder seg på"
 #: includes/admin/settings.php:1031
 msgid "Email the organizer when a volunteer cancels"
 msgstr "Send e-post til arrangøren når en frivillig melder seg av"
+
+#: includes/admin/volunteer-list.php
+msgid "Technical details"
+msgstr "Tekniske detaljer"
+
+#: includes/admin/volunteer-list.php
+msgid "Copy these details when asking for support. If the result is uncertain, check the volunteer list before trying again."
+msgstr "Kopier disse detaljene når du ber om hjelp. Hvis resultatet er usikkert, sjekk listen over frivillige før du prøver igjen."
+
+#: includes/admin/volunteer-list.php
+msgid "Error details"
+msgstr "Feildetaljer"
+
+#: includes/admin/volunteer-list.php
+msgid "Copy error details"
+msgstr "Kopier feildetaljer"
+
+#: includes/admin/volunteer-list.php
+msgid "Select the details above and copy them manually."
+msgstr "Merk detaljene over og kopier dem manuelt."
+
+#: includes/admin/volunteer-list.php
+msgid "The request could not be completed. Check the volunteer list before trying again. You can copy technical details below for support."
+msgstr "Forespørselen kunne ikke fullføres. Sjekk listen over frivillige før du prøver igjen. Du kan kopiere tekniske detaljer nedenfor til support."
+
+#: includes/admin/volunteer-list.php
+msgid "The volunteer account was created, but a later step failed. Refresh the volunteer list before trying again."
+msgstr "Kontoen til den frivillige ble opprettet, men et senere steg mislyktes. Last inn listen over frivillige på nytt før du prøver igjen."
+
+#: includes/admin/volunteer-list.php
+msgid "The request failed unexpectedly. Check the volunteer list before trying again."
+msgstr "Forespørselen mislyktes uventet. Sjekk listen over frivillige før du prøver igjen."
+
+#: includes/admin/volunteer-list.php
+msgid "The volunteer account could not be created."
+msgstr "Kontoen til den frivillige kunne ikke opprettes."
+
+#: includes/diagnostics.php
+msgid "Diagnostics"
+msgstr "Diagnostikk"
+
+#: includes/diagnostics.php
+msgid "Recent volunteer creation requests, including completed requests. Stores up to 100 entries and shows the last 30 days; older entries are removed on the next request. An unfinished entry indicates an interrupted request; its stage is the last recorded step. Requests blocked before WordPress starts cannot appear here."
+msgstr "Nylige forespørsler om å opprette frivillige, også fullførte. Lagrer opptil 100 oppføringer og viser de siste 30 dagene; eldre oppføringer fjernes ved neste forespørsel. En uferdig oppføring betyr en avbrutt forespørsel; steget er det siste som ble registrert. Forespørsler som blokkeres før WordPress starter, kan ikke vises her."
+
+#: includes/diagnostics.php
+msgid "No volunteer creation requests logged yet."
+msgstr "Ingen forespørsler om å opprette frivillige er logget ennå."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "

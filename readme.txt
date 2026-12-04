@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.13.0
+Stable tag: 3.13.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -126,6 +126,10 @@ The plugin does not yet integrate with WordPress's personal-data export and eras
 9. Registration page — one-click sign-in via Google, Facebook, or X through the free Nextend Social Login plugin, or a password-free magic email link for everyone else
 
 == Changelog ==
+
+= Version 3.13.1 =
+* Improvement: When "Create new volunteer" fails, the window now says whether the account may already exist and offers "Technical details" to copy for support: HTTP status, the step that failed, an error code and a reference number. No names, email addresses or server error texts are included
+* New: Shifts → Diagnostics (administrators only) lists recent volunteer creation attempts from the last 30 days with their result, including requests that were interrupted by a timeout or PHP error
 
 = Version 3.13.0 =
 * New: EventAdmin registers its API operations as WordPress abilities (Abilities API, WordPress 6.9 and later): list, view and create shifts, dashboard numbers, departments, sign-up rules, documentation, and emailing a shift's volunteers. AI assistants and MCP clients that use WordPress abilities can work with EventAdmin without the separate eventadmin-mcp-server package. Same "Allow API access" switch and the same permissions as the REST API
@@ -279,6 +283,9 @@ The plugin does not yet integrate with WordPress's personal-data export and eras
 For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 3.13.1 =
+Clearer errors and copyable technical details when creating a volunteer fails, plus a Diagnostics page for administrators. No breaking changes.
 
 = 3.13.0 =
 Tested with WordPress 7.2. EventAdmin's API is now also available as WordPress abilities for AI assistants. No breaking changes.

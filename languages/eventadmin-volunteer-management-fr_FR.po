@@ -68,8 +68,8 @@ msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s est disponible !"
 
 #: eventadmin-volunteer-management.php:278
-msgid "Ready for WordPress 7.2: with \"Allow API access\" on, AI assistants can now find and use EventAdmin directly through WordPress (Abilities API, WordPress 6.9 and later)."
-msgstr "Prêt pour WordPress 7.2 : avec « Autoriser l’accès à l’API » activé, les assistants IA peuvent désormais trouver et utiliser EventAdmin directement via WordPress (Abilities API, WordPress 6.9 et versions ultérieures)."
+msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Shifts → Diagnostics."
+msgstr "Si la création d’un bénévole échoue, la fenêtre affiche désormais des détails techniques à copier pour le support, et les administrateurs retrouvent les dernières tentatives sous Créneaux → Diagnostic."
 
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
@@ -5555,6 +5555,54 @@ msgstr "Prévenir l'organisateur par e-mail lorsqu'un bénévole s'inscrit"
 #: includes/admin/settings.php:1031
 msgid "Email the organizer when a volunteer cancels"
 msgstr "Prévenir l'organisateur par e-mail lorsqu'un bénévole se désinscrit"
+
+#: includes/admin/volunteer-list.php
+msgid "Technical details"
+msgstr "Détails techniques"
+
+#: includes/admin/volunteer-list.php
+msgid "Copy these details when asking for support. If the result is uncertain, check the volunteer list before trying again."
+msgstr "Copiez ces détails lorsque vous demandez de l’aide. Si le résultat est incertain, vérifiez la liste des bénévoles avant de réessayer."
+
+#: includes/admin/volunteer-list.php
+msgid "Error details"
+msgstr "Détails de l’erreur"
+
+#: includes/admin/volunteer-list.php
+msgid "Copy error details"
+msgstr "Copier les détails de l’erreur"
+
+#: includes/admin/volunteer-list.php
+msgid "Select the details above and copy them manually."
+msgstr "Sélectionnez les détails ci-dessus et copiez-les manuellement."
+
+#: includes/admin/volunteer-list.php
+msgid "The request could not be completed. Check the volunteer list before trying again. You can copy technical details below for support."
+msgstr "La requête n’a pas pu aboutir. Vérifiez la liste des bénévoles avant de réessayer. Vous pouvez copier ci-dessous les détails techniques pour le support."
+
+#: includes/admin/volunteer-list.php
+msgid "The volunteer account was created, but a later step failed. Refresh the volunteer list before trying again."
+msgstr "Le compte du bénévole a été créé, mais une étape suivante a échoué. Actualisez la liste des bénévoles avant de réessayer."
+
+#: includes/admin/volunteer-list.php
+msgid "The request failed unexpectedly. Check the volunteer list before trying again."
+msgstr "La requête a échoué de manière inattendue. Vérifiez la liste des bénévoles avant de réessayer."
+
+#: includes/admin/volunteer-list.php
+msgid "The volunteer account could not be created."
+msgstr "Le compte du bénévole n’a pas pu être créé."
+
+#: includes/diagnostics.php
+msgid "Diagnostics"
+msgstr "Diagnostic"
+
+#: includes/diagnostics.php
+msgid "Recent volunteer creation requests, including completed requests. Stores up to 100 entries and shows the last 30 days; older entries are removed on the next request. An unfinished entry indicates an interrupted request; its stage is the last recorded step. Requests blocked before WordPress starts cannot appear here."
+msgstr "Demandes récentes de création de bénévoles, y compris celles qui ont abouti. Jusqu’à 100 entrées sont conservées et les 30 derniers jours sont affichés ; les entrées plus anciennes sont supprimées lors de la demande suivante. Une entrée inachevée signale une demande interrompue ; son étape est la dernière enregistrée. Les demandes bloquées avant le démarrage de WordPress ne peuvent pas apparaître ici."
+
+#: includes/diagnostics.php
+msgid "No volunteer creation requests logged yet."
+msgstr "Aucune demande de création de bénévole enregistrée pour l’instant."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "
