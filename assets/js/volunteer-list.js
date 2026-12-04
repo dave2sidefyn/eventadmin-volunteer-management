@@ -86,6 +86,50 @@ jQuery(function ($) {
     updateCount();
 
     // Create new volunteer
+    function showCreationDetails(xhr, diagnostic, failure) {
+        const details = diagnostic || {};
+        const reference = details.reference || xhr.getResponseHeader('X-EventAdmin-Reference') || '';
+        // Never copy responseText, statusText or exception text: a proxy/SMTP plugin may
+        // include HTML, personal data or secrets. Only our structured fields are used.
+        const lines = [
+            'EventAdmin: ' + cfg.version,
+            'Action: create_volunteer',
+            'Time (UTC): ' + new Date().toISOString(),
+            'HTTP status: ' + (Number(xhr.status) || 0),
+            'Request result: ' + failure,
+        ];
+        if (/^[a-f0-9-]{36}$/i.test(reference)) lines.push('Reference: ' + reference);
+        if (['validation', 'account_creation', 'account_metadata', 'login_email'].includes(details.stage)) lines.push('Last stage: ' + details.stage);
+        if (['completed', 'warning', 'failed'].includes(details.status)) lines.push('Server result: ' + details.status);
+        const codes = ['security_check_failed', 'insufficient_permissions', 'first_name_required', 'existing_user_email', 'existing_user_login', 'invalid_username', 'invalid_email', 'empty_user_login', 'user_login_too_long', 'db_insert_error', 'account_creation_failed', 'login_email_failed', 'unexpected_exception'];
+        if (codes.includes(details.code)) lines.push('Error code: ' + details.code);
+        if (Number.isSafeInteger(details.user_id) && details.user_id > 0) lines.push('Created user ID: ' + details.user_id);
+        $('#eventadmin-create-volunteer-diagnostic').val(lines.join('\n'));
+        $('#eventadmin-create-volunteer-details').prop('hidden', false);
+    }
+
+    $('#eventadmin-copy-creation-error').on('click', async function () {
+        const field = $('#eventadmin-create-volunteer-diagnostic')[0];
+        const $status = $('#eventadmin-copy-creation-status');
+        function fallbackCopy() {
+            field.focus();
+            field.select();
+            if (!document.execCommand('copy')) throw new Error('copy_failed');
+        }
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try { await navigator.clipboard.writeText(field.value); } catch (_) { fallbackCopy(); }
+            } else {
+                fallbackCopy();
+            }
+            $status.text(cfg.i18n_diagnostic.copied);
+        } catch (_) {
+            field.focus();
+            field.select();
+            $status.text(cfg.i18n_diagnostic.copy_failed);
+        }
+    });
+
     // No email address = offline volunteer, who can't receive a login link.
     $('#eventadmin-create-volunteer-form [name="user_identifier"]').on('input', function () {
         $('#eventadmin-create-volunteer-form [name="send_login_link"]').prop('disabled', $.trim($(this).val()) === '');
@@ -99,8 +143,11 @@ jQuery(function ($) {
 
         $btn.prop('disabled', true);
         $result.text('').css('color', '');
+        $('#eventadmin-create-volunteer-details').prop('hidden', true).prop('open', false);
+        $('#eventadmin-create-volunteer-diagnostic').val('');
+        $('#eventadmin-copy-creation-status').text('');
 
-        $.post(cfg.ajax_url, {
+        $.ajax({url: cfg.ajax_url, method: 'POST', dataType: 'json', data: {
             action:                            'eventadmin_create_volunteer',
             eventadmin_create_volunteer_nonce: $form.find('[name="eventadmin_create_volunteer_nonce"]').val(),
             first_name:                        $form.find('[name="first_name"]').val(),
@@ -108,21 +155,33 @@ jQuery(function ($) {
             user_identifier:                   $form.find('[name="user_identifier"]').val(),
             phone:                             $form.find('[name="phone"]').val(),
             send_login_link:                   $form.find('[name="send_login_link"]').is(':checked:enabled') ? '1' : '',
-        })
-        .done(function (res) {
+        }})
+        .done(function (res, textStatus, xhr) {
+            if (!res || typeof res.success !== 'boolean') {
+                $result.css('color', '#d63638').text(cfg.i18n_diagnostic.request_failed);
+                showCreationDetails(xhr, null, 'unexpected_response');
+                $btn.prop('disabled', false);
+                return;
+            }
             if (res.success) {
-                // The server message says whether a login link went out; keep a failed-email
-                // warning on screen long enough to read before reloading.
+                // Keep email warnings and their support details available until dismissed.
                 const failed = !!(res.data && res.data.mail_failed);
                 $result.css('color', failed ? '#d63638' : '').text((res.data && res.data.message) || cfg.i18n.volunteer_created);
-                setTimeout(function () { location.reload(); }, failed ? 4000 : 800);
+                if (failed) {
+                    showCreationDetails(xhr, res.data && res.data.diagnostic, 'email_failed');
+                } else {
+                    setTimeout(function () { location.reload(); }, 800);
+                }
             } else {
                 $result.css('color', '#d63638').text(res.data && res.data.message ? res.data.message : cfg.i18n.error);
+                showCreationDetails(xhr, res.data && res.data.diagnostic, 'server_error');
                 $btn.prop('disabled', false);
             }
         })
-        .fail(function () {
-            $result.css('color', '#d63638').text(cfg.i18n.error);
+        .fail(function (xhr, textStatus) {
+            $result.css('color', '#d63638').text(cfg.i18n_diagnostic.request_failed);
+            showCreationDetails(xhr, xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.diagnostic,
+                textStatus === 'parsererror' ? 'invalid_json' : (xhr.status ? 'http_error' : 'network_error'));
             $btn.prop('disabled', false);
         });
     });

@@ -20,6 +20,8 @@ define('EVENTADMIN_VERSION', '3.13.0');
 define('EVENTADMIN_REVIEW_URL', 'https://wordpress.org/plugins/eventadmin-volunteer-management/#reviews');
 define('EVENTADMIN_DONATE_URL', 'https://revolut.me/davidwiedmer');
 
+require_once plugin_dir_path(__FILE__) . 'includes/diagnostics.php';
+
 require_once plugin_dir_path(__FILE__) . 'includes/admin/dashboard-data.php';
 require_once plugin_dir_path(__FILE__) . 'includes/admin/dashboard-menu.php';
 require_once plugin_dir_path(__FILE__) . 'includes/admin/dashboard-overview-page.php';

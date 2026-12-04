@@ -341,8 +341,14 @@ function eventadmin_volunteer_list_page(): void
         . '</label></p>';
     echo '<p>';
     echo '<button type="submit" class="button button-primary">' . esc_html__('Create volunteer', 'eventadmin-volunteer-management') . '</button>';
-    echo ' <span id="eventadmin-create-volunteer-result" style="margin-left:8px;"></span>';
-    echo '</p></form>';
+    echo ' <span id="eventadmin-create-volunteer-result" role="status" style="margin-left:8px;"></span>';
+    echo '</p>';
+    echo '<details id="eventadmin-create-volunteer-details" hidden style="margin-top:12px;">';
+    echo '<summary>' . esc_html__('Technical details', 'eventadmin-volunteer-management') . '</summary>';
+    echo '<p>' . esc_html__('Copy these details when asking for support. If the result is uncertain, check the volunteer list before trying again.', 'eventadmin-volunteer-management') . '</p>';
+    echo '<textarea id="eventadmin-create-volunteer-diagnostic" readonly rows="10" style="width:100%;font-family:monospace;" aria-label="' . esc_attr__('Error details', 'eventadmin-volunteer-management') . '"></textarea>';
+    echo '<p><button type="button" id="eventadmin-copy-creation-error" class="button">' . esc_html__('Copy error details', 'eventadmin-volunteer-management') . '</button> <span id="eventadmin-copy-creation-status" role="status"></span></p>';
+    echo '</details></form>';
     eventadmin_render_modal_close();
 
     // "Grant volunteer role" modal
@@ -607,6 +613,12 @@ function eventadmin_volunteer_list_page(): void
     );
     wp_localize_script('eventadmin-volunteer-list', 'EVENTADMIN_VOL', [
         'ajax_url'      => admin_url('admin-ajax.php'),
+        'version'       => EVENTADMIN_VERSION,
+        'i18n_diagnostic' => [
+            'copied' => __('Copied.', 'eventadmin-volunteer-management'),
+            'copy_failed' => __('Select the details above and copy them manually.', 'eventadmin-volunteer-management'),
+            'request_failed' => __('The request could not be completed. Check the volunteer list before trying again. You can copy technical details below for support.', 'eventadmin-volunteer-management'),
+        ],
         'nonce_remove'  => wp_create_nonce('eventadmin_remove_volunteer_role'),
         'i18n'          => [
             'volunteers'              => esc_html__('volunteers', 'eventadmin-volunteer-management'),
@@ -686,15 +698,31 @@ add_action('wp_ajax_eventadmin_remove_volunteer_role', 'eventadmin_remove_volunt
  */
 function eventadmin_create_volunteer_handler(): void
 {
+    eventadmin_creation_diagnostic_start();
+    try {
+        eventadmin_create_volunteer_request();
+    } catch (Throwable $error) {
+        // Exception messages and traces may contain submitted data or mail credentials.
+        $context = eventadmin_creation_diagnostic_context();
+        eventadmin_creation_respond(false, [
+            'message' => !empty($context['user_id'])
+                ? esc_html__('The volunteer account was created, but a later step failed. Refresh the volunteer list before trying again.', 'eventadmin-volunteer-management')
+                : esc_html__('The request failed unexpectedly. Check the volunteer list before trying again.', 'eventadmin-volunteer-management'),
+        ], 'unexpected_exception');
+    }
+}
+
+function eventadmin_create_volunteer_request(): void
+{
     if (
         !isset($_POST['eventadmin_create_volunteer_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_create_volunteer_nonce'])), 'eventadmin_create_volunteer')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        eventadmin_creation_respond(false, ['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')], 'security_check_failed');
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
-        wp_send_json_error(['message' => esc_html__('Insufficient permissions.', 'eventadmin-volunteer-management')]);
+        eventadmin_creation_respond(false, ['message' => esc_html__('Insufficient permissions.', 'eventadmin-volunteer-management')], 'insufficient_permissions');
     }
 
     $first      = sanitize_text_field(wp_unslash($_POST['first_name'] ?? ''));
@@ -703,14 +731,14 @@ function eventadmin_create_volunteer_handler(): void
     $identifier = isset($_POST['user_identifier']) ? sanitize_email(wp_unslash($_POST['user_identifier'])) : '';
 
     if (empty($first)) {
-        wp_send_json_error(['message' => esc_html__('First name is required.', 'eventadmin-volunteer-management')]);
+        eventadmin_creation_respond(false, ['message' => esc_html__('First name is required.', 'eventadmin-volunteer-management')], 'first_name_required');
     }
 
     // If an email is supplied, check for an existing user
     if ($identifier) {
         $existing = get_user_by('email', $identifier) ?: get_user_by('login', $identifier);
         if ($existing) {
-            wp_send_json_error(['message' => esc_html__('A user with this e-mail already exists.', 'eventadmin-volunteer-management')]);
+            eventadmin_creation_respond(false, ['message' => esc_html__('A user with this e-mail already exists.', 'eventadmin-volunteer-management')], 'existing_user_email');
         }
     }
 
@@ -722,6 +750,7 @@ function eventadmin_create_volunteer_handler(): void
         ? 'volunteer_' . wp_generate_password(8, false)
         : sanitize_user($identifier);
 
+    eventadmin_creation_diagnostic_update(['stage' => 'account_creation']);
     $user_id = wp_insert_user([
         'user_login' => $login,
         'user_email' => $email,
@@ -732,9 +761,10 @@ function eventadmin_create_volunteer_handler(): void
     ]);
 
     if (is_wp_error($user_id)) {
-        wp_send_json_error(['message' => $user_id->get_error_message()]);
+        eventadmin_creation_respond(false, ['message' => esc_html__('The volunteer account could not be created.', 'eventadmin-volunteer-management')], eventadmin_creation_diagnostic_code($user_id->get_error_code()));
     }
 
+    eventadmin_creation_diagnostic_update(['stage' => 'account_metadata', 'user_id' => (int) $user_id]);
     if ($phone) {
         update_user_meta($user_id, 'eventadmin_phone', $phone);
     }
@@ -747,17 +777,18 @@ function eventadmin_create_volunteer_handler(): void
     // Invite: email the new volunteer a login link straight away, so they can sign in without
     // going through the registration form (see eventadmin_send_login_link()).
     if (!$is_offline && !empty($_POST['send_login_link'])) {
+        eventadmin_creation_diagnostic_update(['stage' => 'login_email']);
         if (!eventadmin_send_login_link((int) $user_id)) {
-            wp_send_json_success([
+            eventadmin_creation_respond(true, [
                 'message'     => esc_html__('Volunteer created, but the login link email could not be sent. Please check your email settings.', 'eventadmin-volunteer-management'),
                 'mail_failed' => true,
-            ]);
+            ], 'login_email_failed');
         }
 
-        wp_send_json_success(['message' => esc_html__('Volunteer created and login link sent. Reloading…', 'eventadmin-volunteer-management')]);
+        eventadmin_creation_respond(true, ['message' => esc_html__('Volunteer created and login link sent. Reloading…', 'eventadmin-volunteer-management')]);
     }
 
-    wp_send_json_success(['message' => esc_html__('Volunteer created. Reloading…', 'eventadmin-volunteer-management')]);
+    eventadmin_creation_respond(true, ['message' => esc_html__('Volunteer created. Reloading…', 'eventadmin-volunteer-management')]);
 }
 
 add_action('wp_ajax_eventadmin_create_volunteer', 'eventadmin_create_volunteer_handler');
