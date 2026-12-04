@@ -4408,18 +4408,18 @@ msgid "Volunteers can now switch off the confirmation emails for their own sign-
 msgstr ""
 
 #: eventadmin-volunteer-management.php
-msgid "Tell us about your event"
+msgid "Tell us how you use EventAdmin"
 msgstr ""
 
 #: eventadmin-volunteer-management.php
-msgid "Our event with EventAdmin"
+msgid "How we use EventAdmin"
 msgstr ""
 
 #: eventadmin-volunteer-management.php
 msgid ""
 "Hi David,\n"
 "\n"
-"Our event / association:\n"
+"Our organization:\n"
 "Website:\n"
 "What we use EventAdmin for:\n"
 "What would make it even better:\n"

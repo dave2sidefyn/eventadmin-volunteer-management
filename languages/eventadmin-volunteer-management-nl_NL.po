@@ -5548,25 +5548,25 @@ msgid "Volunteers can now switch off the confirmation emails for their own sign-
 msgstr "Vrijwilligers kunnen de bevestigingsmails voor hun eigen aan- en afmeldingen nu in hun profiel uitzetten, en herinneringen gaan de deur uit vanaf een tijd die je zelf kiest (Instellingen → Communicatie → Herinneringen, standaard 9:00)."
 
 #: eventadmin-volunteer-management.php
-msgid "Tell us about your event"
-msgstr "Vertel ons over je evenement"
+msgid "Tell us how you use EventAdmin"
+msgstr "Vertel ons hoe je EventAdmin gebruikt"
 
 #: eventadmin-volunteer-management.php
-msgid "Our event with EventAdmin"
-msgstr "Ons evenement met EventAdmin"
+msgid "How we use EventAdmin"
+msgstr "Zo gebruiken wij EventAdmin"
 
 #: eventadmin-volunteer-management.php
 msgid ""
 "Hi David,\n"
 "\n"
-"Our event / association:\n"
+"Our organization:\n"
 "Website:\n"
 "What we use EventAdmin for:\n"
 "What would make it even better:\n"
 msgstr ""
 "Hoi David,\n"
 "\n"
-"Ons evenement / onze vereniging:\n"
+"Onze organisatie:\n"
 "Website:\n"
 "Waarvoor we EventAdmin gebruiken:\n"
 "Wat het nog beter zou maken:\n"

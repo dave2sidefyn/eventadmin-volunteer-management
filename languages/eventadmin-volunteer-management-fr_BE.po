@@ -5608,25 +5608,25 @@ msgid "Volunteers can now switch off the confirmation emails for their own sign-
 msgstr "Les bénévoles peuvent désormais désactiver dans leur profil les e-mails de confirmation de leurs propres inscriptions et annulations, et les rappels partent à partir de l’heure de votre choix (Paramètres → Communication → Rappels, 9 h par défaut)."
 
 #: eventadmin-volunteer-management.php
-msgid "Tell us about your event"
-msgstr "Parlez-nous de votre événement"
+msgid "Tell us how you use EventAdmin"
+msgstr "Dites-nous comment vous utilisez EventAdmin"
 
 #: eventadmin-volunteer-management.php
-msgid "Our event with EventAdmin"
-msgstr "Notre événement avec EventAdmin"
+msgid "How we use EventAdmin"
+msgstr "Comment nous utilisons EventAdmin"
 
 #: eventadmin-volunteer-management.php
 msgid ""
 "Hi David,\n"
 "\n"
-"Our event / association:\n"
+"Our organization:\n"
 "Website:\n"
 "What we use EventAdmin for:\n"
 "What would make it even better:\n"
 msgstr ""
 "Bonjour David,\n"
 "\n"
-"Notre événement / association :\n"
+"Notre organisation :\n"
 "Site web :\n"
 "Ce pour quoi nous utilisons EventAdmin :\n"
 "Ce qui le rendrait encore meilleur :\n"

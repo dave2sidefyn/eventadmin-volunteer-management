@@ -274,13 +274,13 @@ function eventadmin_plugin_row_meta(array $links, string $file): array
 add_filter('plugin_row_meta', 'eventadmin_plugin_row_meta', 10, 2);
 
 /**
- * "Tell us about your event" link in the update notice: opens the admin's own mail app with
+ * "Tell us how you use EventAdmin" link in the update notice: opens the admin's own mail app with
  * a short, pre-filled email to the developer. Nothing is sent automatically.
  */
 function eventadmin_tell_us_mailto(): string
 {
-    $subject = __('Our event with EventAdmin', 'eventadmin-volunteer-management');
-    $body    = __("Hi David,\n\nOur event / association:\nWebsite:\nWhat we use EventAdmin for:\nWhat would make it even better:\n", 'eventadmin-volunteer-management');
+    $subject = __('How we use EventAdmin', 'eventadmin-volunteer-management');
+    $body    = __("Hi David,\n\nOur organization:\nWebsite:\nWhat we use EventAdmin for:\nWhat would make it even better:\n", 'eventadmin-volunteer-management');
 
     return 'mailto:' . EVENTADMIN_FEEDBACK_EMAIL . '?subject=' . rawurlencode($subject) . '&body=' . rawurlencode($body);
 }
@@ -308,7 +308,7 @@ function eventadmin_update_notice(): void
             <?php echo esc_html__('Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default).', 'eventadmin-volunteer-management'); ?>
             <div style="margin-top:10px;">
                 <a href="<?php echo esc_url(EVENTADMIN_REVIEW_URL); ?>" target="_blank" class="button button-primary" style="margin-right:8px;">⭐ <?php echo esc_html__('Rate 5 stars', 'eventadmin-volunteer-management'); ?></a>
-                <a href="<?php echo esc_url(eventadmin_tell_us_mailto()); ?>" class="button" style="margin-right:8px;">💬 <?php echo esc_html__('Tell us about your event', 'eventadmin-volunteer-management'); ?></a>
+                <a href="<?php echo esc_url(eventadmin_tell_us_mailto()); ?>" class="button" style="margin-right:8px;">💬 <?php echo esc_html__('Tell us how you use EventAdmin', 'eventadmin-volunteer-management'); ?></a>
                 <a href="<?php echo esc_url(EVENTADMIN_DONATE_URL); ?>" target="_blank" class="button">❤️ <?php echo esc_html__('Donate', 'eventadmin-volunteer-management'); ?></a>
             </div>
         </div>

@@ -136,7 +136,7 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 
 = Version 3.14.0 =
 * New: An optional, skippable survey when deactivating EventAdmin on the Plugins screen: pick a reason, add a note, and optionally let the developer contact you about what is missing. It never blocks deactivation, and nothing is sent unless you press "Send & deactivate" (see Privacy / External services)
-* New: "Tell us about your event" in the update notice opens a short, pre-filled email to the developer
+* New: "Tell us how you use EventAdmin" in the update notice opens a short, pre-filled email to the developer
 * New: Optional "Volunteer scheduling with EventAdmin" note under the shift list, the open positions and the sign-up form, to help other events find the plugin. Off by default, switch it on under Settings → Display
 * Improvement: Swiss, Canadian and Luxembourgish French sites (and other regional variants of German, Dutch and Norwegian, e.g. Belgian Dutch) now use the bundled translation instead of an incomplete community language pack
 
@@ -301,7 +301,7 @@ For older versions, see changelog.txt in the plugin folder.
 Volunteers can switch off their own sign-up and cancellation emails, and reminders now go out from 9:00 instead of midnight (adjustable). No breaking changes.
 
 = 3.14.0 =
-Optional deactivation survey, "Tell us about your event" link, and an optional (off by default) "Volunteer scheduling with EventAdmin" note. Complete French for Swiss and Canadian sites. No breaking changes.
+Optional deactivation survey, "Tell us how you use EventAdmin" link, and an optional (off by default) "Volunteer scheduling with EventAdmin" note. Complete French for Swiss and Canadian sites. No breaking changes.
 
 = 3.13.1 =
 Clearer errors and copyable technical details when creating a volunteer fails, plus a Diagnostics page for administrators. No breaking changes.
