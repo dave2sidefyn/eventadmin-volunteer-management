@@ -68,8 +68,8 @@ msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s ist da!"
 
 #: eventadmin-volunteer-management.php:278
-msgid "Ready for WordPress 7.2: with \"Allow API access\" on, AI assistants can now find and use EventAdmin directly through WordPress (Abilities API, WordPress 6.9 and later)."
-msgstr "Bereit für WordPress 7.2: Mit „API-Zugriff erlauben“ finden und nutzen KI-Assistenten EventAdmin jetzt direkt über WordPress (Abilities API, ab WordPress 6.9)."
+msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
+msgstr "Schlägt das Erstellen eines Volunteers fehl, zeigt das Fenster jetzt technische Details zum Kopieren für den Support, und Administratoren finden die letzten Versuche unter Werkzeuge → EventAdmin-Diagnose."
 
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
@@ -5534,6 +5534,54 @@ msgstr "Organisator per E-Mail benachrichtigen, wenn sich ein Freiwilliger anmel
 #: includes/admin/settings.php:1031
 msgid "Email the organizer when a volunteer cancels"
 msgstr "Organisator per E-Mail benachrichtigen, wenn ein Freiwilliger absagt"
+
+#: includes/admin/volunteer-list.php
+msgid "Technical details"
+msgstr "Technische Details"
+
+#: includes/admin/volunteer-list.php
+msgid "Copy these details when asking for support. If the result is uncertain, check the volunteer list before trying again."
+msgstr "Kopiere diese Details, wenn du den Support kontaktierst. Ist unklar, ob es geklappt hat, prüfe die Volunteer-Liste, bevor du es erneut versuchst."
+
+#: includes/admin/volunteer-list.php
+msgid "Error details"
+msgstr "Fehlerdetails"
+
+#: includes/admin/volunteer-list.php
+msgid "Copy error details"
+msgstr "Fehlerdetails kopieren"
+
+#: includes/admin/volunteer-list.php
+msgid "Select the details above and copy them manually."
+msgstr "Markiere die Details oben und kopiere sie von Hand."
+
+#: includes/admin/volunteer-list.php
+msgid "The request could not be completed. Check the volunteer list before trying again. You can copy technical details below for support."
+msgstr "Die Anfrage konnte nicht abgeschlossen werden. Prüfe die Volunteer-Liste, bevor du es erneut versuchst. Unten kannst du technische Details für den Support kopieren."
+
+#: includes/admin/volunteer-list.php
+msgid "The volunteer account was created, but a later step failed. Refresh the volunteer list before trying again."
+msgstr "Das Volunteer-Konto wurde erstellt, aber ein späterer Schritt ist fehlgeschlagen. Lade die Volunteer-Liste neu, bevor du es erneut versuchst."
+
+#: includes/admin/volunteer-list.php
+msgid "The request failed unexpectedly. Check the volunteer list before trying again."
+msgstr "Die Anfrage ist unerwartet fehlgeschlagen. Prüfe die Volunteer-Liste, bevor du es erneut versuchst."
+
+#: includes/admin/volunteer-list.php
+msgid "The volunteer account could not be created."
+msgstr "Das Volunteer-Konto konnte nicht erstellt werden."
+
+#: includes/diagnostics.php
+msgid "EventAdmin Diagnostics"
+msgstr "EventAdmin-Diagnose"
+
+#: includes/diagnostics.php
+msgid "Recent volunteer creation requests, including completed requests. Stores up to 100 entries and shows the last 30 days; older entries are removed on the next request. An unfinished entry indicates an interrupted request; its stage is the last recorded step. Requests blocked before WordPress starts cannot appear here."
+msgstr "Die letzten Anfragen zum Erstellen von Volunteers, auch erfolgreiche. Gespeichert werden bis zu 100 Einträge, angezeigt die letzten 30 Tage; ältere Einträge werden bei der nächsten Anfrage entfernt. Ein unfertiger Eintrag steht für eine abgebrochene Anfrage; seine Stufe ist der zuletzt erfasste Schritt. Anfragen, die blockiert werden, bevor WordPress startet, können hier nicht erscheinen."
+
+#: includes/diagnostics.php
+msgid "No volunteer creation requests logged yet."
+msgstr "Noch keine Anfragen zum Erstellen von Volunteers protokolliert."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "
