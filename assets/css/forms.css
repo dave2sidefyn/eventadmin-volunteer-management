@@ -203,3 +203,15 @@
 @media (max-width: 600px) {
     .eventadmin-form-wrapper { padding: 1rem; margin: 1rem auto; }
 }
+
+/* Optional "Volunteer scheduling with EventAdmin" note (eventadmin_credit_html(), off by default). */
+.eventadmin-credit {
+    margin: 1.5em 0 0;
+    font-size: 0.8em;
+    opacity: 0.75;
+    text-align: center;
+}
+
+.eventadmin-credit a {
+    color: inherit;
+}

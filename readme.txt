@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.13.1
+Stable tag: 3.14.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -104,14 +104,17 @@ The plugin does not send your data anywhere on its own. Two optional features re
   * hCaptcha — [Privacy Policy](https://www.hcaptcha.com/privacy), [Terms](https://www.hcaptcha.com/terms)
   * Cloudflare Turnstile — [Privacy Policy](https://www.cloudflare.com/privacypolicy/), [Terms](https://www.cloudflare.com/website-terms/)
 * **Social login.** If the separate Nextend Social Login plugin is installed and configured, volunteers can sign in through the provider you set up there (e.g. Google, Facebook). That exchange is handled by Nextend Social Login and the provider, under their terms.
+* **Optional feedback when deactivating.** Clicking "Deactivate" on the Plugins screen opens a short survey asking why. It can always be skipped and never blocks deactivation. Only if you press "Send & deactivate" does your site send one email, through your own site's mail setup, to the plugin developer (dave@sidefyn.ch, sidefyn GmbH, Switzerland): the reason you picked, any text you typed, the plugin version and the site language. Your website address and email address are only included if you tick "may contact me". Nothing is stored on the site or sent to anyone else. Developers can turn the survey off with `add_filter( 'eventadmin_deactivation_feedback_enabled', '__return_false' );`.
 
-With none of these enabled, the plugin makes no external requests.
+The optional "Volunteer scheduling with EventAdmin" note (Settings → Display, off by default) is a plain link to the plugin page on WordPress.org and loads nothing from there. With none of these used, the plugin makes no external requests.
 
 == Privacy ==
 
 EventAdmin stores volunteer data in your own WordPress database: name, email address, and phone number on the user account, plus which shifts each person signed up for. Passwordless login uses a short-lived token in user meta. When CAPTCHA spam protection is enabled, blocked or suspicious registration attempts are logged with a timestamp, the submitted email, and the IP address.
 
 The plugin does not yet integrate with WordPress's personal-data export and erase tools, and it does not remove its data on uninstall (see the FAQ). To delete a volunteer's data, delete their WordPress user — their shift assignments are removed automatically.
+
+The optional deactivation survey sends nothing unless you press "Send & deactivate". It then emails your answer, the plugin version and the site language to the developer, and your website and email address only if you agreed to be contacted. The developer uses these answers only to improve the plugin and, if you agreed, to reply to you.
 
 == Screenshots ==
 
@@ -126,6 +129,12 @@ The plugin does not yet integrate with WordPress's personal-data export and eras
 9. Registration page — one-click sign-in via Google, Facebook, or X through the free Nextend Social Login plugin, or a password-free magic email link for everyone else
 
 == Changelog ==
+
+= Version 3.14.0 =
+* New: An optional, skippable survey when deactivating EventAdmin on the Plugins screen: pick a reason, add a note, and optionally let the developer contact you about what is missing. It never blocks deactivation, and nothing is sent unless you press "Send & deactivate" (see Privacy / External services)
+* New: "Tell us about your event" in the update notice opens a short, pre-filled email to the developer
+* New: Optional "Volunteer scheduling with EventAdmin" note under the shift list, the open positions and the sign-up form, to help other events find the plugin. Off by default, switch it on under Settings → Display
+* Improvement: Swiss, Canadian and Luxembourgish French sites (and other regional variants of German, Dutch and Norwegian, e.g. Belgian Dutch) now use the bundled translation instead of an incomplete community language pack
 
 = Version 3.13.1 =
 * Improvement: When "Create new volunteer" fails, the window now says whether the account may already exist and offers "Technical details" to copy for support: HTTP status, the step that failed, an error code and a reference number. No names, email addresses or server error texts are included
@@ -283,6 +292,9 @@ The plugin does not yet integrate with WordPress's personal-data export and eras
 For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 3.14.0 =
+Optional deactivation survey, "Tell us about your event" link, and an optional (off by default) "Volunteer scheduling with EventAdmin" note. Complete French for Swiss and Canadian sites. No breaking changes.
 
 = 3.13.1 =
 Clearer errors and copyable technical details when creating a volunteer fails, plus a Diagnostics page for administrators. No breaking changes.

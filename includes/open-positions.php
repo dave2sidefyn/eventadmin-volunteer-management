@@ -184,6 +184,8 @@ function eventadmin_open_positions_shortcode($atts): string
 
     echo '</div>';
 
+    echo eventadmin_credit_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts
+
     return ob_get_clean();
 }
 

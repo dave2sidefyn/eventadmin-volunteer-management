@@ -998,3 +998,28 @@ function eventadmin_enqueue_searchable_select(): void
     wp_enqueue_script('eventadmin-searchable-select', $url . 'js/searchable-select.js', [], filemtime($base . 'js/searchable-select.js'), true);
     wp_enqueue_style('eventadmin-searchable-select', $url . 'css/searchable-select.css', [], filemtime($base . 'css/searchable-select.css'));
 }
+
+/**
+ * The optional "Volunteer scheduling with EventAdmin" note under the volunteer-facing shift
+ * lists (shift selector, open positions, sign-up form). Off by default, and only shown once
+ * the site admin switches it on (Settings → Display → `eventadmin_show_credit`), as the
+ * wordpress.org plugin guidelines require for any credit link on the public site. Printed at
+ * most once per page, so the cockpit's embedded shift selector and a separate shortcode on
+ * the same page don't show it twice.
+ *
+ * @return string HTML, or '' when switched off or already printed.
+ */
+function eventadmin_credit_html(): string
+{
+    static $printed = false;
+    if ($printed || !get_option('eventadmin_show_credit', 0)) {
+        return '';
+    }
+    $printed = true;
+
+    $link = '<a href="' . esc_url('https://wordpress.org/plugins/eventadmin-volunteer-management/') . '" target="_blank" rel="noopener">EventAdmin</a>';
+    /* translators: %s is a link with the plugin name "EventAdmin". */
+    $text = sprintf(esc_html__('Volunteer scheduling with %s', 'eventadmin-volunteer-management'), $link);
+
+    return '<p class="eventadmin-credit">' . $text . '</p>';
+}

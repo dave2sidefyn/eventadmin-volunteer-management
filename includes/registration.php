@@ -354,6 +354,7 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
             // eventadmin_handle_registration() / eventadmin_handle_login_link_request()). ?>
             <script>document.querySelectorAll('.eventadmin-form input[name="eventadmin_hp"]').forEach(function (el) { el.value = '1'; });</script>
         <?php endif; ?>
+        <?php echo eventadmin_credit_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts ?>
     </div>
     <?php
     return ob_get_clean();

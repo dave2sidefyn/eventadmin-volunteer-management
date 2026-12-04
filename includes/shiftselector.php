@@ -331,6 +331,8 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         echo '</div>';
     }
 
+    echo eventadmin_credit_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts
+
     return ob_get_clean();
 }
 

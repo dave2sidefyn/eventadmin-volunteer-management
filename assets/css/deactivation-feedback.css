@@ -1,0 +1,113 @@
+/* Optional deactivation survey on the Plugins screen (includes/admin/deactivation-feedback.php). */
+.eventadmin-deactivation-feedback {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    padding: 24px;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .25);
+    color: #1d2327;
+}
+
+.eventadmin-deactivation-feedback::backdrop {
+    background: rgba(0, 0, 0, .55);
+}
+
+.eventadmin-deactivation-feedback h2 {
+    margin: 0 0 8px;
+    font-size: 1.3em;
+}
+
+.eventadmin-df-intro {
+    margin: 0 0 16px;
+}
+
+.eventadmin-df-reasons {
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+}
+
+.eventadmin-df-reason {
+    margin-bottom: 6px;
+}
+
+.eventadmin-df-reason > label,
+.eventadmin-df-consent {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.eventadmin-df-reason > label input,
+.eventadmin-df-consent input {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.eventadmin-df-reason-extra {
+    margin: 6px 0 10px 24px;
+}
+
+.eventadmin-df-reason-extra input[type="text"] {
+    width: 100%;
+    max-width: 100%;
+}
+
+.eventadmin-df-note {
+    margin: 4px 0 0;
+    color: #00631f;
+}
+
+.eventadmin-df-message-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.eventadmin-deactivation-feedback textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+.eventadmin-df-email {
+    margin: 8px 0 0 24px;
+}
+
+.eventadmin-df-email label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.eventadmin-df-email input {
+    width: 100%;
+    max-width: 100%;
+}
+
+.eventadmin-df-privacy {
+    margin: 16px 0;
+    color: #50575e;
+    font-size: 12px;
+}
+
+.eventadmin-df-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.eventadmin-df-actions-main {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.eventadmin-df-send.is-busy {
+    opacity: .7;
+    cursor: progress;
+}
