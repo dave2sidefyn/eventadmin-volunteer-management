@@ -71,7 +71,8 @@ function eventadmin_creation_respond(bool $success, array $data, string $code = 
 }
 
 add_action('admin_menu', static function () {
-    add_submenu_page('edit.php?post_type=eventadmin_shift', __('Diagnostics', 'eventadmin-volunteer-management'), __('Diagnostics', 'eventadmin-volunteer-management'), 'manage_options', 'eventadmin-diagnostics', 'eventadmin_render_creation_diagnostics');
+    // Under Tools rather than the Shifts menu: a support page, not something organizers need day to day.
+    add_management_page(__('EventAdmin Diagnostics', 'eventadmin-volunteer-management'), __('EventAdmin Diagnostics', 'eventadmin-volunteer-management'), 'manage_options', 'eventadmin-diagnostics', 'eventadmin_render_creation_diagnostics');
 }, 100);
 
 function eventadmin_render_creation_diagnostics(): void
@@ -79,7 +80,7 @@ function eventadmin_render_creation_diagnostics(): void
     if (!current_user_can('manage_options')) {
         return;
     }
-    echo '<div class="wrap"><h1>' . esc_html__('Diagnostics', 'eventadmin-volunteer-management') . '</h1>';
+    echo '<div class="wrap"><h1>' . esc_html__('EventAdmin Diagnostics', 'eventadmin-volunteer-management') . '</h1>';
     echo '<p>' . esc_html__('Recent volunteer creation requests, including completed requests. Stores up to 100 entries and shows the last 30 days; older entries are removed on the next request. An unfinished entry indicates an interrupted request; its stage is the last recorded step. Requests blocked before WordPress starts cannot appear here.', 'eventadmin-volunteer-management') . '</p>';
     $log = get_option('eventadmin_creation_diagnostics', []);
     $log = is_array($log) ? array_filter($log, static fn($entry) => ($entry['time'] ?? 0) >= time() - 30 * DAY_IN_SECONDS) : [];

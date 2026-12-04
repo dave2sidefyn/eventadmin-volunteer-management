@@ -129,7 +129,7 @@ The plugin does not yet integrate with WordPress's personal-data export and eras
 
 = Version 3.13.1 =
 * Improvement: When "Create new volunteer" fails, the window now says whether the account may already exist and offers "Technical details" to copy for support: HTTP status, the step that failed, an error code and a reference number. No names, email addresses or server error texts are included
-* New: Shifts → Diagnostics (administrators only) lists recent volunteer creation attempts from the last 30 days with their result, including requests that were interrupted by a timeout or PHP error
+* New: Tools → EventAdmin Diagnostics (administrators only) lists recent volunteer creation attempts from the last 30 days with their result, including requests that were interrupted by a timeout or PHP error
 
 = Version 3.13.0 =
 * New: EventAdmin registers its API operations as WordPress abilities (Abilities API, WordPress 6.9 and later): list, view and create shifts, dashboard numbers, departments, sign-up rules, documentation, and emailing a shift's volunteers. AI assistants and MCP clients that use WordPress abilities can work with EventAdmin without the separate eventadmin-mcp-server package. Same "Allow API access" switch and the same permissions as the REST API
