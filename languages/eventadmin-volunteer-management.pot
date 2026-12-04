@@ -4550,3 +4550,51 @@ msgstr ""
 #: includes/admin/documentation.php
 msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
 msgstr ""
+
+#: includes/admin/volunteer-list.php:347
+msgid "Technical details"
+msgstr ""
+
+#: includes/admin/volunteer-list.php:348
+msgid "Copy these details when asking for support. If the result is uncertain, check the volunteer list before trying again."
+msgstr ""
+
+#: includes/admin/volunteer-list.php:349
+msgid "Error details"
+msgstr ""
+
+#: includes/admin/volunteer-list.php:350
+msgid "Copy error details"
+msgstr ""
+
+#: includes/admin/volunteer-list.php:619
+msgid "Select the details above and copy them manually."
+msgstr ""
+
+#: includes/admin/volunteer-list.php:620
+msgid "The request could not be completed. Check the volunteer list before trying again. You can copy technical details below for support."
+msgstr ""
+
+#: includes/admin/volunteer-list.php:709
+msgid "The volunteer account was created, but a later step failed. Refresh the volunteer list before trying again."
+msgstr ""
+
+#: includes/admin/volunteer-list.php:710
+msgid "The request failed unexpectedly. Check the volunteer list before trying again."
+msgstr ""
+
+#: includes/admin/volunteer-list.php:764
+msgid "The volunteer account could not be created."
+msgstr ""
+
+#: includes/diagnostics.php:75
+msgid "EventAdmin Diagnostics"
+msgstr ""
+
+#: includes/diagnostics.php:84
+msgid "Recent volunteer creation requests, including completed requests. Stores up to 100 entries and shows the last 30 days; older entries are removed on the next request. An unfinished entry indicates an interrupted request; its stage is the last recorded step. Requests blocked before WordPress starts cannot appear here."
+msgstr ""
+
+#: includes/diagnostics.php:88
+msgid "No volunteer creation requests logged yet."
+msgstr ""
