@@ -5489,6 +5489,159 @@ msgstr "Nylige forespørsler om å opprette frivillige, også fullførte. Lagrer
 #: includes/diagnostics.php
 msgid "No volunteer creation requests logged yet."
 msgstr "Ingen forespørsler om å opprette frivillige er logget ennå."
+#: eventadmin-volunteer-management.php
+msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
+msgstr "Frivillige kan nå slå av bekreftelsene på e-post for egne påmeldinger og avmeldinger i profilen sin, og påminnelser sendes fra et klokkeslett du velger (Innstillinger → Kommunikasjon → Påminnelser, 09:00 som standard)."
+
+#: eventadmin-volunteer-management.php
+msgid "Tell us about your event"
+msgstr "Fortell oss om arrangementet ditt"
+
+#: eventadmin-volunteer-management.php
+msgid "Our event with EventAdmin"
+msgstr "Arrangementet vårt med EventAdmin"
+
+#: eventadmin-volunteer-management.php
+msgid ""
+"Hi David,\n"
+"\n"
+"Our event / association:\n"
+"Website:\n"
+"What we use EventAdmin for:\n"
+"What would make it even better:\n"
+msgstr ""
+"Hei David,\n"
+"\n"
+"Arrangementet / foreningen vår:\n"
+"Nettsted:\n"
+"Hva vi bruker EventAdmin til:\n"
+"Hva som ville gjort det enda bedre:\n"
+
+#. translators: %s is a link with the plugin name "EventAdmin".
+#: includes/helpers.php
+msgid "Volunteer scheduling with %s"
+msgstr "Frivilligplanlegging med %s"
+
+#: includes/admin/settings.php
+msgid "Help other events find EventAdmin"
+msgstr "Hjelp andre arrangementer med å finne EventAdmin"
+
+#: includes/admin/settings.php
+msgid "Show a small \"Volunteer scheduling with EventAdmin\" note"
+msgstr "Vis en liten merknad «Frivilligplanlegging med EventAdmin»"
+
+#: includes/admin/settings.php
+msgid "Adds one discreet line with a link to the plugin page under the shift list, the open positions and the sign-up form. Off by default. It helps other events and associations discover the free plugin."
+msgstr "Legger til én diskret linje med lenke til utvidelsessiden under vaktlisten, de ledige plassene og påmeldingsskjemaet. Av som standard. Det hjelper andre arrangementer og foreninger å oppdage den gratis utvidelsen."
+
+#: includes/admin/deactivation-feedback.php
+msgid "I was just trying it out"
+msgstr "Jeg prøvde det bare ut"
+
+#: includes/admin/deactivation-feedback.php
+msgid "A feature I need is missing"
+msgstr "Det mangler en funksjon jeg trenger"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which feature would you need?"
+msgstr "Hvilken funksjon trenger du?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "It is too complicated"
+msgstr "Det er for komplisert"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What was hard to use?"
+msgstr "Hva var vanskelig å bruke?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Something is not working"
+msgstr "Noe fungerer ikke"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What happened?"
+msgstr "Hva skjedde?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "I am switching to another tool"
+msgstr "Jeg bytter til et annet verktøy"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which tool?"
+msgstr "Hvilket verktøy?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Our event is over, we only need it again next time"
+msgstr "Arrangementet vårt er over, vi trenger det først neste gang"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Good to know: your shifts, volunteers and settings stay saved while the plugin is deactivated."
+msgstr "Greit å vite: vaktene, de frivillige og innstillingene dine blir lagret mens utvidelsen er deaktivert."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Other reason"
+msgstr "Annen grunn"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Quick question before you go"
+msgstr "Et kjapt spørsmål før du går"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Why are you deactivating EventAdmin? Your answer helps me make it better for every event. It is optional, you can skip it."
+msgstr "Hvorfor deaktiverer du EventAdmin? Svaret ditt hjelper meg å gjøre det bedre for alle arrangementer. Det er frivillig, du kan hoppe over det."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Reason for deactivating"
+msgstr "Grunn til deaktivering"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Anything else you would like to tell me? (optional)"
+msgstr "Er det noe annet du vil fortelle meg? (valgfritt)"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Yes, David (the developer) may contact me to look at what EventAdmin still needs."
+msgstr "Ja, David (utvikleren) kan kontakte meg for å se på hva EventAdmin fortsatt trenger."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Your email address"
+msgstr "E-postadressen din"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Only sent if you press \"Send & deactivate\": your answer, the plugin version and the site language, by email to the developer. Your website address and email address are only included if you tick the box above."
+msgstr "Sendes bare hvis du trykker på «Send og deaktiver»: svaret ditt, utvidelsesversjonen og språket på nettstedet, på e-post til utvikleren. Nettstedsadressen og e-postadressen din tas bare med hvis du krysser av i boksen over."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Skip & deactivate"
+msgstr "Hopp over og deaktiver"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Send & deactivate"
+msgstr "Send og deaktiver"
+
+#: includes/profile.php
+msgid "Email me a confirmation when I sign up for a shift"
+msgstr "Send meg en bekreftelse på e-post når jeg melder meg på en vakt"
+
+#: includes/profile.php
+msgid "Email me a confirmation when I cancel a shift"
+msgstr "Send meg en bekreftelse på e-post når jeg melder meg av en vakt"
+
+#: includes/profile.php
+msgid "Shift reminders and messages from the organizers are still sent."
+msgstr "Vaktpåminnelser og meldinger fra arrangørene sendes fortsatt."
+
+#: includes/admin/settings.php
+msgid "Send reminders from"
+msgstr "Send påminnelser fra"
+
+#: includes/admin/settings.php
+#, php-format
+msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Påminnelser sendes på sin dag fra dette klokkeslettet (nettstedets tidssone: %s). WordPress kjører planlagte oppgaver når nettstedet får besøk, så på et rolig nettsted kan de komme litt senere."
+
+#: includes/admin/documentation.php
+msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
+msgstr "Påminnelser sendes fra klokkeslettet under «Send påminnelser fra» (09:00 som standard, nettstedets tidssone). Frivillige kan slå av bekreftelsene på e-post for på- og avmeldinger de gjør selv i profilen sin; e-poster du sender når du legger dem til eller fjerner dem, sendes fortsatt."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "

@@ -4402,3 +4402,151 @@ msgstr ""
 #: includes/admin/settings.php:1031
 msgid "Email the organizer when a volunteer cancels"
 msgstr ""
+
+#: eventadmin-volunteer-management.php
+msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
+msgstr ""
+
+#: eventadmin-volunteer-management.php
+msgid "Tell us about your event"
+msgstr ""
+
+#: eventadmin-volunteer-management.php
+msgid "Our event with EventAdmin"
+msgstr ""
+
+#: eventadmin-volunteer-management.php
+msgid ""
+"Hi David,\n"
+"\n"
+"Our event / association:\n"
+"Website:\n"
+"What we use EventAdmin for:\n"
+"What would make it even better:\n"
+msgstr ""
+
+#. translators: %s is a link with the plugin name "EventAdmin".
+#: includes/helpers.php
+msgid "Volunteer scheduling with %s"
+msgstr ""
+
+#: includes/admin/settings.php
+msgid "Help other events find EventAdmin"
+msgstr ""
+
+#: includes/admin/settings.php
+msgid "Show a small \"Volunteer scheduling with EventAdmin\" note"
+msgstr ""
+
+#: includes/admin/settings.php
+msgid "Adds one discreet line with a link to the plugin page under the shift list, the open positions and the sign-up form. Off by default. It helps other events and associations discover the free plugin."
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "I was just trying it out"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "A feature I need is missing"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which feature would you need?"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "It is too complicated"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "What was hard to use?"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Something is not working"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "What happened?"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "I am switching to another tool"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which tool?"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Our event is over, we only need it again next time"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Good to know: your shifts, volunteers and settings stay saved while the plugin is deactivated."
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Other reason"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Quick question before you go"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Why are you deactivating EventAdmin? Your answer helps me make it better for every event. It is optional, you can skip it."
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Reason for deactivating"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Anything else you would like to tell me? (optional)"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Yes, David (the developer) may contact me to look at what EventAdmin still needs."
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Your email address"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Only sent if you press \"Send & deactivate\": your answer, the plugin version and the site language, by email to the developer. Your website address and email address are only included if you tick the box above."
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Skip & deactivate"
+msgstr ""
+
+#: includes/admin/deactivation-feedback.php
+msgid "Send & deactivate"
+msgstr ""
+
+#: includes/profile.php
+msgid "Email me a confirmation when I sign up for a shift"
+msgstr ""
+
+#: includes/profile.php
+msgid "Email me a confirmation when I cancel a shift"
+msgstr ""
+
+#: includes/profile.php
+msgid "Shift reminders and messages from the organizers are still sent."
+msgstr ""
+
+#: includes/admin/settings.php
+msgid "Send reminders from"
+msgstr ""
+
+#: includes/admin/settings.php
+#, php-format
+msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr ""
+
+#: includes/admin/documentation.php
+msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
+msgstr ""

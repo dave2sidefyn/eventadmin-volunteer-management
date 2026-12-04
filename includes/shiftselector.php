@@ -331,6 +331,8 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         echo '</div>';
     }
 
+    echo eventadmin_credit_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts
+
     return ob_get_clean();
 }
 
@@ -449,7 +451,9 @@ function eventadmin_assign_ajax(): void
     // Save assignment
     add_post_meta($shift_id, 'assigned_user_' . $user_id, $user_id);
     eventadmin_log_shift_activity('assign', $user_id, $shift_id, 'self');
-    eventadmin_send_shift_un_assignment_notification($user_id, $shift_id, 'assign');
+    // The organizer email follows its own setting; the volunteer's confirmation follows
+    // their profile preference (both on unless switched off).
+    eventadmin_send_shift_un_assignment_notification($user_id, $shift_id, 'assign', true, eventadmin_volunteer_wants_shift_email($user_id, 'assign'));
 
     $names = eventadmin_get_user_display_names($shift_id);
     $count = eventadmin_count_assignments($shift_id);
@@ -513,7 +517,7 @@ function eventadmin_unassign_ajax(): void
     if (get_post_meta($shift_id, $meta_key, true)) {
         delete_post_meta($shift_id, $meta_key);
         eventadmin_log_shift_activity('unassign', $user_id, $shift_id, 'self');
-        eventadmin_send_shift_un_assignment_notification($user_id, $shift_id, 'unassign');
+        eventadmin_send_shift_un_assignment_notification($user_id, $shift_id, 'unassign', true, eventadmin_volunteer_wants_shift_email($user_id, 'unassign'));
 
         $names = eventadmin_get_user_display_names($shift_id);
         $count = eventadmin_count_assignments($shift_id);

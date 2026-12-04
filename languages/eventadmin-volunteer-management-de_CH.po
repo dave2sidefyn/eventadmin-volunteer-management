@@ -5584,6 +5584,159 @@ msgstr "Die letzten Anfragen zum Erstellen von Volunteers, auch erfolgreiche. Ge
 #: includes/diagnostics.php
 msgid "No volunteer creation requests logged yet."
 msgstr "Noch keine Anfragen zum Erstellen von Volunteers protokolliert."
+#: eventadmin-volunteer-management.php
+msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
+msgstr "Volunteers können die Bestätigungsmails für ihre eigenen An- und Abmeldungen jetzt im Profil ausschalten, und Erinnerungen gehen ab einer Uhrzeit deiner Wahl raus (Einstellungen → Kommunikation → Erinnerungen, standardmässig 9:00)."
+
+#: eventadmin-volunteer-management.php
+msgid "Tell us about your event"
+msgstr "Erzähl uns von deinem Fest"
+
+#: eventadmin-volunteer-management.php
+msgid "Our event with EventAdmin"
+msgstr "Unser Fest mit EventAdmin"
+
+#: eventadmin-volunteer-management.php
+msgid ""
+"Hi David,\n"
+"\n"
+"Our event / association:\n"
+"Website:\n"
+"What we use EventAdmin for:\n"
+"What would make it even better:\n"
+msgstr ""
+"Hallo David\n"
+"\n"
+"Unser Fest / unser Verein:\n"
+"Website:\n"
+"Wofür wir EventAdmin nutzen:\n"
+"Was es noch besser machen würde:\n"
+
+#. translators: %s is a link with the plugin name "EventAdmin".
+#: includes/helpers.php
+msgid "Volunteer scheduling with %s"
+msgstr "Helferplanung mit %s"
+
+#: includes/admin/settings.php
+msgid "Help other events find EventAdmin"
+msgstr "Anderen Veranstaltungen helfen, EventAdmin zu finden"
+
+#: includes/admin/settings.php
+msgid "Show a small \"Volunteer scheduling with EventAdmin\" note"
+msgstr "Einen kleinen Hinweis „Helferplanung mit EventAdmin“ anzeigen"
+
+#: includes/admin/settings.php
+msgid "Adds one discreet line with a link to the plugin page under the shift list, the open positions and the sign-up form. Off by default. It helps other events and associations discover the free plugin."
+msgstr "Fügt unter der Schichtliste, den offenen Stellen und dem Anmeldeformular eine unauffällige Zeile mit einem Link zur Plugin-Seite hinzu. Standardmässig aus. So entdecken andere Veranstaltungen und Vereine das kostenlose Plugin."
+
+#: includes/admin/deactivation-feedback.php
+msgid "I was just trying it out"
+msgstr "Ich habe es nur ausprobiert"
+
+#: includes/admin/deactivation-feedback.php
+msgid "A feature I need is missing"
+msgstr "Mir fehlt eine Funktion, die ich brauche"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which feature would you need?"
+msgstr "Welche Funktion bräuchtest du?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "It is too complicated"
+msgstr "Es ist zu kompliziert"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What was hard to use?"
+msgstr "Was war schwierig zu bedienen?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Something is not working"
+msgstr "Etwas funktioniert nicht"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What happened?"
+msgstr "Was ist passiert?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "I am switching to another tool"
+msgstr "Ich wechsle zu einem anderen Tool"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which tool?"
+msgstr "Welches Tool?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Our event is over, we only need it again next time"
+msgstr "Unser Fest ist vorbei, wir brauchen es erst beim nächsten Mal wieder"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Good to know: your shifts, volunteers and settings stay saved while the plugin is deactivated."
+msgstr "Gut zu wissen: Deine Schichten, Volunteers und Einstellungen bleiben gespeichert, solange das Plugin deaktiviert ist."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Other reason"
+msgstr "Anderer Grund"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Quick question before you go"
+msgstr "Kurze Frage, bevor du gehst"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Why are you deactivating EventAdmin? Your answer helps me make it better for every event. It is optional, you can skip it."
+msgstr "Warum deaktivierst du EventAdmin? Deine Antwort hilft mir, es für alle Feste und Vereine besser zu machen. Sie ist freiwillig, du kannst sie überspringen."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Reason for deactivating"
+msgstr "Grund für die Deaktivierung"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Anything else you would like to tell me? (optional)"
+msgstr "Möchtest du mir sonst noch etwas sagen? (freiwillig)"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Yes, David (the developer) may contact me to look at what EventAdmin still needs."
+msgstr "Ja, David (der Entwickler) darf mich kontaktieren, um gemeinsam anzuschauen, was EventAdmin noch braucht."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Your email address"
+msgstr "Deine E-Mail-Adresse"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Only sent if you press \"Send & deactivate\": your answer, the plugin version and the site language, by email to the developer. Your website address and email address are only included if you tick the box above."
+msgstr "Wird nur gesendet, wenn du auf „Senden & deaktivieren“ klickst: deine Antwort, die Plugin-Version und die Sprache der Website, per E-Mail an den Entwickler. Deine Website-Adresse und E-Mail-Adresse werden nur mitgeschickt, wenn du das Häkchen oben setzt."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Skip & deactivate"
+msgstr "Überspringen & deaktivieren"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Send & deactivate"
+msgstr "Senden & deaktivieren"
+
+#: includes/profile.php
+msgid "Email me a confirmation when I sign up for a shift"
+msgstr "Bestätigung per E-Mail, wenn ich mich für eine Schicht anmelde"
+
+#: includes/profile.php
+msgid "Email me a confirmation when I cancel a shift"
+msgstr "Bestätigung per E-Mail, wenn ich mich von einer Schicht abmelde"
+
+#: includes/profile.php
+msgid "Shift reminders and messages from the organizers are still sent."
+msgstr "Schicht-Erinnerungen und Nachrichten der Organisatoren bekommst du weiterhin."
+
+#: includes/admin/settings.php
+msgid "Send reminders from"
+msgstr "Erinnerungen senden ab"
+
+#: includes/admin/settings.php
+#, php-format
+msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Erinnerungen gehen an ihrem Tag ab dieser Uhrzeit raus (Zeitzone der Website: %s). WordPress führt geplante Aufgaben aus, wenn die Website besucht wird; auf einer ruhigen Website können sie daher etwas später ankommen."
+
+#: includes/admin/documentation.php
+msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
+msgstr "Erinnerungen gehen ab der Uhrzeit unter „Erinnerungen senden ab“ raus (standardmässig 9:00, Zeitzone der Website). Volunteers können die Bestätigungsmails für An- und Abmeldungen, die sie selbst machen, in ihrem Profil ausschalten; E-Mails, die du beim Hinzufügen oder Entfernen verschickst, gehen weiterhin raus."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "

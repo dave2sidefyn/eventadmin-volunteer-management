@@ -391,6 +391,30 @@ function eventadmin_send_shift_un_assignment_notification(
 }
 
 /**
+ * Whether a volunteer wants the confirmation email for a sign-up ('assign') or cancellation
+ * ('unassign') they made themselves. Both default to on; a volunteer switches them off in
+ * their profile (user meta eventadmin_email_on_assign / eventadmin_email_on_unassign = '0').
+ * Only consulted for self-service sign-ups and cancellations: when a manager adds or removes
+ * someone and ticks "notify", that email still goes out, since the volunteer didn't do it.
+ */
+function eventadmin_volunteer_wants_shift_email(int $user_id, string $action): bool
+{
+    $key = $action === 'assign' ? 'eventadmin_email_on_assign' : 'eventadmin_email_on_unassign';
+    return get_user_meta($user_id, $key, true) !== '0';
+}
+
+/**
+ * The hour of the day (0–23, site time zone) from which reminder emails go out on their day.
+ * Defaults to 9: the reminder cron runs hourly, so before 3.15.0 reminders went out shortly
+ * after midnight.
+ */
+function eventadmin_get_reminder_hour(): int
+{
+    $hour = (int) get_option('eventadmin_email_reminder_hour', 9);
+    return ($hour >= 0 && $hour <= 23) ? $hour : 9;
+}
+
+/**
  * Sends a reminder email for an upcoming shift.
  *
  * @param int $user_id Volunteer ID.
@@ -472,6 +496,12 @@ function eventadmin_send_scheduled_shift_reminders(): void
     $tz          = wp_timezone();
     $today       = new DateTimeImmutable('now', $tz);
     $today_date  = $today->format('Y-m-d');
+
+    // Not before the configured hour (Settings → Communication → Shift Reminders). The
+    // per-volunteer "sent" flag keeps the later hourly runs of the same day from re-sending.
+    if ((int) $today->format('G') < eventadmin_get_reminder_hour()) {
+        return;
+    }
     $latest_day  = max($days);
     $window_end  = $today->modify('+' . ($latest_day + 1) . ' days')->format('Y-m-d\TH:i');
 

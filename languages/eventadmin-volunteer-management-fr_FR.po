@@ -5603,6 +5603,159 @@ msgstr "Demandes récentes de création de bénévoles, y compris celles qui ont
 #: includes/diagnostics.php
 msgid "No volunteer creation requests logged yet."
 msgstr "Aucune demande de création de bénévole enregistrée pour l’instant."
+#: eventadmin-volunteer-management.php
+msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
+msgstr "Les bénévoles peuvent désormais désactiver dans leur profil les e-mails de confirmation de leurs propres inscriptions et annulations, et les rappels partent à partir de l’heure de votre choix (Paramètres → Communication → Rappels, 9 h par défaut)."
+
+#: eventadmin-volunteer-management.php
+msgid "Tell us about your event"
+msgstr "Parlez-nous de votre événement"
+
+#: eventadmin-volunteer-management.php
+msgid "Our event with EventAdmin"
+msgstr "Notre événement avec EventAdmin"
+
+#: eventadmin-volunteer-management.php
+msgid ""
+"Hi David,\n"
+"\n"
+"Our event / association:\n"
+"Website:\n"
+"What we use EventAdmin for:\n"
+"What would make it even better:\n"
+msgstr ""
+"Bonjour David,\n"
+"\n"
+"Notre événement / association :\n"
+"Site web :\n"
+"Ce pour quoi nous utilisons EventAdmin :\n"
+"Ce qui le rendrait encore meilleur :\n"
+
+#. translators: %s is a link with the plugin name "EventAdmin".
+#: includes/helpers.php
+msgid "Volunteer scheduling with %s"
+msgstr "Planification des bénévoles avec %s"
+
+#: includes/admin/settings.php
+msgid "Help other events find EventAdmin"
+msgstr "Aider d’autres événements à trouver EventAdmin"
+
+#: includes/admin/settings.php
+msgid "Show a small \"Volunteer scheduling with EventAdmin\" note"
+msgstr "Afficher une petite mention « Planification des bénévoles avec EventAdmin »"
+
+#: includes/admin/settings.php
+msgid "Adds one discreet line with a link to the plugin page under the shift list, the open positions and the sign-up form. Off by default. It helps other events and associations discover the free plugin."
+msgstr "Ajoute une ligne discrète avec un lien vers la page de l’extension sous la liste des créneaux, les postes à pourvoir et le formulaire d’inscription. Désactivé par défaut. Cela aide d’autres événements et associations à découvrir cette extension gratuite."
+
+#: includes/admin/deactivation-feedback.php
+msgid "I was just trying it out"
+msgstr "Je voulais seulement l’essayer"
+
+#: includes/admin/deactivation-feedback.php
+msgid "A feature I need is missing"
+msgstr "Il manque une fonction dont j’ai besoin"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which feature would you need?"
+msgstr "De quelle fonction auriez-vous besoin ?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "It is too complicated"
+msgstr "C’est trop compliqué"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What was hard to use?"
+msgstr "Qu’est-ce qui était difficile à utiliser ?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Something is not working"
+msgstr "Quelque chose ne fonctionne pas"
+
+#: includes/admin/deactivation-feedback.php
+msgid "What happened?"
+msgstr "Que s’est-il passé ?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "I am switching to another tool"
+msgstr "Je passe à un autre outil"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Which tool?"
+msgstr "Quel outil ?"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Our event is over, we only need it again next time"
+msgstr "Notre événement est terminé, nous n’en aurons besoin que la prochaine fois"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Good to know: your shifts, volunteers and settings stay saved while the plugin is deactivated."
+msgstr "Bon à savoir : vos créneaux, bénévoles et paramètres restent enregistrés tant que l’extension est désactivée."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Other reason"
+msgstr "Autre raison"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Quick question before you go"
+msgstr "Une petite question avant de partir"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Why are you deactivating EventAdmin? Your answer helps me make it better for every event. It is optional, you can skip it."
+msgstr "Pourquoi désactivez-vous EventAdmin ? Votre réponse m’aide à l’améliorer pour tous les événements. Elle est facultative, vous pouvez la passer."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Reason for deactivating"
+msgstr "Raison de la désactivation"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Anything else you would like to tell me? (optional)"
+msgstr "Autre chose à me dire ? (facultatif)"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Yes, David (the developer) may contact me to look at what EventAdmin still needs."
+msgstr "Oui, David (le développeur) peut me contacter pour voir ensemble ce qui manque encore à EventAdmin."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Your email address"
+msgstr "Votre adresse e-mail"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Only sent if you press \"Send & deactivate\": your answer, the plugin version and the site language, by email to the developer. Your website address and email address are only included if you tick the box above."
+msgstr "Envoyé uniquement si vous cliquez sur « Envoyer et désactiver » : votre réponse, la version de l’extension et la langue du site, par e-mail au développeur. L’adresse de votre site et votre adresse e-mail ne sont incluses que si vous cochez la case ci-dessus."
+
+#: includes/admin/deactivation-feedback.php
+msgid "Skip & deactivate"
+msgstr "Passer et désactiver"
+
+#: includes/admin/deactivation-feedback.php
+msgid "Send & deactivate"
+msgstr "Envoyer et désactiver"
+
+#: includes/profile.php
+msgid "Email me a confirmation when I sign up for a shift"
+msgstr "M’envoyer une confirmation par e-mail quand je m’inscris à un créneau"
+
+#: includes/profile.php
+msgid "Email me a confirmation when I cancel a shift"
+msgstr "M’envoyer une confirmation par e-mail quand j’annule un créneau"
+
+#: includes/profile.php
+msgid "Shift reminders and messages from the organizers are still sent."
+msgstr "Les rappels de créneaux et les messages des organisateurs restent envoyés."
+
+#: includes/admin/settings.php
+msgid "Send reminders from"
+msgstr "Envoyer les rappels à partir de"
+
+#: includes/admin/settings.php
+#, php-format
+msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Les rappels partent le jour prévu à partir de cette heure (fuseau horaire du site : %s). WordPress exécute les tâches planifiées lors des visites du site ; sur un site peu fréquenté, ils peuvent donc arriver un peu plus tard."
+
+#: includes/admin/documentation.php
+msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
+msgstr "Les rappels partent à partir de l’heure réglée sous « Envoyer les rappels à partir de » (9 h par défaut, fuseau horaire du site). Les bénévoles peuvent désactiver dans leur profil les e-mails de confirmation des inscriptions et annulations qu’ils font eux-mêmes ; les e-mails que vous envoyez en les ajoutant ou en les retirant partent toujours."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "
