@@ -57,6 +57,10 @@ msgstr ""
 msgid "EventAdmin %s is here!"
 msgstr ""
 
+#: eventadmin-volunteer-management.php
+msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
+msgstr ""
+
 #: eventadmin-volunteer-management.php:278
 msgid "Organizer emails for sign-ups and cancellations can now be switched off separately (Settings → Communication), and \"Copy shifts\" can copy the volunteers into a repeating series too."
 msgstr ""
@@ -4404,22 +4408,18 @@ msgid "Email the organizer when a volunteer cancels"
 msgstr ""
 
 #: eventadmin-volunteer-management.php
-msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
+msgid "Tell us how you use EventAdmin"
 msgstr ""
 
 #: eventadmin-volunteer-management.php
-msgid "Tell us about your event"
-msgstr ""
-
-#: eventadmin-volunteer-management.php
-msgid "Our event with EventAdmin"
+msgid "How we use EventAdmin"
 msgstr ""
 
 #: eventadmin-volunteer-management.php
 msgid ""
 "Hi David,\n"
 "\n"
-"Our event / association:\n"
+"Our organization:\n"
 "Website:\n"
 "What we use EventAdmin for:\n"
 "What would make it even better:\n"
@@ -4526,27 +4526,50 @@ msgstr ""
 msgid "Send & deactivate"
 msgstr ""
 
-#: includes/profile.php
-msgid "Email me a confirmation when I sign up for a shift"
+#: includes/admin/volunteer-list.php:347
+msgid "Technical details"
 msgstr ""
 
-#: includes/profile.php
-msgid "Email me a confirmation when I cancel a shift"
+#: includes/admin/volunteer-list.php:348
+msgid "Copy these details when asking for support. If the result is uncertain, check the volunteer list before trying again."
 msgstr ""
 
-#: includes/profile.php
-msgid "Shift reminders and messages from the organizers are still sent."
+#: includes/admin/volunteer-list.php:349
+msgid "Error details"
 msgstr ""
 
-#: includes/admin/settings.php
-msgid "Send reminders from"
+#: includes/admin/volunteer-list.php:350
+msgid "Copy error details"
 msgstr ""
 
-#: includes/admin/settings.php
-#, php-format
-msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+#: includes/admin/volunteer-list.php:619
+msgid "Select the details above and copy them manually."
 msgstr ""
 
-#: includes/admin/documentation.php
-msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
+#: includes/admin/volunteer-list.php:620
+msgid "The request could not be completed. Check the volunteer list before trying again. You can copy technical details below for support."
+msgstr ""
+
+#: includes/admin/volunteer-list.php:709
+msgid "The volunteer account was created, but a later step failed. Refresh the volunteer list before trying again."
+msgstr ""
+
+#: includes/admin/volunteer-list.php:710
+msgid "The request failed unexpectedly. Check the volunteer list before trying again."
+msgstr ""
+
+#: includes/admin/volunteer-list.php:764
+msgid "The volunteer account could not be created."
+msgstr ""
+
+#: includes/diagnostics.php:75
+msgid "EventAdmin Diagnostics"
+msgstr ""
+
+#: includes/diagnostics.php:84
+msgid "Recent volunteer creation requests, including completed requests. Stores up to 100 entries and shows the last 30 days; older entries are removed on the next request. An unfinished entry indicates an interrupted request; its stage is the last recorded step. Requests blocked before WordPress starts cannot appear here."
+msgstr ""
+
+#: includes/diagnostics.php:88
+msgid "No volunteer creation requests logged yet."
 msgstr ""

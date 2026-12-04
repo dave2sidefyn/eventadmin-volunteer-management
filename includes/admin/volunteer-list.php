@@ -615,7 +615,7 @@ function eventadmin_volunteer_list_page(): void
         'ajax_url'      => admin_url('admin-ajax.php'),
         'version'       => EVENTADMIN_VERSION,
         'i18n_diagnostic' => [
-            'copied' => __('Copied.', 'eventadmin-volunteer-management'),
+            'copied' => __('Copied!', 'eventadmin-volunteer-management'),
             'copy_failed' => __('Select the details above and copy them manually.', 'eventadmin-volunteer-management'),
             'request_failed' => __('The request could not be completed. Check the volunteer list before trying again. You can copy technical details below for support.', 'eventadmin-volunteer-management'),
         ],

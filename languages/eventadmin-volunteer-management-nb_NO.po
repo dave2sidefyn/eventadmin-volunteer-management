@@ -5490,29 +5490,25 @@ msgstr "Nylige forespørsler om å opprette frivillige, også fullførte. Lagrer
 msgid "No volunteer creation requests logged yet."
 msgstr "Ingen forespørsler om å opprette frivillige er logget ennå."
 #: eventadmin-volunteer-management.php
-msgid "Volunteers can now switch off the confirmation emails for their own sign-ups and cancellations in their profile, and reminders go out from a time you choose (Settings → Communication → Reminders, 9:00 by default)."
-msgstr "Frivillige kan nå slå av bekreftelsene på e-post for egne påmeldinger og avmeldinger i profilen sin, og påminnelser sendes fra et klokkeslett du velger (Innstillinger → Kommunikasjon → Påminnelser, 09:00 som standard)."
+msgid "Tell us how you use EventAdmin"
+msgstr "Fortell oss hvordan du bruker EventAdmin"
 
 #: eventadmin-volunteer-management.php
-msgid "Tell us about your event"
-msgstr "Fortell oss om arrangementet ditt"
-
-#: eventadmin-volunteer-management.php
-msgid "Our event with EventAdmin"
-msgstr "Arrangementet vårt med EventAdmin"
+msgid "How we use EventAdmin"
+msgstr "Slik bruker vi EventAdmin"
 
 #: eventadmin-volunteer-management.php
 msgid ""
 "Hi David,\n"
 "\n"
-"Our event / association:\n"
+"Our organization:\n"
 "Website:\n"
 "What we use EventAdmin for:\n"
 "What would make it even better:\n"
 msgstr ""
 "Hei David,\n"
 "\n"
-"Arrangementet / foreningen vår:\n"
+"Organisasjonen vår:\n"
 "Nettsted:\n"
 "Hva vi bruker EventAdmin til:\n"
 "Hva som ville gjort det enda bedre:\n"
@@ -5617,31 +5613,6 @@ msgstr "Hopp over og deaktiver"
 #: includes/admin/deactivation-feedback.php
 msgid "Send & deactivate"
 msgstr "Send og deaktiver"
-
-#: includes/profile.php
-msgid "Email me a confirmation when I sign up for a shift"
-msgstr "Send meg en bekreftelse på e-post når jeg melder meg på en vakt"
-
-#: includes/profile.php
-msgid "Email me a confirmation when I cancel a shift"
-msgstr "Send meg en bekreftelse på e-post når jeg melder meg av en vakt"
-
-#: includes/profile.php
-msgid "Shift reminders and messages from the organizers are still sent."
-msgstr "Vaktpåminnelser og meldinger fra arrangørene sendes fortsatt."
-
-#: includes/admin/settings.php
-msgid "Send reminders from"
-msgstr "Send påminnelser fra"
-
-#: includes/admin/settings.php
-#, php-format
-msgid "Reminders go out on their day from this time on (site time zone: %s). WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
-msgstr "Påminnelser sendes på sin dag fra dette klokkeslettet (nettstedets tidssone: %s). WordPress kjører planlagte oppgaver når nettstedet får besøk, så på et rolig nettsted kan de komme litt senere."
-
-#: includes/admin/documentation.php
-msgid "Reminders go out from the time set under \"Send reminders from\" (9:00 by default, site time zone). Volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves in their profile; emails you send when adding or removing them still go out."
-msgstr "Påminnelser sendes fra klokkeslettet under «Send påminnelser fra» (09:00 som standard, nettstedets tidssone). Frivillige kan slå av bekreftelsene på e-post for på- og avmeldinger de gjør selv i profilen sin; e-poster du sender når du legger dem til eller fjerner dem, sendes fortsatt."
 
 #~ msgid ""
 #~ "Repeat shifts every N weeks or months, ending on a date or after a number "

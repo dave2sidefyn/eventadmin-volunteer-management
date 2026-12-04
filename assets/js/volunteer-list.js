@@ -86,6 +86,15 @@ jQuery(function ($) {
     updateCount();
 
     // Create new volunteer
+    // Set once a volunteer was created but the login email failed: the window stays open so the
+    // warning and its details can be read and copied, and closing it then reloads the list.
+    let reloadOnCreateClose = false;
+    $(document).on('click', '#eventadmin-create-volunteer-modal', function (e) {
+        if (reloadOnCreateClose && (e.target === this || $(e.target).closest('.eventadmin-modal-close').length)) {
+            location.reload();
+        }
+    });
+
     function showCreationDetails(xhr, diagnostic, failure) {
         const details = diagnostic || {};
         const reference = details.reference || xhr.getResponseHeader('X-EventAdmin-Reference') || '';
@@ -168,6 +177,7 @@ jQuery(function ($) {
                 const failed = !!(res.data && res.data.mail_failed);
                 $result.css('color', failed ? '#d63638' : '').text((res.data && res.data.message) || cfg.i18n.volunteer_created);
                 if (failed) {
+                    reloadOnCreateClose = true;
                     showCreationDetails(xhr, res.data && res.data.diagnostic, 'email_failed');
                 } else {
                     setTimeout(function () { location.reload(); }, 800);

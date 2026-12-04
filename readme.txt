@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.15.0
+Stable tag: 3.14.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -130,19 +130,13 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 
 == Changelog ==
 
-= Version 3.15.0 =
-* New: Volunteers can switch off the confirmation emails for shifts they sign up for or cancel themselves, in their profile. Both stay on by default, and emails sent when a manager adds or removes them still go out
-* New: "Send reminders from" under Settings → Communication → Reminders sets the time of day reminder emails go out. The default is 9:00; before, reminders went out shortly after midnight
-
 = Version 3.14.0 =
 * New: An optional, skippable survey when deactivating EventAdmin on the Plugins screen: pick a reason, add a note, and optionally let the developer contact you about what is missing. It never blocks deactivation, and nothing is sent unless you press "Send & deactivate" (see Privacy / External services)
-* New: "Tell us about your event" in the update notice opens a short, pre-filled email to the developer
+* New: "Tell us how you use EventAdmin" in the update notice opens a short, pre-filled email to the developer
 * New: Optional "Volunteer scheduling with EventAdmin" note under the shift list, the open positions and the sign-up form, to help other events find the plugin. Off by default, switch it on under Settings → Display
-* Improvement: Swiss, Canadian and Luxembourgish French sites (and other regional variants of German, Dutch and Norwegian, e.g. Belgian Dutch) now use the bundled translation instead of an incomplete community language pack
-
-= Version 3.13.1 =
 * Improvement: When "Create new volunteer" fails, the window now says whether the account may already exist and offers "Technical details" to copy for support: HTTP status, the step that failed, an error code and a reference number. No names, email addresses or server error texts are included
 * New: Tools → EventAdmin Diagnostics (administrators only) lists recent volunteer creation attempts from the last 30 days with their result, including requests that were interrupted by a timeout or PHP error
+* Improvement: Swiss, Canadian and Luxembourgish French sites (and other regional variants of German, Dutch and Norwegian, e.g. Belgian Dutch) now use the bundled translation instead of an incomplete community language pack
 
 = Version 3.13.0 =
 * New: EventAdmin registers its API operations as WordPress abilities (Abilities API, WordPress 6.9 and later): list, view and create shifts, dashboard numbers, departments, sign-up rules, documentation, and emailing a shift's volunteers. AI assistants and MCP clients that use WordPress abilities can work with EventAdmin without the separate eventadmin-mcp-server package. Same "Allow API access" switch and the same permissions as the REST API
@@ -297,14 +291,8 @@ For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
 
-= 3.15.0 =
-Volunteers can switch off their own sign-up and cancellation emails, and reminders now go out from 9:00 instead of midnight (adjustable). No breaking changes.
-
 = 3.14.0 =
-Optional deactivation survey, "Tell us about your event" link, and an optional (off by default) "Volunteer scheduling with EventAdmin" note. Complete French for Swiss and Canadian sites. No breaking changes.
-
-= 3.13.1 =
-Clearer errors and copyable technical details when creating a volunteer fails, plus a Diagnostics page for administrators. No breaking changes.
+Clearer errors with copyable technical details when creating a volunteer fails, plus Tools → EventAdmin Diagnostics. Optional deactivation survey, "Tell us how you use EventAdmin" link, and an optional (off by default) "Volunteer scheduling with EventAdmin" note. Complete French for Swiss and Canadian sites. No breaking changes.
 
 = 3.13.0 =
 Tested with WordPress 7.2. EventAdmin's API is now also available as WordPress abilities for AI assistants. No breaking changes.

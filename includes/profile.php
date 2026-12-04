@@ -25,8 +25,6 @@ function eventadmin_profile_shortcode(): bool|string|null
     $announcements = get_user_meta($user->ID, 'eventadmin_announcements', true);
     // Default: opted-in (empty meta = 1)
     $announcements = ($announcements === '0') ? 0 : 1;
-    $email_on_assign   = eventadmin_volunteer_wants_shift_email($user->ID, 'assign');
-    $email_on_unassign = eventadmin_volunteer_wants_shift_email($user->ID, 'unassign');
     // Only departments this volunteer can see are offered — a volunteer can't subscribe to
     // something they can't see (hidden departments, or ones outside their shift access).
     $departments = array_values(array_filter(
@@ -97,17 +95,6 @@ function eventadmin_profile_shortcode(): bool|string|null
                 <input type="checkbox" name="eventadmin_announcements" value="1"<?php checked($announcements, 1); ?>>
                 <?php esc_html_e('Receive announcements about new shifts and events', 'eventadmin-volunteer-management'); ?>
             </label>
-
-            <label class="eventadmin-checkbox-label">
-                <input type="checkbox" name="eventadmin_email_on_assign" value="1"<?php checked($email_on_assign); ?>>
-                <?php esc_html_e('Email me a confirmation when I sign up for a shift', 'eventadmin-volunteer-management'); ?>
-            </label>
-
-            <label class="eventadmin-checkbox-label">
-                <input type="checkbox" name="eventadmin_email_on_unassign" value="1"<?php checked($email_on_unassign); ?>>
-                <?php esc_html_e('Email me a confirmation when I cancel a shift', 'eventadmin-volunteer-management'); ?>
-            </label>
-            <p class="eventadmin-field-hint"><?php esc_html_e('Shift reminders and messages from the organizers are still sent.', 'eventadmin-volunteer-management'); ?></p>
 
             <?php if (!empty($departments)) :
                 $department_checkboxes_js_path = plugin_dir_path(__FILE__) . '../assets/js/department-checkboxes.js';
@@ -188,10 +175,6 @@ function eventadmin_handle_profile_update(): void
 
     $announcements = isset($_POST['eventadmin_announcements']) ? 1 : 0;
     update_user_meta($user_id, 'eventadmin_announcements', $announcements);
-
-    // Stored as '1'/'0' so an unset meta (accounts from before 3.15.0) still means "on".
-    update_user_meta($user_id, 'eventadmin_email_on_assign', isset($_POST['eventadmin_email_on_assign']) ? '1' : '0');
-    update_user_meta($user_id, 'eventadmin_email_on_unassign', isset($_POST['eventadmin_email_on_unassign']) ? '1' : '0');
 
     $posted_departments = (isset($_POST['eventadmin_department']) && is_array($_POST['eventadmin_department']))
         ? wp_unslash($_POST['eventadmin_department'])
