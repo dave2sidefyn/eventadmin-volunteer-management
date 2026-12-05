@@ -37,6 +37,23 @@
     margin: 0;
 }
 
+.eventadmin-email-preferences {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.8rem 0.2rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.eventadmin-email-preferences legend {
+    font-weight: bold;
+    padding: 0 0.3rem;
+}
+
+.eventadmin-form-wrapper .eventadmin-email-preferences .eventadmin-field-hint {
+    margin: 0 0 0.6rem;
+}
+
 .eventadmin-departments-toggle {
     margin: -0.3rem 0 1rem;
     padding: 0.6rem 0.8rem;

@@ -391,6 +391,27 @@ function eventadmin_send_shift_un_assignment_notification(
 }
 
 /**
+ * Whether a volunteer wants an email they can switch off in their profile:
+ * 'assign' (confirmation of a sign-up they made themselves), 'unassign' (confirmation of a
+ * cancellation they made themselves) or 'reminder' (automatic shift reminders). All default
+ * to on; the profile stores '0' (user meta eventadmin_email_on_assign / _on_unassign /
+ * eventadmin_email_reminders) when a volunteer switches one off. Emails a manager sends when
+ * adding or removing someone ignore this — the volunteer didn't make that change themselves.
+ */
+function eventadmin_volunteer_wants_email(int $user_id, string $type): bool
+{
+    $keys = [
+        'assign'   => 'eventadmin_email_on_assign',
+        'unassign' => 'eventadmin_email_on_unassign',
+        'reminder' => 'eventadmin_email_reminders',
+    ];
+    if (!isset($keys[$type])) {
+        return true;
+    }
+    return get_user_meta($user_id, $keys[$type], true) !== '0';
+}
+
+/**
  * Sends a reminder email for an upcoming shift.
  *
  * @param int $user_id Volunteer ID.
@@ -400,6 +421,11 @@ function eventadmin_send_shift_un_assignment_notification(
 function eventadmin_send_shift_reminder_notification(int $user_id, int $shift_id, int $days_before): void
 {
     if ($days_before < 1 || get_user_meta($user_id, 'eventadmin_offline_volunteer', true)) {
+        return;
+    }
+
+    // The volunteer switched reminders off in their profile.
+    if (!eventadmin_volunteer_wants_email($user_id, 'reminder')) {
         return;
     }
 

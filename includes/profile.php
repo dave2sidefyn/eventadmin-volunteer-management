@@ -25,6 +25,11 @@ function eventadmin_profile_shortcode(): bool|string|null
     $announcements = get_user_meta($user->ID, 'eventadmin_announcements', true);
     // Default: opted-in (empty meta = 1)
     $announcements = ($announcements === '0') ? 0 : 1;
+    $email_on_assign   = eventadmin_volunteer_wants_email($user->ID, 'assign');
+    $email_on_unassign = eventadmin_volunteer_wants_email($user->ID, 'unassign');
+    $email_reminders   = eventadmin_volunteer_wants_email($user->ID, 'reminder');
+    // Only offer the reminder switch while the site actually sends reminders.
+    $reminders_enabled = eventadmin_get_reminder_days() !== [];
     // Only departments this volunteer can see are offered — a volunteer can't subscribe to
     // something they can't see (hidden departments, or ones outside their shift access).
     $departments = array_values(array_filter(
@@ -95,6 +100,25 @@ function eventadmin_profile_shortcode(): bool|string|null
                 <input type="checkbox" name="eventadmin_announcements" value="1"<?php checked($announcements, 1); ?>>
                 <?php esc_html_e('Receive announcements about new shifts and events', 'eventadmin-volunteer-management'); ?>
             </label>
+
+            <fieldset class="eventadmin-email-preferences">
+                <legend><?php esc_html_e('Emails about my shifts', 'eventadmin-volunteer-management'); ?></legend>
+                <label class="eventadmin-checkbox-label">
+                    <input type="checkbox" name="eventadmin_email_on_assign" value="1"<?php checked($email_on_assign); ?>>
+                    <?php esc_html_e('Confirmation when I sign up for a shift', 'eventadmin-volunteer-management'); ?>
+                </label>
+                <label class="eventadmin-checkbox-label">
+                    <input type="checkbox" name="eventadmin_email_on_unassign" value="1"<?php checked($email_on_unassign); ?>>
+                    <?php esc_html_e('Confirmation when I cancel a shift', 'eventadmin-volunteer-management'); ?>
+                </label>
+                <?php if ($reminders_enabled) : ?>
+                    <label class="eventadmin-checkbox-label">
+                        <input type="checkbox" name="eventadmin_email_reminders" value="1"<?php checked($email_reminders); ?>>
+                        <?php esc_html_e('Reminders before my shifts', 'eventadmin-volunteer-management'); ?>
+                    </label>
+                <?php endif; ?>
+                <p class="eventadmin-field-hint"><?php esc_html_e('When the organizers add you to a shift or remove you from one, they can still let you know by email.', 'eventadmin-volunteer-management'); ?></p>
+            </fieldset>
 
             <?php if (!empty($departments)) :
                 $department_checkboxes_js_path = plugin_dir_path(__FILE__) . '../assets/js/department-checkboxes.js';
@@ -175,6 +199,15 @@ function eventadmin_handle_profile_update(): void
 
     $announcements = isset($_POST['eventadmin_announcements']) ? 1 : 0;
     update_user_meta($user_id, 'eventadmin_announcements', $announcements);
+
+    // Stored as '1'/'0' so an unset meta (accounts from before this setting) still means "on".
+    update_user_meta($user_id, 'eventadmin_email_on_assign', isset($_POST['eventadmin_email_on_assign']) ? '1' : '0');
+    update_user_meta($user_id, 'eventadmin_email_on_unassign', isset($_POST['eventadmin_email_on_unassign']) ? '1' : '0');
+    // The reminder switch is only shown while reminders are on; don't turn it off just
+    // because it wasn't on the form.
+    if (eventadmin_get_reminder_days() !== []) {
+        update_user_meta($user_id, 'eventadmin_email_reminders', isset($_POST['eventadmin_email_reminders']) ? '1' : '0');
+    }
 
     $posted_departments = (isset($_POST['eventadmin_department']) && is_array($_POST['eventadmin_department']))
         ? wp_unslash($_POST['eventadmin_department'])
