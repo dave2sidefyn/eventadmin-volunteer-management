@@ -57,10 +57,6 @@ msgstr ""
 msgid "EventAdmin %s is here!"
 msgstr ""
 
-#: eventadmin-volunteer-management.php
-msgid "Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General)."
-msgstr ""
-
 #: eventadmin-volunteer-management.php:278
 msgid "Organizer emails for sign-ups and cancellations can now be switched off separately (Settings → Communication), and \"Copy shifts\" can copy the volunteers into a repeating series too."
 msgstr ""
@@ -4574,9 +4570,6 @@ msgstr ""
 msgid "No volunteer creation requests logged yet."
 msgstr ""
 
-msgid "Anyone can register as a volunteer on the volunteer page"
-msgstr ""
-
 msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
 msgstr ""
 
@@ -4584,15 +4577,6 @@ msgid "Confirmation when I cancel a shift"
 msgstr ""
 
 msgid "Confirmation when I sign up for a shift"
-msgstr ""
-
-msgid "Emails about my shifts"
-msgstr ""
-
-msgid "If you check new volunteers first (e.g. references), switch off Settings → General → Registration → \"Anyone can register as a volunteer\". The page then only offers the login: you add each volunteer under Volunteers → \"Create new volunteer\" and they log in with their email address. Accounts without the volunteer role see a \"please contact the organizers\" note instead of the shifts."
-msgstr ""
-
-msgid "In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails."
 msgstr ""
 
 msgid "New volunteers"
@@ -4618,11 +4602,107 @@ msgstr ""
 msgid "Send reminders at"
 msgstr ""
 
-msgid "Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → \"Create new volunteer\"; nobody else can sign up or see shifts. Nobody is notified about refused attempts."
-msgstr ""
-
 msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
 msgstr ""
 
 msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
 msgstr ""
+
+#, php-format
+msgid "A new volunteer registered at %1$s and is waiting for your approval:<br><br>Name: %2$s<br>Email: %3$s<br>Phone: %4$s<br><br>They can only see and sign up for shifts once you approve them."
+msgstr ""
+
+msgid "Anyone can register and sign up for shifts right away"
+msgstr ""
+
+msgid "Anyone can register, but an organizer approves them first"
+msgstr ""
+
+msgid "Approve"
+msgstr ""
+
+msgid "Approved. Reloading…"
+msgstr ""
+
+msgid "Awaiting approval"
+msgstr ""
+
+msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
+msgstr ""
+
+msgid "Emails about the shifts you sign up for."
+msgstr ""
+
+#, php-format
+msgid "Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s"
+msgstr ""
+
+#, php-format
+msgid "New volunteer waiting for approval: %s"
+msgstr ""
+
+msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
+msgstr ""
+
+msgid "News from the organizers"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr ""
+
+msgid "Only used while new volunteers need approval. Leave empty to use the site's admin email."
+msgstr ""
+
+msgid "Only volunteers you add"
+msgstr ""
+
+msgid "Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr ""
+
+msgid "Registered while new volunteers need approval. Sees no shifts until you approve them."
+msgstr ""
+
+msgid "Review on the Volunteers page"
+msgstr ""
+
+msgid "Send approval requests to"
+msgstr ""
+
+msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
+msgstr ""
+
+msgid "Show all volunteers"
+msgstr ""
+
+msgid "Show only these"
+msgstr ""
+
+msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
+msgstr ""
+
+msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
+msgstr ""
+
+msgid "Thank you for your registration. Please confirm your email address with the login link we are sending you. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr ""
+
+msgid "The volunteer page only offers the login; you add volunteers under Volunteers → \"Create new volunteer\"."
+msgstr ""
+
+msgid "Waiting until they confirm their email address with the login link."
+msgstr ""
+
+msgid "You can now sign up for shifts"
+msgstr ""
+
+msgid "✅ Your notification settings were saved."
+msgstr ""
+
+#, php-format
+msgid "%d volunteer is waiting for your approval."
+msgid_plural "%d volunteers are waiting for your approval."
+msgstr[0] ""
+msgstr[1] ""

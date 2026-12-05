@@ -131,10 +131,10 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 == Changelog ==
 
 = Version 3.15.0 =
-* New: In their profile, volunteers can switch off the confirmation emails for shifts they sign up for or cancel themselves, and the shift reminders. All stay on by default; emails sent when a manager adds or removes them still go out
+* New: "Notifications" tab on the volunteer page ([eventadmin_notifications]): volunteers choose which emails they get – confirmations for shifts they sign up for or cancel themselves, shift reminders, announcements and department updates – in one place. All stay on by default; emails sent when a manager adds or removes them still go out
+* New: "New volunteers" under Settings → General → Registration: anyone can join right away (default), only after an organizer approves them, or only volunteers you add. With approval, you get an email for each new registration and approve volunteers on the Volunteers page; until then they see no shifts
 * New: "Send reminders at" under Settings → Communication → Reminders sets the time of day reminders go out (default 9:00; before, they went out shortly after midnight). Enter 0 among the reminder days for a reminder on the day of the shift
 * New: Reminders delayed by a missed scheduled run are sent late instead of being lost, and never two at once
-* New: "Anyone can register as a volunteer" under Settings → General → Registration. Switch it off if you check new volunteers first: the volunteer page then only offers the login, and only volunteers you add can see and sign up for shifts
 
 = Version 3.14.0 =
 * New: An optional, skippable survey when deactivating EventAdmin on the Plugins screen: pick a reason, add a note, and optionally let the developer contact you about what is missing. It never blocks deactivation, and nothing is sent unless you press "Send & deactivate" (see Privacy / External services)
@@ -298,7 +298,7 @@ For older versions, see changelog.txt in the plugin folder.
 == Upgrade Notice ==
 
 = 3.15.0 =
-Volunteers can switch off their own confirmation and reminder emails, reminders go out at 9:00 instead of midnight (adjustable), and self-registration can be switched off. No breaking changes.
+New "Notifications" tab for volunteers, optional approval of new volunteers, and reminders at 9:00 instead of midnight (adjustable). No breaking changes.
 
 = 3.14.0 =
 Clearer errors with copyable technical details when creating a volunteer fails, plus Tools → EventAdmin Diagnostics. Optional deactivation survey, "Tell us how you use EventAdmin" link, and an optional (off by default) "Volunteer scheduling with EventAdmin" note. Complete French for Swiss and Canadian sites. No breaking changes.

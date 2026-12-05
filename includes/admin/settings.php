@@ -313,8 +313,12 @@ function eventadmin_plugin_register_settings(): void
         'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
     ]);
 
-    register_setting('eventadmin_plugin_settings_general', 'eventadmin_allow_self_registration', [
-        'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
+    register_setting('eventadmin_plugin_settings_general', 'eventadmin_registration_mode', [
+        'sanitize_callback' => static fn($value) => in_array($value, ['open', 'approval', 'closed'], true) ? $value : 'open',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_general', 'eventadmin_approval_email', [
+        'sanitize_callback' => 'sanitize_email',
     ]);
 
     register_setting('eventadmin_plugin_settings_general', 'eventadmin_allow_password_login', [
@@ -469,12 +473,34 @@ function eventadmin_plugin_register_settings(): void
     );
 
     add_settings_field(
-        'eventadmin_allow_self_registration',
+        'eventadmin_registration_mode',
         esc_html__('New volunteers', 'eventadmin-volunteer-management'),
         static function () {
-            echo '<label><input type="checkbox" name="eventadmin_allow_self_registration" value="1" ' . checked(1, (int) get_option('eventadmin_allow_self_registration', 1), false) . '> ';
-            echo esc_html__('Anyone can register as a volunteer on the volunteer page', 'eventadmin-volunteer-management') . '</label>';
-            echo '<p class="description">' . esc_html__('Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → "Create new volunteer"; nobody else can sign up or see shifts. Nobody is notified about refused attempts.', 'eventadmin-volunteer-management') . '</p>';
+            $mode    = eventadmin_registration_mode();
+            $options = [
+                'open'     => [__('Anyone can register and sign up for shifts right away', 'eventadmin-volunteer-management'), ''],
+                'approval' => [__('Anyone can register, but an organizer approves them first', 'eventadmin-volunteer-management'), __('E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration.', 'eventadmin-volunteer-management')],
+                'closed'   => [__('Only volunteers you add', 'eventadmin-volunteer-management'), __('The volunteer page only offers the login; you add volunteers under Volunteers → "Create new volunteer".', 'eventadmin-volunteer-management')],
+            ];
+            echo '<fieldset><legend class="screen-reader-text">' . esc_html__('New volunteers', 'eventadmin-volunteer-management') . '</legend>';
+            foreach ($options as $value => [$label, $hint]) {
+                echo '<label style="display:block;margin-bottom:6px;"><input type="radio" name="eventadmin_registration_mode" value="' . esc_attr($value) . '" ' . checked($mode, $value, false) . '> ' . esc_html($label) . '</label>';
+                if ($hint !== '') {
+                    echo '<p class="description" style="margin:-2px 0 8px 24px;">' . esc_html($hint) . '</p>';
+                }
+            }
+            echo '</fieldset>';
+        },
+        'eventadmin-settings-general',
+        'eventadmin_general_registration'
+    );
+
+    add_settings_field(
+        'eventadmin_approval_email',
+        esc_html__('Send approval requests to', 'eventadmin-volunteer-management'),
+        static function () {
+            echo '<input type="email" name="eventadmin_approval_email" value="' . esc_attr((string) get_option('eventadmin_approval_email', '')) . '" class="regular-text" placeholder="' . esc_attr((string) get_option('admin_email')) . '">';
+            echo '<p class="description">' . esc_html__('Only used while new volunteers need approval. Leave empty to use the site\'s admin email.', 'eventadmin-volunteer-management') . '</p>';
         },
         'eventadmin-settings-general',
         'eventadmin_general_registration'

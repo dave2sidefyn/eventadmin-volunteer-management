@@ -293,7 +293,7 @@ function eventadmin_plugin_documentation_page()
             <li><strong><?php echo esc_html__('Magic login link', 'eventadmin-volunteer-management'); ?></strong> – <?php echo esc_html__('everyone else fills in name, phone, and email and gets a one-time login link by email instead of a password (see the FAQ below). No account to remember, and no "forgot password" flow to support — this is what makes the plugin usable for occasional, one-off volunteers who won\'t want to set up a login just for one shift.', 'eventadmin-volunteer-management'); ?></li>
         </ul>
         <p><?php echo esc_html__('Both create the same volunteer account underneath. Someone who registers via Google still receives the same assignment and reminder emails, shows up once on the Volunteers page, and is badged "Social" there (see Volunteer List & Badges below) so you can see at a glance how each volunteer signed up.', 'eventadmin-volunteer-management'); ?></p>
-        <p><?php echo esc_html__('If you check new volunteers first (e.g. references), switch off Settings → General → Registration → "Anyone can register as a volunteer". The page then only offers the login: you add each volunteer under Volunteers → "Create new volunteer" and they log in with their email address. Accounts without the volunteer role see a "please contact the organizers" note instead of the shifts.', 'eventadmin-volunteer-management'); ?></p>
+        <p><?php echo esc_html__('Settings → General → Registration → "New volunteers" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page ("Awaiting approval" badge, "Approve" button); they then receive a login link. Until then they see no shifts and get no group emails.', 'eventadmin-volunteer-management'); ?></p>
         <?php
         eventadmin_doc_screenshot(
             'volunteer-available-shifts.webp',
@@ -428,7 +428,7 @@ function eventadmin_plugin_documentation_page()
 
         <h3 id="eventadmin-doc-reminders"><?php echo esc_html__('Reminder & Notification Emails', 'eventadmin-volunteer-management'); ?></h3>
         <p><?php echo esc_html__('Volunteers are emailed when they are assigned to or removed from a shift, and again as a reminder a configurable number of days before it starts (Settings → Communication → Reminders — leave the days field empty to switch reminders off). All three messages use a rich-text editor and share placeholders such as {first}, {last}, {title}, {start}, {end}, {desc}, {department}, {department_desc}, and {days}. Each shift can override the sender through a linked WordPress user and/or a manual organizer name and email.', 'eventadmin-volunteer-management'); ?></p>
-        <p><?php echo esc_html__('In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails.', 'eventadmin-volunteer-management'); ?></p>
+        <p><?php echo esc_html__('On the "Notifications" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails.', 'eventadmin-volunteer-management'); ?></p>
         <p><?php echo esc_html__('Reminders go out at the time set under "Send reminders at" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00.', 'eventadmin-volunteer-management'); ?></p>
         <?php
         eventadmin_doc_screenshot(
@@ -630,6 +630,10 @@ function eventadmin_plugin_documentation_page()
             <li>
                 <pre><code>[eventadmin_profile]</code></pre>
                 <?php echo esc_html__('Shows the volunteer profile for logged-in users.', 'eventadmin-volunteer-management'); ?>
+            </li>
+            <li>
+                <pre><code>[eventadmin_notifications]</code></pre>
+                <?php echo esc_html__('Shows the notification settings for logged-in volunteers (the cockpit\'s "Notifications" tab). A standalone [eventadmin_profile] shows them below the profile.', 'eventadmin-volunteer-management'); ?>
             </li>
             <li>
                 <pre><code>[eventadmin_shiftselector]</code></pre>

@@ -16,28 +16,17 @@ if (!defined('ABSPATH')) {
  *
  * @return bool|string|null HTML output of the profile form
  */
-function eventadmin_profile_shortcode(): bool|string|null
+function eventadmin_profile_shortcode($atts = []): bool|string|null
 {
     if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
 
+    // On its own, [eventadmin_profile] also shows the notification settings below the
+    // personal data, so a page that only uses it keeps the email opt-outs. The cockpit
+    // passes notifications="no" and shows them on their own tab instead.
+    $atts = shortcode_atts(['notifications' => 'yes'], is_array($atts) ? $atts : [], 'eventadmin_profile');
+
     $user         = wp_get_current_user();
     $phone        = get_user_meta($user->ID, 'eventadmin_phone', true);
-    $announcements = get_user_meta($user->ID, 'eventadmin_announcements', true);
-    // Default: opted-in (empty meta = 1)
-    $announcements = ($announcements === '0') ? 0 : 1;
-    $email_on_assign   = eventadmin_volunteer_wants_email($user->ID, 'assign');
-    $email_on_unassign = eventadmin_volunteer_wants_email($user->ID, 'unassign');
-    $email_reminders   = eventadmin_volunteer_wants_email($user->ID, 'reminder');
-    // Only offer the reminder switch while the site actually sends reminders.
-    $reminders_enabled = eventadmin_get_reminder_days() !== [];
-    // Only departments this volunteer can see are offered — a volunteer can't subscribe to
-    // something they can't see (hidden departments, or ones outside their shift access).
-    $departments = array_values(array_filter(
-        eventadmin_get_hierarchical_shift_categories(),
-        fn($term) => eventadmin_profile_department_offered($user->ID, (int) $term->term_id)
-    ));
-    $linked_departments = eventadmin_get_volunteer_department_ids($user->ID);
-
     ob_start(); ?>
     <div class="eventadmin-form-wrapper">
 
@@ -96,55 +85,6 @@ function eventadmin_profile_shortcode(): bool|string|null
                 <p class="eventadmin-field-hint"><?php esc_html_e('You can always log in with a link sent by email instead.', 'eventadmin-volunteer-management'); ?></p>
             <?php endif; ?>
 
-            <label class="eventadmin-checkbox-label">
-                <input type="checkbox" name="eventadmin_announcements" value="1"<?php checked($announcements, 1); ?>>
-                <?php esc_html_e('Receive announcements about new shifts and events', 'eventadmin-volunteer-management'); ?>
-            </label>
-
-            <fieldset class="eventadmin-email-preferences">
-                <legend><?php esc_html_e('Emails about my shifts', 'eventadmin-volunteer-management'); ?></legend>
-                <label class="eventadmin-checkbox-label">
-                    <input type="checkbox" name="eventadmin_email_on_assign" value="1"<?php checked($email_on_assign); ?>>
-                    <?php esc_html_e('Confirmation when I sign up for a shift', 'eventadmin-volunteer-management'); ?>
-                </label>
-                <label class="eventadmin-checkbox-label">
-                    <input type="checkbox" name="eventadmin_email_on_unassign" value="1"<?php checked($email_on_unassign); ?>>
-                    <?php esc_html_e('Confirmation when I cancel a shift', 'eventadmin-volunteer-management'); ?>
-                </label>
-                <?php if ($reminders_enabled) : ?>
-                    <label class="eventadmin-checkbox-label">
-                        <input type="checkbox" name="eventadmin_email_reminders" value="1"<?php checked($email_reminders); ?>>
-                        <?php esc_html_e('Reminders before my shifts', 'eventadmin-volunteer-management'); ?>
-                    </label>
-                <?php endif; ?>
-                <p class="eventadmin-field-hint"><?php esc_html_e('When the organizers add you to a shift or remove you from one, they can still let you know by email.', 'eventadmin-volunteer-management'); ?></p>
-            </fieldset>
-
-            <?php if (!empty($departments)) :
-                $department_checkboxes_js_path = plugin_dir_path(__FILE__) . '../assets/js/department-checkboxes.js';
-                wp_enqueue_script(
-                    'eventadmin-department-checkboxes',
-                    plugin_dir_url(__FILE__) . '../assets/js/department-checkboxes.js',
-                    [],
-                    file_exists($department_checkboxes_js_path) ? filemtime($department_checkboxes_js_path) : null,
-                    true
-                );
-                ?>
-                <details class="eventadmin-departments-toggle eventadmin-department-checklist"<?php echo !empty($linked_departments) ? ' open' : ''; ?>>
-                    <summary><?php esc_html_e('Departments I want updates about', 'eventadmin-volunteer-management'); ?></summary>
-                    <p><?php esc_html_e('These departments can send you updates independently of general announcements. This does not change which shifts you can sign up for.', 'eventadmin-volunteer-management'); ?></p>
-                    <?php foreach ($departments as $department) : ?>
-                        <label class="eventadmin-checkbox-label"<?php echo $department->depth > 0 ? ' style="margin-left:' . esc_attr($department->depth * 20) . 'px;"' : ''; ?>>
-                            <input type="checkbox" class="eventadmin-department-checkbox" data-depth="<?php echo esc_attr($department->depth); ?>"
-                                   name="eventadmin_department[]"
-                                   value="<?php echo esc_attr($department->term_id); ?>"
-                                <?php checked(in_array($department->term_id, $linked_departments, true)); ?>>
-                            <?php echo esc_html($department->name); ?>
-                        </label>
-                    <?php endforeach; ?>
-                </details>
-            <?php endif; ?>
-
             <?php wp_nonce_field('eventadmin_profile_update', 'eventadmin_profile_nonce'); ?>
 
             <button type="submit"
@@ -152,10 +92,168 @@ function eventadmin_profile_shortcode(): bool|string|null
         </form>
     </div>
     <?php
+    if ($atts['notifications'] !== 'no') {
+        echo eventadmin_notification_settings_shortcode(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
+    }
     return ob_get_clean();
 }
 
 add_shortcode('eventadmin_profile', 'eventadmin_profile_shortcode');
+
+/**
+ * Shortcode [eventadmin_notifications]: which emails a volunteer gets — the "Notifications"
+ * tab of the cockpit (also below a standalone [eventadmin_profile]). Two groups in one
+ * style: "My shifts" (confirmations for their own sign-ups/cancellations, reminders) and
+ * "News from the organizers" (general announcements, department updates). Saved by
+ * eventadmin_handle_notification_settings_update(), separately from the profile form.
+ *
+ * @return string
+ */
+function eventadmin_notification_settings_shortcode(): string
+{
+    if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
+
+    $user_id           = get_current_user_id();
+    $announcements     = get_user_meta($user_id, 'eventadmin_announcements', true) !== '0';
+    $email_on_assign   = eventadmin_volunteer_wants_email($user_id, 'assign');
+    $email_on_unassign = eventadmin_volunteer_wants_email($user_id, 'unassign');
+    $email_reminders   = eventadmin_volunteer_wants_email($user_id, 'reminder');
+    // Only offer the reminder switch while the site actually sends reminders.
+    $reminders_enabled = eventadmin_get_reminder_days() !== [];
+    // Only departments this volunteer can see are offered — a volunteer can't subscribe to
+    // something they can't see (hidden departments, or ones outside their shift access).
+    $departments = array_values(array_filter(
+        eventadmin_get_hierarchical_shift_categories(),
+        fn($term) => eventadmin_profile_department_offered($user_id, (int) $term->term_id)
+    ));
+    $linked_departments = eventadmin_get_volunteer_department_ids($user_id);
+
+    $saved = isset($_GET['notifications'], $_GET['_wpnonce']) && $_GET['notifications'] === 'saved'
+        && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'eventadmin_notifications_saved');
+
+    $option = static function (string $name, bool $checked, string $label, array $extra = []): void {
+        $style = isset($extra['depth']) && $extra['depth'] > 0 ? ' style="padding-left:' . esc_attr((string) ($extra['depth'] * 1.5)) . 'rem;"' : '';
+        echo '<label class="eventadmin-pref"' . $style . '>';
+        echo '<input type="checkbox" name="' . esc_attr($name) . '" value="' . esc_attr($extra['value'] ?? '1') . '"'
+            . (isset($extra['class']) ? ' class="' . esc_attr($extra['class']) . '"' : '')
+            . (isset($extra['depth']) ? ' data-depth="' . esc_attr((string) $extra['depth']) . '"' : '')
+            . checked($checked, true, false) . '>';
+        echo '<span>' . esc_html($label) . '</span>';
+        echo '</label>';
+    };
+
+    ob_start(); ?>
+    <div class="eventadmin-form-wrapper eventadmin-notification-settings">
+        <?php if ($saved) : ?>
+            <div class="hinweis-box hinweis-box-success">
+                <?php esc_html_e('✅ Your notification settings were saved.', 'eventadmin-volunteer-management'); ?>
+            </div>
+        <?php endif; ?>
+
+        <form method="post" class="eventadmin-form">
+            <section class="eventadmin-pref-group">
+                <h3 class="eventadmin-pref-heading"><?php esc_html_e('My shifts', 'eventadmin-volunteer-management'); ?></h3>
+                <p class="eventadmin-pref-intro"><?php esc_html_e('Emails about the shifts you sign up for.', 'eventadmin-volunteer-management'); ?></p>
+                <?php
+                $option('eventadmin_email_on_assign', $email_on_assign, __('Confirmation when I sign up for a shift', 'eventadmin-volunteer-management'));
+                $option('eventadmin_email_on_unassign', $email_on_unassign, __('Confirmation when I cancel a shift', 'eventadmin-volunteer-management'));
+                if ($reminders_enabled) {
+                    $option('eventadmin_email_reminders', $email_reminders, __('Reminders before my shifts', 'eventadmin-volunteer-management'));
+                }
+                ?>
+                <p class="eventadmin-pref-note"><?php esc_html_e('When the organizers add you to a shift or remove you from one, they can still let you know by email.', 'eventadmin-volunteer-management'); ?></p>
+            </section>
+
+            <section class="eventadmin-pref-group">
+                <h3 class="eventadmin-pref-heading"><?php esc_html_e('News from the organizers', 'eventadmin-volunteer-management'); ?></h3>
+                <?php $option('eventadmin_announcements', $announcements, __('Receive announcements about new shifts and events', 'eventadmin-volunteer-management')); ?>
+
+                <?php if (!empty($departments)) :
+                    $department_checkboxes_js_path = plugin_dir_path(__FILE__) . '../assets/js/department-checkboxes.js';
+                    wp_enqueue_script(
+                        'eventadmin-department-checkboxes',
+                        plugin_dir_url(__FILE__) . '../assets/js/department-checkboxes.js',
+                        [],
+                        file_exists($department_checkboxes_js_path) ? filemtime($department_checkboxes_js_path) : null,
+                        true
+                    );
+                    ?>
+                    <h4 class="eventadmin-pref-subheading"><?php esc_html_e('Departments I want updates about', 'eventadmin-volunteer-management'); ?></h4>
+                    <p class="eventadmin-pref-intro"><?php esc_html_e('These departments can send you updates independently of general announcements. This does not change which shifts you can sign up for.', 'eventadmin-volunteer-management'); ?></p>
+                    <div class="eventadmin-department-checklist">
+                        <?php foreach ($departments as $department) {
+                            $option('eventadmin_department[]', in_array($department->term_id, $linked_departments, true), $department->name, [
+                                'value' => (string) $department->term_id,
+                                'class' => 'eventadmin-department-checkbox',
+                                'depth' => (int) $department->depth,
+                            ]);
+                        } ?>
+                    </div>
+                <?php endif; ?>
+            </section>
+
+            <?php wp_nonce_field('eventadmin_notifications_update', 'eventadmin_notifications_nonce'); ?>
+            <button type="submit" name="eventadmin_notifications_submit"><?php esc_html_e('Save', 'eventadmin-volunteer-management'); ?></button>
+        </form>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+
+add_shortcode('eventadmin_notifications', 'eventadmin_notification_settings_shortcode');
+
+/**
+ * Saves the notification settings form (see eventadmin_notification_settings_shortcode()).
+ */
+function eventadmin_handle_notification_settings_update(): void
+{
+    if (!is_user_logged_in() || !isset($_POST['eventadmin_notifications_submit'])) {
+        return;
+    }
+
+    if (!isset($_POST['eventadmin_notifications_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_notifications_nonce'])), 'eventadmin_notifications_update')) {
+        wp_die();
+    }
+
+    $user_id = get_current_user_id();
+
+    update_user_meta($user_id, 'eventadmin_announcements', isset($_POST['eventadmin_announcements']) ? 1 : 0);
+
+    // Stored as '1'/'0' so an unset meta (accounts from before this setting) still means "on".
+    update_user_meta($user_id, 'eventadmin_email_on_assign', isset($_POST['eventadmin_email_on_assign']) ? '1' : '0');
+    update_user_meta($user_id, 'eventadmin_email_on_unassign', isset($_POST['eventadmin_email_on_unassign']) ? '1' : '0');
+    // The reminder switch is only shown while reminders are on; don't turn it off just
+    // because it wasn't on the form.
+    if (eventadmin_get_reminder_days() !== []) {
+        update_user_meta($user_id, 'eventadmin_email_reminders', isset($_POST['eventadmin_email_reminders']) ? '1' : '0');
+    }
+
+    $posted_departments = (isset($_POST['eventadmin_department']) && is_array($_POST['eventadmin_department']))
+        ? wp_unslash($_POST['eventadmin_department'])
+        : [];
+    // Only accept departments the form actually offered (no subscribing to a department
+    // outside the volunteer's shift access by tampering with the POST). Departments that
+    // weren't offered keep any existing link (e.g. set by an admin) instead of this form
+    // silently dropping it just because it wasn't an option to toggle.
+    $posted_departments = array_filter(
+        array_map('absint', $posted_departments),
+        fn($term_id) => eventadmin_profile_department_offered($user_id, $term_id)
+    );
+    $preserved_departments = array_filter(
+        eventadmin_get_volunteer_department_ids($user_id),
+        fn($term_id) => !eventadmin_profile_department_offered($user_id, (int) $term_id)
+    );
+    eventadmin_save_volunteer_department_ids($user_id, array_merge($posted_departments, $preserved_departments));
+
+    wp_safe_redirect(add_query_arg([
+        'notifications'  => 'saved',
+        'eventadmin_tab' => 'notifications',
+        '_wpnonce'       => wp_create_nonce('eventadmin_notifications_saved'),
+    ], remove_query_arg(['update', 'password_error'])));
+    exit;
+}
+
+add_action('init', 'eventadmin_handle_notification_settings_update');
 
 /**
  * Handles the profile update
@@ -197,37 +295,9 @@ function eventadmin_handle_profile_update(): void
 
     update_user_meta($user_id, 'eventadmin_phone', $phone);
 
-    $announcements = isset($_POST['eventadmin_announcements']) ? 1 : 0;
-    update_user_meta($user_id, 'eventadmin_announcements', $announcements);
-
-    // Stored as '1'/'0' so an unset meta (accounts from before this setting) still means "on".
-    update_user_meta($user_id, 'eventadmin_email_on_assign', isset($_POST['eventadmin_email_on_assign']) ? '1' : '0');
-    update_user_meta($user_id, 'eventadmin_email_on_unassign', isset($_POST['eventadmin_email_on_unassign']) ? '1' : '0');
-    // The reminder switch is only shown while reminders are on; don't turn it off just
-    // because it wasn't on the form.
-    if (eventadmin_get_reminder_days() !== []) {
-        update_user_meta($user_id, 'eventadmin_email_reminders', isset($_POST['eventadmin_email_reminders']) ? '1' : '0');
-    }
-
-    $posted_departments = (isset($_POST['eventadmin_department']) && is_array($_POST['eventadmin_department']))
-        ? wp_unslash($_POST['eventadmin_department'])
-        : [];
-    // Only accept departments the form actually offered (no subscribing to a department
-    // outside the volunteer's shift access by tampering with the POST). Departments that
-    // weren't offered keep any existing link (e.g. set by an admin) instead of this form
-    // silently dropping it just because it wasn't an option to toggle.
-    $posted_departments = array_filter(
-        array_map('absint', $posted_departments),
-        fn($term_id) => eventadmin_profile_department_offered($user_id, $term_id)
-    );
-    $preserved_departments = array_filter(
-        eventadmin_get_volunteer_department_ids($user_id),
-        fn($term_id) => !eventadmin_profile_department_offered($user_id, (int) $term_id)
-    );
-    eventadmin_save_volunteer_department_ids($user_id, array_merge($posted_departments, $preserved_departments));
-
     $redirect_args = [
-        'update'   => 'success',
+        'update'         => 'success',
+        'eventadmin_tab' => 'profile',
         '_wpnonce' => wp_create_nonce('eventadmin_profile_success'),
     ];
 
@@ -241,7 +311,7 @@ function eventadmin_handle_profile_update(): void
         }
     }
 
-    $redirect_url = add_query_arg($redirect_args, remove_query_arg('password_error'));
+    $redirect_url = add_query_arg($redirect_args, remove_query_arg(['password_error', 'notifications']));
 
     wp_safe_redirect($redirect_url);
     exit;

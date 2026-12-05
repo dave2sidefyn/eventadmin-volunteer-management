@@ -372,6 +372,21 @@ function eventadmin_bulk_email_render_history_tab(array $log): void
  */
 function eventadmin_bulk_email_get_recipient_users(string $recipients, int $shift_id, int $category_id, int $target_user_id, int $department_id = 0): array
 {
+    $users = eventadmin_bulk_email_query_recipient_users($recipients, $shift_id, $category_id, $target_user_id, $department_id);
+    // Volunteers waiting for approval aren't part of the team yet: no group emails (a single
+    // volunteer picked on purpose still gets one).
+    if ($recipients === 'user') {
+        return $users;
+    }
+    return array_values(array_filter($users, fn($user) => !eventadmin_volunteer_is_pending((int) $user->ID)));
+}
+
+/**
+ * The recipients for a bulk email before volunteers awaiting approval are removed — see
+ * eventadmin_bulk_email_get_recipient_users().
+ */
+function eventadmin_bulk_email_query_recipient_users(string $recipients, int $shift_id, int $category_id, int $target_user_id, int $department_id = 0): array
+{
     $offline_exclude = ['key' => 'eventadmin_offline_volunteer', 'compare' => 'NOT EXISTS'];
 
     if ($recipients === 'department_link') {

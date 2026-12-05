@@ -66,10 +66,6 @@ msgstr "Doner"
 msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s er her!"
 
-#: eventadmin-volunteer-management.php:278
-msgid "Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General)."
-msgstr "Frivillige kan nå slå av egne bekreftelses- og påminnelses-e-poster i profilen, påminnelser sendes på et tidspunkt dere velger (Innstillinger → Kommunikasjon → Påminnelser), og dere kan begrense påmelding til personer dere legger til selv (Innstillinger → Generelt)."
-
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
 msgstr "Lukk"
@@ -6240,9 +6236,6 @@ msgstr "Henter EventAdmin-dokumentasjonssiden som ren tekst, for å svare på sp
 #~ "nytt skjermbilde «Importer frivillige» for å opprette frivillig-kontoer i "
 #~ "bulk fra en CSV-fil (rader uten e-postadresse blir offline frivillige)."
 
-msgid "Anyone can register as a volunteer on the volunteer page"
-msgstr "Alle kan registrere seg som frivillig på frivilligsiden"
-
 msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
 msgstr "Hele dager, kommaseparert, f.eks. 7, 1. Bruk 0 for en påminnelse på selve vaktdagen. La feltet stå tomt for å slå av påminnelser helt."
 
@@ -6251,15 +6244,6 @@ msgstr "Bekreftelse når jeg melder meg av en vakt"
 
 msgid "Confirmation when I sign up for a shift"
 msgstr "Bekreftelse når jeg melder meg på en vakt"
-
-msgid "Emails about my shifts"
-msgstr "E-poster om vaktene mine"
-
-msgid "If you check new volunteers first (e.g. references), switch off Settings → General → Registration → \"Anyone can register as a volunteer\". The page then only offers the login: you add each volunteer under Volunteers → \"Create new volunteer\" and they log in with their email address. Accounts without the volunteer role see a \"please contact the organizers\" note instead of the shifts."
-msgstr "Hvis dere sjekker nye frivillige først (f.eks. referanser), slå av Innstillinger → Generelt → Registrering → «Alle kan registrere seg som frivillig på frivilligsiden». Siden viser da bare innloggingen: dere legger til hver frivillig under Frivillige → «Opprett ny frivillig», og de logger inn med e-postadressen sin. Kontoer uten frivillig-rollen ser en beskjed om å kontakte arrangørene i stedet for vaktene."
-
-msgid "In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails."
-msgstr "I profilen kan frivillige slå av bekreftelsene for på- og avmeldinger de gjør selv, og vaktpåminnelsene. Alle tre er på som standard. E-poster dere sender når dere legger til eller fjerner noen, sendes fortsatt, og det samme gjør varslene til arrangør."
 
 msgid "New volunteers"
 msgstr "Nye frivillige"
@@ -6283,11 +6267,107 @@ msgstr "Påminnelser sendes på dette tidspunktet på sin dag (nettstedets tidss
 msgid "Send reminders at"
 msgstr "Send påminnelser kl."
 
-msgid "Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → \"Create new volunteer\"; nobody else can sign up or see shifts. Nobody is notified about refused attempts."
-msgstr "Slå dette av hvis dere sjekker nye frivillige først (f.eks. referanser). Frivilligsiden viser da bare innlogging for personer dere har lagt til under Frivillige → «Opprett ny frivillig»; ingen andre kan registrere seg eller se vakter. Ingen varsles om avviste forsøk."
-
 msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
 msgstr "Når arrangørene legger deg til på en vakt eller fjerner deg fra en, kan de fortsatt gi deg beskjed på e-post."
 
 msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
 msgstr "Kontoen din er ikke satt opp som frivillig ennå. Ta kontakt med arrangørene."
+
+#, php-format
+msgid "A new volunteer registered at %1$s and is waiting for your approval:<br><br>Name: %2$s<br>Email: %3$s<br>Phone: %4$s<br><br>They can only see and sign up for shifts once you approve them."
+msgstr "En ny frivillig har registrert seg på %1$s og venter på godkjenning:<br><br>Navn: %2$s<br>E-post: %3$s<br>Telefon: %4$s<br><br>Vedkommende kan først se og melde seg på vakter når dere har godkjent registreringen."
+
+msgid "Anyone can register and sign up for shifts right away"
+msgstr "Alle kan registrere seg og melde seg på vakter med en gang"
+
+msgid "Anyone can register, but an organizer approves them first"
+msgstr "Alle kan registrere seg, men en arrangør godkjenner dem først"
+
+msgid "Approve"
+msgstr "Godkjenn"
+
+msgid "Approved. Reloading…"
+msgstr "Godkjent. Laster inn på nytt …"
+
+msgid "Awaiting approval"
+msgstr "Venter på godkjenning"
+
+msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
+msgstr "F.eks. hvis dere sjekker referanser. Til dere godkjenner dem på siden Frivillige, ser de ingen vakter. Dere får en e-post for hver nye registrering."
+
+msgid "Emails about the shifts you sign up for."
+msgstr "E-poster om vaktene du melder deg på."
+
+#, php-format
+msgid "Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s"
+msgstr "Hei %1$s,<br><br>Registreringen din på %2$s er godkjent. Du kan nå melde deg på vakter.<br><br>Her er innloggingslenken din:<br>%3$s"
+
+#, php-format
+msgid "New volunteer waiting for approval: %s"
+msgstr "Ny frivillig venter på godkjenning: %s"
+
+msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
+msgstr "Nytt: frivillige velger e-postene sine i en egen fane «Varsler», påminnelser sendes på et tidspunkt dere velger (Innstillinger → Kommunikasjon → Påminnelser), og nye frivillige kan måtte godkjennes først (Innstillinger → Generelt → Registrering)."
+
+msgid "News from the organizers"
+msgstr "Nytt fra arrangørene"
+
+msgid "Notifications"
+msgstr "Varsler"
+
+msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "I fanen «Varsler» på frivilligsiden velger frivillige hvilke e-poster de får: bekreftelser på påmeldinger og avmeldinger de gjør selv, vaktpåminnelser, kunngjøringer og oppdateringer fra avdelinger. Alt er på som standard, unntatt avdelinger. E-poster dere sender når dere legger til eller fjerner noen, sendes fortsatt, og det samme gjør e-postene til arrangørene."
+
+msgid "Only used while new volunteers need approval. Leave empty to use the site's admin email."
+msgstr "Brukes bare når nye frivillige må godkjennes. La stå tomt for å bruke nettstedets admin-e-post."
+
+msgid "Only volunteers you add"
+msgstr "Bare frivillige dere legger til"
+
+msgid "Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr "Bruk denne lenken for å bekrefte e-postadressen din. Arrangørene sjekker deretter registreringen din og sender deg en e-post når du kan melde deg på vakter."
+
+msgid "Registered while new volunteers need approval. Sees no shifts until you approve them."
+msgstr "Registrert mens nye frivillige må godkjennes. Ser ingen vakter før dere godkjenner."
+
+msgid "Review on the Volunteers page"
+msgstr "Gå gjennom på siden Frivillige"
+
+msgid "Send approval requests to"
+msgstr "Send godkjenningsforespørsler til"
+
+msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
+msgstr "Innstillinger → Generelt → Registrering → «Nye frivillige» bestemmer hvem som kan bli med: alle med en gang (standard); alle, men først etter at en arrangør har godkjent dem; eller bare frivillige dere legger til selv. Med godkjenning bekrefter nye frivillige først e-postadressen sin, så får dere en e-post og godkjenner dem på siden Frivillige (merket «Venter på godkjenning», knappen «Godkjenn»); deretter får de en innloggingslenke. Til da ser de ingen vakter og får ingen gruppe-e-poster."
+
+msgid "Show all volunteers"
+msgstr "Vis alle frivillige"
+
+msgid "Show only these"
+msgstr "Vis bare disse"
+
+msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
+msgstr "Viser varselinnstillingene for innloggede frivillige (fanen «Varsler» i cockpiten). En frittstående [eventadmin_profile] viser dem under profilen."
+
+msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
+msgstr "Takk for registreringen! Arrangørene går gjennom den nå. Vi sender deg en e-post så snart du kan melde deg på vakter."
+
+msgid "Thank you for your registration. Please confirm your email address with the login link we are sending you. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr "Takk for registreringen. Bekreft e-postadressen din med innloggingslenken vi sender deg. Arrangørene sjekker deretter registreringen din og sender deg en e-post når du kan melde deg på vakter."
+
+msgid "The volunteer page only offers the login; you add volunteers under Volunteers → \"Create new volunteer\"."
+msgstr "Frivilligsiden viser bare innlogging; dere legger til frivillige under Frivillige → «Opprett ny frivillig»."
+
+msgid "Waiting until they confirm their email address with the login link."
+msgstr "Venter til e-postadressen er bekreftet med innloggingslenken."
+
+msgid "You can now sign up for shifts"
+msgstr "Du kan nå melde deg på vakter"
+
+msgid "✅ Your notification settings were saved."
+msgstr "✅ Varselinnstillingene dine er lagret."
+
+#, php-format
+msgid "%d volunteer is waiting for your approval."
+msgid_plural "%d volunteers are waiting for your approval."
+msgstr[0] "%d frivillig venter på godkjenning."
+msgstr[1] "%d frivillige venter på godkjenning."

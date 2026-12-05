@@ -305,7 +305,7 @@ function eventadmin_update_notice(): void
             $notice_title = sprintf(__('EventAdmin %s is here!', 'eventadmin-volunteer-management'), EVENTADMIN_VERSION);
             ?>
             <strong><?php echo esc_html($notice_title); ?></strong><br>
-            <?php echo esc_html__('Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General).', 'eventadmin-volunteer-management'); ?>
+            <?php echo esc_html__('New: volunteers choose their emails on their own "Notifications" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration).', 'eventadmin-volunteer-management'); ?>
             <div style="margin-top:10px;">
                 <a href="<?php echo esc_url(EVENTADMIN_REVIEW_URL); ?>" target="_blank" class="button button-primary" style="margin-right:8px;">⭐ <?php echo esc_html__('Rate 5 stars', 'eventadmin-volunteer-management'); ?></a>
                 <a href="<?php echo esc_url(eventadmin_tell_us_mailto()); ?>" class="button" style="margin-right:8px;">💬 <?php echo esc_html__('Tell us how you use EventAdmin', 'eventadmin-volunteer-management'); ?></a>

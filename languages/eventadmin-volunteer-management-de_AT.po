@@ -67,10 +67,6 @@ msgstr "Spenden"
 msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s ist da!"
 
-#: eventadmin-volunteer-management.php:278
-msgid "Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General)."
-msgstr "Volunteers können ihre Bestätigungs- und Erinnerungsmails jetzt im Profil ausschalten, Erinnerungen gehen zu einer Uhrzeit deiner Wahl raus (Einstellungen → Kommunikation → Erinnerungen), und du kannst die Registrierung auf Personen beschränken, die du selbst anlegst (Einstellungen → Allgemein)."
-
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
 msgstr "Schließen"
@@ -6592,9 +6588,6 @@ msgstr "Ruft die EventAdmin-Dokumentationsseite als reinen Text ab, um Fragen zu
 #~ msgid "PHP date format string for the shift end time."
 #~ msgstr "PHP-Datumsformat für die Uhrzeit des Schichtendes."
 
-msgid "Anyone can register as a volunteer on the volunteer page"
-msgstr "Jede Person kann sich auf der Volunteer-Seite als Volunteer registrieren"
-
 msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
 msgstr "Ganze Tage, durch Kommas getrennt, z. B. 7, 1. Mit 0 kommt eine Erinnerung am Tag der Schicht. Leer lassen, um Erinnerungsmails ganz auszuschalten."
 
@@ -6603,15 +6596,6 @@ msgstr "Bestätigung, wenn ich mich von einer Schicht abmelde"
 
 msgid "Confirmation when I sign up for a shift"
 msgstr "Bestätigung, wenn ich mich für eine Schicht anmelde"
-
-msgid "Emails about my shifts"
-msgstr "E-Mails zu meinen Schichten"
-
-msgid "If you check new volunteers first (e.g. references), switch off Settings → General → Registration → \"Anyone can register as a volunteer\". The page then only offers the login: you add each volunteer under Volunteers → \"Create new volunteer\" and they log in with their email address. Accounts without the volunteer role see a \"please contact the organizers\" note instead of the shifts."
-msgstr "Wenn du neue Volunteers zuerst prüfst (z. B. Referenzen), schalte unter Einstellungen → Allgemein → Registrierung „Jede Person kann sich auf der Volunteer-Seite als Volunteer registrieren“ aus. Die Seite bietet dann nur noch die Anmeldung: Du legst jeden Volunteer unter Volunteers → „Neuen Volunteers erstellen“ an, und er meldet sich mit seiner E-Mail-Adresse an. Konten ohne Volunteer-Rolle sehen statt der Schichten den Hinweis, sich an die Organisatoren zu wenden."
-
-msgid "In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails."
-msgstr "Im Profil können Volunteers die Bestätigungsmails für selbst vorgenommene An- und Abmeldungen sowie die Schichterinnerungen ausschalten. Alle drei sind standardmäßig an. E-Mails, die du beim Hinzufügen oder Entfernen sendest, gehen weiterhin raus, ebenso die Organisator-Benachrichtigungen."
 
 msgid "New volunteers"
 msgstr "Neue Volunteers"
@@ -6635,11 +6619,107 @@ msgstr "Erinnerungen gehen an ihrem Tag zu dieser Uhrzeit raus (Zeitzone der Web
 msgid "Send reminders at"
 msgstr "Erinnerungen senden um"
 
-msgid "Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → \"Create new volunteer\"; nobody else can sign up or see shifts. Nobody is notified about refused attempts."
-msgstr "Schalte das aus, wenn du neue Volunteers zuerst prüfst (z. B. Referenzen). Die Volunteer-Seite bietet dann nur noch die Anmeldung für Personen, die du unter Volunteers → „Neuen Volunteers erstellen“ angelegt hast; sonst kann sich niemand registrieren oder Schichten sehen. Über abgewiesene Versuche wird niemand benachrichtigt."
-
 msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
 msgstr "Wenn die Organisatoren dich zu einer Schicht hinzufügen oder davon entfernen, können sie dich weiterhin per E-Mail informieren."
 
 msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
 msgstr "Dein Konto ist noch nicht als Volunteer eingerichtet. Bitte wende dich an die Organisatoren."
+
+#, php-format
+msgid "A new volunteer registered at %1$s and is waiting for your approval:<br><br>Name: %2$s<br>Email: %3$s<br>Phone: %4$s<br><br>They can only see and sign up for shifts once you approve them."
+msgstr "Ein neuer Volunteer hat sich bei %1$s registriert und wartet auf deine Freigabe:<br><br>Name: %2$s<br>E-Mail: %3$s<br>Telefon: %4$s<br><br>Schichten sieht und bucht er erst, wenn du ihn freigibst."
+
+msgid "Anyone can register and sign up for shifts right away"
+msgstr "Jede Person kann sich registrieren und sofort für Schichten anmelden"
+
+msgid "Anyone can register, but an organizer approves them first"
+msgstr "Jede Person kann sich registrieren, wird aber zuerst von den Organisatoren freigegeben"
+
+msgid "Approve"
+msgstr "Freigeben"
+
+msgid "Approved. Reloading…"
+msgstr "Freigegeben. Seite wird neu geladen …"
+
+msgid "Awaiting approval"
+msgstr "Wartet auf Freigabe"
+
+msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
+msgstr "Z. B. wenn du Referenzen prüfst. Bis du sie auf der Seite Volunteers freigibst, sehen sie keine Schichten. Du bekommst zu jeder neuen Registrierung eine E-Mail."
+
+msgid "Emails about the shifts you sign up for."
+msgstr "E-Mails zu den Schichten, für die du dich anmeldest."
+
+#, php-format
+msgid "Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s"
+msgstr "Hallo %1$s<br><br>Deine Registrierung bei %2$s wurde freigegeben. Du kannst dich jetzt für Schichten anmelden.<br><br>Hier ist dein Anmeldelink:<br>%3$s"
+
+#, php-format
+msgid "New volunteer waiting for approval: %s"
+msgstr "Neuer Volunteer wartet auf Freigabe: %s"
+
+msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
+msgstr "Neu: Volunteers wählen ihre E-Mails im eigenen Tab „Benachrichtigungen“, Erinnerungen gehen zu einer Uhrzeit deiner Wahl raus (Einstellungen → Kommunikation → Erinnerungen), und neue Volunteers können zuerst deine Freigabe brauchen (Einstellungen → Allgemein → Registrierung)."
+
+msgid "News from the organizers"
+msgstr "Neuigkeiten der Organisatoren"
+
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "Im Tab „Benachrichtigungen“ der Volunteer-Seite wählen Volunteers, welche E-Mails sie bekommen: Bestätigungen für selbst gemachte An- und Abmeldungen, Schicht-Erinnerungen, Ankündigungen und Neuigkeiten aus Abteilungen. Alles ist standardmäßig an, außer Abteilungen. E-Mails, die du beim Hinzufügen oder Entfernen verschickst, gehen weiterhin raus, ebenso die Mails an die Organisatoren."
+
+msgid "Only used while new volunteers need approval. Leave empty to use the site's admin email."
+msgstr "Wird nur genutzt, solange neue Volunteers eine Freigabe brauchen. Leer lassen für die Admin-E-Mail der Website."
+
+msgid "Only volunteers you add"
+msgstr "Nur Volunteers, die du anlegst"
+
+msgid "Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr "Bitte bestätige mit diesem Link deine E-Mail-Adresse. Die Organisatoren prüfen danach deine Registrierung und schreiben dir, sobald du dich für Schichten anmelden kannst."
+
+msgid "Registered while new volunteers need approval. Sees no shifts until you approve them."
+msgstr "Hat sich registriert, während neue Volunteers eine Freigabe brauchen. Sieht keine Schichten, bis du freigibst."
+
+msgid "Review on the Volunteers page"
+msgstr "Auf der Seite Volunteers prüfen"
+
+msgid "Send approval requests to"
+msgstr "Freigabe-Anfragen senden an"
+
+msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
+msgstr "Einstellungen → Allgemein → Registrierung → „Neue Volunteers“ legt fest, wer mitmachen kann: jede Person sofort (Standard); jede Person, aber erst nach Freigabe durch die Organisatoren; oder nur Volunteers, die du selbst anlegst. Mit Freigabe bestätigen neue Volunteers zuerst ihre E-Mail-Adresse, dann bekommst du eine E-Mail und gibst sie auf der Seite Volunteers frei (Badge „Wartet auf Freigabe“, Button „Freigeben“); danach erhalten sie einen Anmeldelink. Bis dahin sehen sie keine Schichten und bekommen keine Gruppen-E-Mails."
+
+msgid "Show all volunteers"
+msgstr "Alle Volunteers anzeigen"
+
+msgid "Show only these"
+msgstr "Nur diese anzeigen"
+
+msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
+msgstr "Zeigt eingeloggten Volunteers ihre Benachrichtigungs-Einstellungen (Tab „Benachrichtigungen“ im Cockpit). Ein einzelnes [eventadmin_profile] zeigt sie unter dem Profil."
+
+msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
+msgstr "Danke für deine Registrierung! Die Organisatoren prüfen sie gerade. Wir schreiben dir, sobald du dich für Schichten anmelden kannst."
+
+msgid "Thank you for your registration. Please confirm your email address with the login link we are sending you. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr "Danke für deine Registrierung. Bitte bestätige deine E-Mail-Adresse mit dem Anmeldelink, den wir dir senden. Die Organisatoren prüfen danach deine Registrierung und schreiben dir, sobald du dich für Schichten anmelden kannst."
+
+msgid "The volunteer page only offers the login; you add volunteers under Volunteers → \"Create new volunteer\"."
+msgstr "Die Volunteer-Seite bietet nur die Anmeldung; du legst Volunteers unter Volunteers → „Neuen Volunteers erstellen“ an."
+
+msgid "Waiting until they confirm their email address with the login link."
+msgstr "Wartet, bis die E-Mail-Adresse mit dem Anmeldelink bestätigt ist."
+
+msgid "You can now sign up for shifts"
+msgstr "Du kannst dich jetzt für Schichten anmelden"
+
+msgid "✅ Your notification settings were saved."
+msgstr "✅ Deine Benachrichtigungs-Einstellungen wurden gespeichert."
+
+#, php-format
+msgid "%d volunteer is waiting for your approval."
+msgid_plural "%d volunteers are waiting for your approval."
+msgstr[0] "%d Volunteer wartet auf deine Freigabe."
+msgstr[1] "%d Volunteers warten auf deine Freigabe."

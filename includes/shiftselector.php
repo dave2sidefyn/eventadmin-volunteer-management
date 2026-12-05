@@ -176,7 +176,7 @@ function eventadmin_shift_in_departments(int $shift_id, array $department_ids): 
 function eventadmin_shiftselector_shortcode($atts = []): bool|string
 {
     if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
-    if (!eventadmin_current_user_may_volunteer()) return esc_html__('Your account is not set up as a volunteer yet. Please contact the organizers.', 'eventadmin-volunteer-management');
+    if (!eventadmin_current_user_may_volunteer()) return eventadmin_volunteer_access_notice();
 
     $current_user_id = get_current_user_id();
     $shifts = get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1]);
@@ -426,7 +426,7 @@ function eventadmin_assign_ajax(): void
     }
 
     if (!eventadmin_current_user_may_volunteer()) {
-        wp_send_json_error(['message' => esc_html__('Your account is not set up as a volunteer yet. Please contact the organizers.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => eventadmin_volunteer_access_message()]);
     }
 
     if (
