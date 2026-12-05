@@ -262,21 +262,30 @@ function eventadmin_sanitize_reminder_days($value): string
     $days  = [];
 
     foreach ($parts as $part) {
-        if ($part === '') {
+        // Only plain whole numbers: "0" = on the day of the shift; negative values like
+        // "-1" are discarded rather than having their sign flipped.
+        if ($part === '' || !ctype_digit($part)) {
             continue;
         }
-        // A plain (int) cast — not absint() — so a negative value like "-1" is
-        // discarded rather than having its sign flipped into a real reminder day.
-        $day = (int) $part;
-        if ($day > 0) {
-            $days[] = $day;
-        }
+        $days[] = (int) $part;
     }
 
     $days = array_values(array_unique($days));
     sort($days, SORT_NUMERIC);
 
     return implode(', ', $days);
+}
+
+/**
+ * Sanitizes the reminder send hour (0–23); anything else falls back to the default 9.
+ *
+ * @param mixed $value Raw option value.
+ * @return int
+ */
+function eventadmin_sanitize_reminder_hour($value): int
+{
+    $hour = is_numeric($value) ? (int) $value : -1;
+    return ($hour >= 0 && $hour <= 23) ? $hour : 9;
 }
 
 /**
@@ -415,6 +424,10 @@ function eventadmin_plugin_register_settings(): void
 
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_reminder_days', [
         'sanitize_callback' => 'eventadmin_sanitize_reminder_days',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_reminder_hour', [
+        'sanitize_callback' => 'eventadmin_sanitize_reminder_hour',
     ]);
 
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_subject_reminder', [
@@ -1090,7 +1103,29 @@ function eventadmin_plugin_register_settings(): void
         static function () {
             $val = get_option('eventadmin_email_reminder_days', '7, 1');
             echo '<input type="text" name="eventadmin_email_reminder_days" value="' . esc_attr($val) . '" class="regular-text">';
-            echo '<p class="description">' . esc_html__('Comma-separated whole days, e.g. 7, 1. Negative or zero values are ignored. Leave empty to turn reminder emails off entirely.', 'eventadmin-volunteer-management') . '</p>';
+            echo '<p class="description">' . esc_html__('Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely.', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-communication',
+        'eventadmin_communication_reminders'
+    );
+
+    add_settings_field(
+        'eventadmin_email_reminder_hour',
+        esc_html__('Send reminders at', 'eventadmin-volunteer-management'),
+        static function () {
+            $current = eventadmin_get_reminder_hour();
+            $format  = get_option('time_format') ?: 'H:i';
+            echo '<select name="eventadmin_email_reminder_hour" id="eventadmin_email_reminder_hour">';
+            for ($hour = 0; $hour <= 23; $hour++) {
+                $label = wp_date($format, gmmktime($hour, 0, 0, 1, 1, 2000), new DateTimeZone('UTC'));
+                echo '<option value="' . esc_attr((string) $hour) . '"' . selected($current, $hour, false) . '>' . esc_html($label) . '</option>';
+            }
+            echo '</select>';
+            echo '<p class="description">' . esc_html(sprintf(
+                /* translators: %s: the site's time zone, e.g. "Europe/London" */
+                __('Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later.', 'eventadmin-volunteer-management'),
+                wp_timezone_string()
+            )) . '</p>';
         },
         'eventadmin-settings-communication',
         'eventadmin_communication_reminders'
