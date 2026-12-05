@@ -395,11 +395,11 @@ function eventadmin_send_shift_un_assignment_notification(
  *
  * @param int $user_id Volunteer ID.
  * @param int $shift_id Shift ID.
- * @param int $days_before Number of days before shift start.
+ * @param int $days_before Number of days before shift start (0 = on the shift's day).
  */
 function eventadmin_send_shift_reminder_notification(int $user_id, int $shift_id, int $days_before): void
 {
-    if ($days_before < 1 || get_user_meta($user_id, 'eventadmin_offline_volunteer', true)) {
+    if ($days_before < 0 || get_user_meta($user_id, 'eventadmin_offline_volunteer', true)) {
         return;
     }
 
@@ -426,14 +426,14 @@ function eventadmin_send_shift_reminder_notification(int $user_id, int $shift_id
 }
 
 /**
- * Returns the configured reminder day offsets.
+ * Returns the configured reminder day offsets (0 = on the day of the shift).
  *
  * @return int[]
  */
 function eventadmin_get_reminder_days(): array
 {
     $raw = (string) get_option('eventadmin_email_reminder_days', '');
-    if ($raw === '') {
+    if (trim($raw) === '') {
         return [];
     }
 
@@ -441,16 +441,12 @@ function eventadmin_get_reminder_days(): array
     $days  = [];
 
     foreach ($parts as $part) {
-        if ($part === '') {
+        // Only plain whole numbers: "0" means "on the day of the shift", while a negative
+        // value like "-1" is discarded rather than having its sign flipped.
+        if ($part === '' || !ctype_digit($part)) {
             continue;
         }
-
-        // A plain (int) cast — not absint() — so a negative value like "-1" is
-        // discarded rather than having its sign flipped into a real reminder day.
-        $day = (int) $part;
-        if ($day > 0) {
-            $days[] = $day;
-        }
+        $days[] = (int) $part;
     }
 
     $days = array_values(array_unique($days));
@@ -460,7 +456,24 @@ function eventadmin_get_reminder_days(): array
 }
 
 /**
+ * The hour of the day (0–23, site time zone) at which reminder emails go out.
+ * Defaults to 9; before this setting, reminders went out shortly after midnight.
+ */
+function eventadmin_get_reminder_hour(): int
+{
+    $hour = (int) get_option('eventadmin_email_reminder_hour', 9);
+    return ($hour >= 0 && $hour <= 23) ? $hour : 9;
+}
+
+/**
  * Sends configured reminder emails for upcoming shifts.
+ *
+ * Runs hourly. A reminder "N days before" is due at the configured hour on the day N days
+ * before the shift's start date (N = 0: on the shift's own day). It is sent on the first run
+ * at or after that moment, within a 24-hour catch-up window — so a missed cron run (WordPress
+ * only runs scheduled tasks when the site gets visits) delays a reminder instead of losing it,
+ * while someone who signs up later doesn't get an outdated "in 7 days" reminder. Never sent
+ * once the shift has started. A per-volunteer marker prevents duplicates.
  */
 function eventadmin_send_scheduled_shift_reminders(): void
 {
@@ -469,11 +482,12 @@ function eventadmin_send_scheduled_shift_reminders(): void
         return;
     }
 
-    $tz          = wp_timezone();
-    $today       = new DateTimeImmutable('now', $tz);
-    $today_date  = $today->format('Y-m-d');
-    $latest_day  = max($days);
-    $window_end  = $today->modify('+' . ($latest_day + 1) . ' days')->format('Y-m-d\TH:i');
+    $tz         = wp_timezone();
+    $now        = new DateTimeImmutable('now', $tz);
+    $hour       = eventadmin_get_reminder_hour();
+    $latest_day = max($days);
+    // The due moment can lie up to a day back (catch-up window), so look one day further.
+    $window_end = $now->modify('+' . ($latest_day + 2) . ' days')->format('Y-m-d\TH:i');
 
     $shifts = get_posts([
         'post_type'   => 'eventadmin_shift',
@@ -484,7 +498,7 @@ function eventadmin_send_scheduled_shift_reminders(): void
         'order'       => 'ASC',
         'meta_query'  => [[
             'key'     => 'shift_start',
-            'value'   => [$today->format('Y-m-d\TH:i'), $window_end],
+            'value'   => [$now->format('Y-m-d\TH:i'), $window_end],
             'compare' => 'BETWEEN',
             'type'    => 'DATETIME',
         ]],
@@ -497,9 +511,13 @@ function eventadmin_send_scheduled_shift_reminders(): void
         }
 
         $shift_dt = new DateTimeImmutable($start, $tz);
+        if ($shift_dt <= $now) {
+            continue;
+        }
+
         foreach ($days as $day) {
-            $target_date = $shift_dt->modify('-' . $day . ' days')->format('Y-m-d');
-            if ($target_date !== $today_date) {
+            $due = $shift_dt->modify('-' . $day . ' days')->setTime($hour, 0);
+            if ($now < $due || $now >= $due->modify('+1 day')) {
                 continue;
             }
 
