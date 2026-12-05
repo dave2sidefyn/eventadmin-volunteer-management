@@ -292,6 +292,14 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
     $signup_url            = remove_query_arg(['eventadmin_view', 'eventadmin_login', 'eventadmin_login_error']);
     $login_url             = add_query_arg('eventadmin_view', 'login', $signup_url);
 
+    // Logged in, but not a volunteer, while only organizers add volunteers: nothing to log
+    // in to or sign up for here.
+    if (is_user_logged_in() && !$self_registration) {
+        return '<div class="eventadmin-form-wrapper"><div class="eventadmin-info">'
+            . esc_html__('Your account is not set up as a volunteer yet. Please contact the organizers.', 'eventadmin-volunteer-management')
+            . '</div></div>';
+    }
+
     ob_start(); ?>
     <div class="eventadmin-form-wrapper">
         <?php if ($registration_success) : ?>
@@ -317,11 +325,6 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
             // reload (assets/js/registration-tabs.js). They stay real links, so without
             // JavaScript — and for server-chosen views like a login error or an expired link —
             // the ?eventadmin_view=login URL still decides which one is shown. ?>
-            <?php if (is_user_logged_in() && !$self_registration) : ?>
-                <div class="eventadmin-info">
-                    <?php esc_html_e('Your account is not set up as a volunteer yet. Please contact the organizers.', 'eventadmin-volunteer-management'); ?>
-                </div>
-            <?php endif; ?>
             <?php if ($self_registration) : ?>
             <nav class="eventadmin-view-tabs">
                 <a href="<?php echo esc_url($signup_url); ?>" data-eventadmin-view-tab="signup"<?php echo $show_login_view ? '' : ' class="is-active" aria-current="page"'; ?>><?php esc_html_e('I\'m new', 'eventadmin-volunteer-management'); ?></a>
