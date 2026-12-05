@@ -318,7 +318,7 @@ function eventadmin_plugin_register_settings(): void
     ]);
 
     register_setting('eventadmin_plugin_settings_general', 'eventadmin_approval_email', [
-        'sanitize_callback' => 'sanitize_email',
+        'sanitize_callback' => 'eventadmin_sanitize_email_list',
     ]);
 
     register_setting('eventadmin_plugin_settings_general', 'eventadmin_allow_password_login', [
@@ -499,8 +499,8 @@ function eventadmin_plugin_register_settings(): void
         'eventadmin_approval_email',
         esc_html__('Send approval requests to', 'eventadmin-volunteer-management'),
         static function () {
-            echo '<input type="email" name="eventadmin_approval_email" value="' . esc_attr((string) get_option('eventadmin_approval_email', '')) . '" class="regular-text" placeholder="' . esc_attr((string) get_option('admin_email')) . '">';
-            echo '<p class="description">' . esc_html__('Only used while new volunteers need approval. Leave empty to use the site\'s admin email.', 'eventadmin-volunteer-management') . '</p>';
+            echo '<input type="text" name="eventadmin_approval_email" value="' . esc_attr((string) get_option('eventadmin_approval_email', '')) . '" class="regular-text" placeholder="' . esc_attr((string) get_option('admin_email')) . '">';
+            echo '<p class="description">' . esc_html__('Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site\'s admin email.', 'eventadmin-volunteer-management') . '</p>';
         },
         'eventadmin-settings-general',
         'eventadmin_general_registration'

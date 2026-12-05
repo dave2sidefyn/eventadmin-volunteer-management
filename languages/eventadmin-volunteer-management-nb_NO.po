@@ -6318,8 +6318,8 @@ msgstr "Varsler"
 msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
 msgstr "I fanen «Varsler» på frivilligsiden velger frivillige hvilke e-poster de får: bekreftelser på påmeldinger og avmeldinger de gjør selv, vaktpåminnelser, kunngjøringer og oppdateringer fra avdelinger. Alt er på som standard, unntatt avdelinger. E-poster dere sender når dere legger til eller fjerner noen, sendes fortsatt, og det samme gjør e-postene til arrangørene."
 
-msgid "Only used while new volunteers need approval. Leave empty to use the site's admin email."
-msgstr "Brukes bare når nye frivillige må godkjennes. La stå tomt for å bruke nettstedets admin-e-post."
+msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
+msgstr "Brukes bare når nye frivillige må godkjennes. Skill flere adresser med komma. La stå tomt for å bruke nettstedets admin-e-post."
 
 msgid "Only volunteers you add"
 msgstr "Bare frivillige dere legger til"

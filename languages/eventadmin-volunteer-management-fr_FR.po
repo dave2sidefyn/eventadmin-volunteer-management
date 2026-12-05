@@ -6695,8 +6695,8 @@ msgstr "Notifications"
 msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
 msgstr "Dans l'onglet « Notifications » de la page bénévoles, les bénévoles choisissent les e-mails qu'ils reçoivent : confirmations des inscriptions et annulations qu'ils font eux-mêmes, rappels de créneaux, annonces et actualités des départements. Tout est activé par défaut, sauf les départements. Les e-mails que vous envoyez en ajoutant ou retirant quelqu'un partent toujours, tout comme les e-mails aux organisateurs."
 
-msgid "Only used while new volunteers need approval. Leave empty to use the site's admin email."
-msgstr "Utilisé uniquement lorsque les nouveaux bénévoles doivent être validés. Laissez vide pour utiliser l'e-mail d'administration du site."
+msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
+msgstr "Utilisé uniquement lorsque les nouveaux bénévoles doivent être validés. Séparez plusieurs adresses par des virgules. Laissez vide pour utiliser l'e-mail d'administration du site."
 
 msgid "Only volunteers you add"
 msgstr "Uniquement les bénévoles que vous ajoutez"

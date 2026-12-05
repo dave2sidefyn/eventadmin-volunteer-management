@@ -6611,8 +6611,8 @@ msgstr "Meldingen"
 msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
 msgstr "Op het tabblad 'Meldingen' van de vrijwilligerspagina kiezen vrijwilligers welke e-mails ze krijgen: bevestigingen van aan- en afmeldingen die ze zelf doen, dienstherinneringen, aankondigingen en updates van afdelingen. Alles staat standaard aan, behalve afdelingen. E-mails die u verstuurt bij het toevoegen of verwijderen van iemand gaan nog steeds uit, net als de e-mails aan de organisatoren."
 
-msgid "Only used while new volunteers need approval. Leave empty to use the site's admin email."
-msgstr "Wordt alleen gebruikt zolang nieuwe vrijwilligers goedkeuring nodig hebben. Laat leeg om het beheerdersadres van de site te gebruiken."
+msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
+msgstr "Wordt alleen gebruikt zolang nieuwe vrijwilligers goedkeuring nodig hebben. Scheid meerdere adressen met komma's. Laat leeg om het beheerdersadres van de site te gebruiken."
 
 msgid "Only volunteers you add"
 msgstr "Alleen vrijwilligers die u zelf toevoegt"

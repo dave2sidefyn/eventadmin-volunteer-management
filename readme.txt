@@ -132,7 +132,7 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 
 = Version 3.15.0 =
 * New: "Notifications" tab on the volunteer page ([eventadmin_notifications]): volunteers choose which emails they get – confirmations for shifts they sign up for or cancel themselves, shift reminders, announcements and department updates – in one place. All stay on by default; emails sent when a manager adds or removes them still go out
-* New: "New volunteers" under Settings → General → Registration: anyone can join right away (default), only after an organizer approves them, or only volunteers you add. With approval, you get an email for each new registration and approve volunteers on the Volunteers page; until then they see no shifts
+* New: "New volunteers" under Settings → General → Registration: anyone can join right away (default), only after an organizer approves them, or only volunteers you add. With approval, you get an email for each new registration (to one or several addresses), the Dashboard and Manager show how many are waiting, and you approve them on the Volunteers page; until then they see no shifts
 * New: "Send reminders at" under Settings → Communication → Reminders sets the time of day reminders go out (default 9:00; before, they went out shortly after midnight). Enter 0 among the reminder days for a reminder on the day of the shift
 * New: Reminders delayed by a missed scheduled run are sent late instead of being lost, and never two at once
 

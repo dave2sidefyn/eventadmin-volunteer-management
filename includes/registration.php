@@ -264,10 +264,29 @@ function eventadmin_mark_pending_approval(int $user_id): void
  * Where approval requests go: Settings → General → Registration → "Send approval requests
  * to", falling back to the site's admin email.
  */
-function eventadmin_get_approval_email(): string
+function eventadmin_get_approval_email(): array
 {
-    $email = sanitize_email((string) get_option('eventadmin_approval_email', ''));
-    return is_email($email) ? $email : (string) get_option('admin_email');
+    $emails = eventadmin_parse_email_list((string) get_option('eventadmin_approval_email', ''));
+    return $emails ?: [(string) get_option('admin_email')];
+}
+
+/**
+ * Splits a comma-separated list of email addresses and keeps only the valid ones.
+ *
+ * @return string[]
+ */
+function eventadmin_parse_email_list(string $value): array
+{
+    $emails = array_map('sanitize_email', array_map('trim', explode(',', $value)));
+    return array_values(array_unique(array_filter($emails, 'is_email')));
+}
+
+/**
+ * Sanitizes the "Send approval requests to" setting: comma-separated valid addresses.
+ */
+function eventadmin_sanitize_email_list($value): string
+{
+    return implode(', ', eventadmin_parse_email_list(is_string($value) ? $value : ''));
 }
 
 /**
@@ -330,6 +349,37 @@ function eventadmin_approve_volunteer(int $user_id): bool
     }
     return true;
 }
+
+/**
+ * "N volunteers are waiting for your approval" notice on the WordPress Dashboard and the
+ * Manager page, for everyone who can approve them (the Volunteers page has its own notice).
+ */
+function eventadmin_pending_approval_admin_notice(): void
+{
+    if (!current_user_can('eventadmin_manage_volunteers')) {
+        return;
+    }
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    $page   = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+    if (!($screen && $screen->id === 'dashboard') && $page !== 'eventadmin-shift-manager') {
+        return;
+    }
+    $pending = eventadmin_count_pending_volunteers();
+    if ($pending < 1) {
+        return;
+    }
+    $url = admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-volunteers&pending=1');
+    echo '<div class="notice notice-warning eventadmin-pending-approval-notice"><p>'
+        . esc_html(sprintf(
+            /* translators: %d = number of volunteers waiting for approval */
+            _n('%d volunteer is waiting for your approval.', '%d volunteers are waiting for your approval.', $pending, 'eventadmin-volunteer-management'),
+            $pending
+        ))
+        . ' <a href="' . esc_url($url) . '" class="button button-primary" style="margin-left:8px">' . esc_html__('Review on the Volunteers page', 'eventadmin-volunteer-management') . '</a>'
+        . '</p></div>';
+}
+
+add_action('admin_notices', 'eventadmin_pending_approval_admin_notice');
 
 /**
  * Number of volunteers waiting for approval (for the menu bubble and the Volunteers page).
