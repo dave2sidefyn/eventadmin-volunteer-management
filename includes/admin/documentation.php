@@ -293,6 +293,7 @@ function eventadmin_plugin_documentation_page()
             <li><strong><?php echo esc_html__('Magic login link', 'eventadmin-volunteer-management'); ?></strong> – <?php echo esc_html__('everyone else fills in name, phone, and email and gets a one-time login link by email instead of a password (see the FAQ below). No account to remember, and no "forgot password" flow to support — this is what makes the plugin usable for occasional, one-off volunteers who won\'t want to set up a login just for one shift.', 'eventadmin-volunteer-management'); ?></li>
         </ul>
         <p><?php echo esc_html__('Both create the same volunteer account underneath. Someone who registers via Google still receives the same assignment and reminder emails, shows up once on the Volunteers page, and is badged "Social" there (see Volunteer List & Badges below) so you can see at a glance how each volunteer signed up.', 'eventadmin-volunteer-management'); ?></p>
+        <p><?php echo esc_html__('If you check new volunteers first (e.g. references), switch off Settings → General → Registration → "Anyone can register as a volunteer". The page then only offers the login: you add each volunteer under Volunteers → "Create new volunteer" and they log in with their email address. Accounts without the volunteer role see a "please contact the organizers" note instead of the shifts.', 'eventadmin-volunteer-management'); ?></p>
         <?php
         eventadmin_doc_screenshot(
             'volunteer-available-shifts.webp',

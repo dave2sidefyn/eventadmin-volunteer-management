@@ -193,6 +193,37 @@ function eventadmin_verify_captcha_response(): bool
     return !empty($data['success']);
 }
 
+/**
+ * Whether new volunteers may create their own account on the volunteer page (Settings →
+ * General → Registration, default on). When off, only people a manager has added (or who
+ * already hold the volunteer role) can log in and see shifts: the "I'm new" form is hidden
+ * and refused server-side, and logging in with a login link or social login never grants the
+ * volunteer role to an account that doesn't have it yet.
+ */
+function eventadmin_self_registration_enabled(): bool
+{
+    return (bool) get_option('eventadmin_allow_self_registration', 1);
+}
+
+/**
+ * Whether the current user may see and sign up for shifts. Always true while
+ * self-registration is on (unchanged behaviour: any logged-in account). When it is off, only
+ * volunteers (role eventadmin_volunteer) and people who manage shifts or volunteers.
+ */
+function eventadmin_current_user_may_volunteer(): bool
+{
+    if (!is_user_logged_in()) {
+        return false;
+    }
+    if (eventadmin_self_registration_enabled()) {
+        return true;
+    }
+    $user = wp_get_current_user();
+    return in_array('eventadmin_volunteer', (array) $user->roles, true)
+        || current_user_can('eventadmin_manage_shifts')
+        || current_user_can('eventadmin_manage_volunteers');
+}
+
 function eventadmin_main_shortcode($atts = []): string
 {
 
@@ -254,8 +285,20 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
     $show_login_view       = $login_link_expired || $login_error !== ''
         || (isset($_GET['eventadmin_view']) && $_GET['eventadmin_view'] === 'login');
     $password_enabled      = eventadmin_password_login_enabled();
+    $self_registration     = eventadmin_self_registration_enabled();
+    if (!$self_registration) {
+        $show_login_view = true;
+    }
     $signup_url            = remove_query_arg(['eventadmin_view', 'eventadmin_login', 'eventadmin_login_error']);
     $login_url             = add_query_arg('eventadmin_view', 'login', $signup_url);
+
+    // Logged in, but not a volunteer, while only organizers add volunteers: nothing to log
+    // in to or sign up for here.
+    if (is_user_logged_in() && !$self_registration) {
+        return '<div class="eventadmin-form-wrapper"><div class="eventadmin-info">'
+            . esc_html__('Your account is not set up as a volunteer yet. Please contact the organizers.', 'eventadmin-volunteer-management')
+            . '</div></div>';
+    }
 
     ob_start(); ?>
     <div class="eventadmin-form-wrapper">
@@ -282,10 +325,12 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
             // reload (assets/js/registration-tabs.js). They stay real links, so without
             // JavaScript — and for server-chosen views like a login error or an expired link —
             // the ?eventadmin_view=login URL still decides which one is shown. ?>
+            <?php if ($self_registration) : ?>
             <nav class="eventadmin-view-tabs">
                 <a href="<?php echo esc_url($signup_url); ?>" data-eventadmin-view-tab="signup"<?php echo $show_login_view ? '' : ' class="is-active" aria-current="page"'; ?>><?php esc_html_e('I\'m new', 'eventadmin-volunteer-management'); ?></a>
                 <a href="<?php echo esc_url($login_url); ?>" data-eventadmin-view-tab="login"<?php echo $show_login_view ? ' class="is-active" aria-current="page"' : ''; ?>><?php esc_html_e('I already have an account', 'eventadmin-volunteer-management'); ?></a>
             </nav>
+            <?php endif; ?>
             <div class="eventadmin-view" data-eventadmin-view="login"<?php echo $show_login_view ? '' : ' hidden'; ?>>
                 <?php if ($login_link_expired) : ?>
                     <div class="eventadmin-info">
@@ -299,6 +344,9 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                     <div class="eventadmin-error">
                         <?php esc_html_e('Too many failed attempts. Please wait 15 minutes, or log in with a link sent by email.', 'eventadmin-volunteer-management'); ?>
                     </div>
+                <?php endif; ?>
+                <?php if (!$self_registration) : ?>
+                    <p class="eventadmin-field-hint"><?php esc_html_e('New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link.', 'eventadmin-volunteer-management'); ?></p>
                 <?php endif; ?>
                 <form method="post" class="eventadmin-form">
                     <?php wp_nonce_field('eventadmin_request_login_link', 'eventadmin_request_link_nonce'); ?>
@@ -327,6 +375,7 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                     <?php endif; ?>
                 </form>
             </div>
+            <?php if ($self_registration) : ?>
             <div class="eventadmin-view" data-eventadmin-view="signup"<?php echo $show_login_view ? ' hidden' : ''; ?>>
             <p class="eventadmin-field-hint"><?php esc_html_e('Register, then check your email for a login link. No password needed. All fields are required.', 'eventadmin-volunteer-management'); ?></p>
             <form method="post" class="eventadmin-form">
@@ -350,6 +399,7 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                 <input type="submit" name="eventadmin_register_submit" value="<?php esc_attr_e('Register and email me a login link', 'eventadmin-volunteer-management'); ?>"/>
             </form>
             </div>
+            <?php endif; ?>
             <?php // Honeypot: bots that don't run JavaScript leave this empty (checked in
             // eventadmin_handle_registration() / eventadmin_handle_login_link_request()). ?>
             <script>document.querySelectorAll('.eventadmin-form input[name="eventadmin_hp"]').forEach(function (el) { el.value = '1'; });</script>
@@ -405,7 +455,7 @@ function eventadmin_consume_registration_cookie(): bool
  */
 function eventadmin_nsl_register_new_user(int $user_id): void
 {
-    if (!eventadmin_consume_registration_cookie()) {
+    if (!eventadmin_consume_registration_cookie() || !eventadmin_self_registration_enabled()) {
         return;
     }
 
@@ -441,7 +491,7 @@ function eventadmin_nsl_login(int $user_id): void
         return;
     }
 
-    if (eventadmin_consume_registration_cookie()) {
+    if (eventadmin_consume_registration_cookie() && eventadmin_self_registration_enabled()) {
         $user->add_role('eventadmin_volunteer');
     }
 }
@@ -471,6 +521,11 @@ function eventadmin_handle_registration(): void
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_register_nonce'])), 'eventadmin_register_action')
     ) {
         wp_die(esc_html__('Invalid form submission.', 'eventadmin-volunteer-management'));
+    }
+
+    // Self-registration switched off: the form isn't shown, so refuse a direct POST too.
+    if (!eventadmin_self_registration_enabled()) {
+        wp_die(esc_html__('New volunteers are added by the organizers. Please contact them.', 'eventadmin-volunteer-management'));
     }
 
     // 3. JS-based bot check — JS sets this to '1' on page load; bots that skip JS submit empty

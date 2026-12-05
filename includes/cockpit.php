@@ -22,6 +22,7 @@ if (!defined('ABSPATH')) {
 function eventadmin_cockpit_shortcode($atts = []): bool|string
 {
     if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
+    if (!eventadmin_current_user_may_volunteer()) return esc_html__('Your account is not set up as a volunteer yet. Please contact the organizers.', 'eventadmin-volunteer-management');
 
     $user_id = get_current_user_id();
     $has_phone = get_user_meta($user_id, 'eventadmin_phone', true);

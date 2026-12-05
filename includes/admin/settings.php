@@ -313,6 +313,10 @@ function eventadmin_plugin_register_settings(): void
         'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
     ]);
 
+    register_setting('eventadmin_plugin_settings_general', 'eventadmin_allow_self_registration', [
+        'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
+    ]);
+
     register_setting('eventadmin_plugin_settings_general', 'eventadmin_allow_password_login', [
         'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
     ]);
@@ -462,6 +466,18 @@ function eventadmin_plugin_register_settings(): void
         esc_html__('Registration', 'eventadmin-volunteer-management'),
         null,
         'eventadmin-settings-general'
+    );
+
+    add_settings_field(
+        'eventadmin_allow_self_registration',
+        esc_html__('New volunteers', 'eventadmin-volunteer-management'),
+        static function () {
+            echo '<label><input type="checkbox" name="eventadmin_allow_self_registration" value="1" ' . checked(1, (int) get_option('eventadmin_allow_self_registration', 1), false) . '> ';
+            echo esc_html__('Anyone can register as a volunteer on the volunteer page', 'eventadmin-volunteer-management') . '</label>';
+            echo '<p class="description">' . esc_html__('Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → "Create new volunteer"; nobody else can sign up or see shifts. Nobody is notified about refused attempts.', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-general',
+        'eventadmin_general_registration'
     );
 
     add_settings_field(
