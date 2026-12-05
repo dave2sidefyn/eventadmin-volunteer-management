@@ -8,7 +8,9 @@ document.addEventListener('DOMContentLoaded', function () {
         '{desc}': 'Serve drinks and collect money (18+)',
         '{start}': cfg.start_label || 'Tuesday, 16. June 2026, 08:00',
         '{end}':   cfg.end_label   || '22:00',
-        '{days}':  cfg.days_label  || '7'
+        '{days}':  cfg.days_label  || '7',
+        '{site}':  cfg.site_label  || 'Example Club',
+        '{link}':  cfg.link_label  || '<a href="#">Log in</a>'
     };
 
     function replacePlaceholders(template) {
@@ -44,7 +46,10 @@ document.addEventListener('DOMContentLoaded', function () {
             ['unassign', 'eventadmin_email_subject_unassign', 'eventadmin_email_text_unassign'],
             ['admin_assign', 'eventadmin_email_subject_admin_assign', 'eventadmin_email_text_admin_assign'],
             ['admin_unassign', 'eventadmin_email_subject_admin_unassign', 'eventadmin_email_text_admin_unassign'],
-            ['reminder', 'eventadmin_email_subject_reminder', 'eventadmin_email_text_reminder']
+            ['reminder', 'eventadmin_email_subject_reminder', 'eventadmin_email_text_reminder'],
+            ['welcome', 'eventadmin_email_subject_welcome', 'eventadmin_email_text_welcome'],
+            ['login', 'eventadmin_email_subject_login', 'eventadmin_email_text_login'],
+            ['approved', 'eventadmin_email_subject_approved', 'eventadmin_email_text_approved']
         ];
 
         config.forEach(([key, subjectName, bodyName]) => {

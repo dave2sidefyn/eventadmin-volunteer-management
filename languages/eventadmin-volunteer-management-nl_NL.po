@@ -67,10 +67,6 @@ msgstr "Doneren"
 msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s is er!"
 
-#: eventadmin-volunteer-management.php:278
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
-msgstr "Als het aanmaken van een vrijwilliger mislukt, toont het venster nu technische details die je voor support kunt kopiëren, en beheerders vinden de laatste pogingen onder Gereedschap → EventAdmin-diagnose."
-
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
 msgstr "Sluiten"
@@ -5297,22 +5293,6 @@ msgstr "Registratiefout. Probeer het later opnieuw."
 msgid "Your login"
 msgstr "Je inloggegevens"
 
-#. translators: %1$s = first name, %2$s = site name, %3$s = site url, %4$s = login url
-#: includes/registration.php:559
-#, php-format
-msgid ""
-"Hello %1$s,<br><br>Thank you for registering at %2$s (%3$s).<br><br>Here is "
-"your login link:<br>%4$s"
-msgstr ""
-"Hallo %1$s,<br><br>Bedankt voor je registratie bij %2$s (%3$s).<br><br>Hier "
-"is je inloglink:<br>%4$s"
-
-#. translators: %1$s = first name, %2$s = login url
-#: includes/registration.php:644
-#, php-format
-msgid "Hello %1$s,<br><br>Your login link:<br>%2$s"
-msgstr "Hallo %1$s,<br><br>Je inloglink:<br>%2$s"
-
 #: includes/rest-api.php:367
 msgid "This shift has no assigned volunteers."
 msgstr "Er zijn geen vrijwilligers aan deze dienst toegewezen."
@@ -6534,3 +6514,195 @@ msgstr "Haalt de EventAdmin-documentatiepagina op als platte tekst, om vragen ov
 
 #~ msgid "PHP date format string for the shift end time."
 #~ msgstr "PHP-datumnotatie voor het tijdstip van het einde van de dienst."
+
+msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
+msgstr "Hele dagen, gescheiden door komma's, bijv. 7, 1. Gebruik 0 voor een herinnering op de dag van de dienst. Laat leeg om herinneringsmails helemaal uit te zetten."
+
+msgid "Confirmation when I cancel a shift"
+msgstr "Bevestiging als ik me afmeld voor een dienst"
+
+msgid "Confirmation when I sign up for a shift"
+msgstr "Bevestiging als ik me aanmeld voor een dienst"
+
+msgid "New volunteers"
+msgstr "Nieuwe vrijwilligers"
+
+msgid "New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link."
+msgstr "Nieuwe vrijwilligers worden door de organisatoren toegevoegd. Zodra je bent toegevoegd, vul je je e-mailadres in om je inloglink te ontvangen."
+
+msgid "New volunteers are added by the organizers. Please contact them."
+msgstr "Nieuwe vrijwilligers worden door de organisatoren toegevoegd. Neem contact met hen op."
+
+msgid "Reminders before my shifts"
+msgstr "Herinneringen vóór mijn diensten"
+
+msgid "Reminders go out at the time set under \"Send reminders at\" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00."
+msgstr "Herinneringen gaan uit op het tijdstip bij 'Herinneringen versturen om' (standaard 9:00, tijdzone van de site). Vul 0 in bij de dagen voor een herinnering op de dag van de dienst zelf, bijv. om 7:00 voor diensten die om 9:00 beginnen."
+
+#, php-format
+msgid "Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Herinneringen gaan op hun dag op dit tijdstip uit (tijdzone van de site: %s). Een herinnering op de dag van de dienst vervalt als de dienst eerder begint. WordPress voert geplande taken uit wanneer de site bezoek krijgt, dus op een rustige site kunnen ze iets later aankomen."
+
+msgid "Send reminders at"
+msgstr "Herinneringen versturen om"
+
+msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
+msgstr "Als de organisatoren je aan een dienst toevoegen of eruit verwijderen, kunnen ze je nog steeds per e-mail op de hoogte brengen."
+
+msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
+msgstr "Je account is nog niet ingesteld als vrijwilliger. Neem contact op met de organisatoren."
+
+#, php-format
+msgid "A new volunteer registered at %1$s and is waiting for your approval:<br><br>Name: %2$s<br>Email: %3$s<br>Phone: %4$s<br><br>They can only see and sign up for shifts once you approve them."
+msgstr "Een nieuwe vrijwilliger heeft zich geregistreerd op %1$s en wacht op je goedkeuring:<br><br>Naam: %2$s<br>E-mail: %3$s<br>Telefoon: %4$s<br><br>Pas na je goedkeuring kan deze persoon diensten zien en zich aanmelden."
+
+msgid "Anyone can register and sign up for shifts right away"
+msgstr "Iedereen kan zich registreren en zich meteen voor diensten aanmelden"
+
+msgid "Anyone can register, but an organizer approves them first"
+msgstr "Iedereen kan zich registreren, maar een organisator keurt hen eerst goed"
+
+msgid "Approve"
+msgstr "Goedkeuren"
+
+msgid "Approved. Reloading…"
+msgstr "Goedgekeurd. Pagina wordt herladen…"
+
+msgid "Awaiting approval"
+msgstr "Wacht op goedkeuring"
+
+msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
+msgstr "Bijv. als je referenties controleert. Tot je hen goedkeurt op de pagina Volunteers, zien ze geen diensten. Je krijgt een e-mail bij elke nieuwe registratie."
+
+msgid "Emails about the shifts you sign up for."
+msgstr "E-mails over de diensten waarvoor je je aanmeldt."
+
+#, php-format
+msgid "New volunteer waiting for approval: %s"
+msgstr "Nieuwe vrijwilliger wacht op goedkeuring: %s"
+
+msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
+msgstr "Nieuw: vrijwilligers kiezen hun e-mails op een eigen tabblad 'Meldingen', herinneringen gaan uit op een tijdstip naar keuze (Instellingen → Communicatie → Herinneringen), en nieuwe vrijwilligers kunnen eerst je goedkeuring nodig hebben (Instellingen → Algemeen → Registratie)."
+
+msgid "News from the organizers"
+msgstr "Nieuws van de organisatoren"
+
+msgid "Notifications"
+msgstr "Meldingen"
+
+msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "Op het tabblad 'Meldingen' van de vrijwilligerspagina kiezen vrijwilligers welke e-mails ze krijgen: bevestigingen van aan- en afmeldingen die ze zelf doen, dienstherinneringen, aankondigingen en updates van afdelingen. Alles staat standaard aan, behalve afdelingen. E-mails die je verstuurt bij het toevoegen of verwijderen van iemand gaan nog steeds uit, net als de e-mails aan de organisatoren."
+
+msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
+msgstr "Wordt alleen gebruikt zolang nieuwe vrijwilligers goedkeuring nodig hebben. Scheid meerdere adressen met komma's. Laat leeg om het beheerdersadres van de site te gebruiken."
+
+msgid "Only volunteers you add"
+msgstr "Alleen vrijwilligers die je zelf toevoegt"
+
+msgid "Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr "Gebruik deze link om je e-mailadres te bevestigen. De organisatoren controleren daarna je registratie en mailen je zodra je je voor diensten kunt aanmelden."
+
+msgid "Registered while new volunteers need approval. Sees no shifts until you approve them."
+msgstr "Geregistreerd terwijl nieuwe vrijwilligers goedkeuring nodig hebben. Ziet geen diensten tot je goedkeurt."
+
+msgid "Review on the Volunteers page"
+msgstr "Bekijken op de pagina Volunteers"
+
+msgid "Send approval requests to"
+msgstr "Goedkeuringsverzoeken sturen naar"
+
+msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
+msgstr "Instellingen → Algemeen → Registratie → 'Nieuwe vrijwilligers' bepaalt wie mee kan doen: iedereen meteen (standaard); iedereen, maar pas na goedkeuring door een organisator; of alleen vrijwilligers die je zelf toevoegt. Met goedkeuring bevestigen nieuwe vrijwilligers eerst hun e-mailadres, daarna krijg je een e-mail en keur je hen goed op de pagina Volunteers (label 'Wacht op goedkeuring', knop 'Goedkeuren'); daarna ontvangen ze een inloglink. Tot dan zien ze geen diensten en krijgen ze geen groepsmails."
+
+msgid "Show all volunteers"
+msgstr "Alle vrijwilligers tonen"
+
+msgid "Show only these"
+msgstr "Alleen deze tonen"
+
+msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
+msgstr "Toont de meldingsinstellingen voor ingelogde vrijwilligers (tabblad 'Meldingen' in de cockpit). Een losse [eventadmin_profile] toont ze onder het profiel."
+
+msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
+msgstr "Bedankt voor je registratie! De organisatoren controleren die nu. We mailen je zodra je je voor diensten kunt aanmelden."
+
+msgid "Thank you for your registration. Please confirm your email address with the login link we are sending you. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr "Bedankt voor je registratie. Bevestig je e-mailadres met de inloglink die we je sturen. De organisatoren controleren daarna je registratie en mailen je zodra je je voor diensten kunt aanmelden."
+
+msgid "The volunteer page only offers the login; you add volunteers under Volunteers → \"Create new volunteer\"."
+msgstr "De vrijwilligerspagina biedt alleen het inloggen; je voegt vrijwilligers toe onder Volunteers → 'Nieuwe vrijwilliger aanmaken'."
+
+msgid "Waiting until they confirm their email address with the login link."
+msgstr "Wacht tot het e-mailadres met de inloglink is bevestigd."
+
+msgid "You can now sign up for shifts"
+msgstr "Je kunt je nu aanmelden voor diensten"
+
+msgid "✅ Your notification settings were saved."
+msgstr "✅ Je meldingsinstellingen zijn opgeslagen."
+
+#, php-format
+msgid "%d volunteer is waiting for your approval."
+msgid_plural "%d volunteers are waiting for your approval."
+msgstr[0] "%d vrijwilliger wacht op je goedkeuring."
+msgstr[1] "%d vrijwilligers wachten op je goedkeuring."
+
+msgid "Email when a volunteer is approved"
+msgstr "E-mail wanneer een vrijwilliger is goedgekeurd"
+
+msgid "This email is not sent at the moment."
+msgstr "Deze e-mail wordt op dit moment niet verstuurd."
+
+msgid "It is only used while new volunteers need approval. To switch that on, choose \"Anyone can register, but an organizer approves them first\" under General → Registration → \"New volunteers\"."
+msgstr "Hij wordt alleen gebruikt zolang nieuwe vrijwilligers goedkeuring nodig hebben. Kies om dat aan te zetten 'Iedereen kan zich registreren, maar een organisator keurt hen eerst goed' onder Algemeen → Registratie → 'Nieuwe vrijwilligers'."
+
+msgid "Open General settings"
+msgstr "Algemene instellingen openen"
+
+msgid "Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Wordt naar een vrijwilliger gestuurd wanneer je hem of haar goedkeurt op de pagina Volunteers. Plaatshouders: {first}, {last}, {site}, {link} (de inloglink; laat je die weg, dan wordt hij aan het eind toegevoegd)."
+
+msgid "Email Subject (Approved)"
+msgstr "E-mailonderwerp (Goedgekeurd)"
+
+msgid "Email Text (Approved)"
+msgstr "E-mailtekst (Goedgekeurd)"
+
+#. translators: keep the placeholders {first}, {site} and {link} unchanged
+msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr "Hallo {first},\n\nJe registratie op {site} is goedgekeurd. Je kunt je nu aanmelden voor diensten.\n\nHier is je inloglink:\n{link}"
+
+msgid "Email after registering"
+msgstr "E-mail na registratie"
+
+msgid "Login link email"
+msgstr "E-mail met inloglink"
+
+msgid "Sent right after someone registers on the volunteer page. While new volunteers need approval, a sentence asking them to confirm their email address is added below."
+msgstr "Wordt direct na registratie op de vrijwilligerspagina verstuurd. Zolang nieuwe vrijwilligers goedkeuring nodig hebben, wordt eronder een zin toegevoegd die hen vraagt hun e-mailadres te bevestigen."
+
+msgid "Sent when a volunteer asks for a new login link, and when you send someone a login link or invitation from the Volunteers page."
+msgstr "Wordt verstuurd wanneer een vrijwilliger een nieuwe inloglink aanvraagt, en wanneer je iemand een inloglink of uitnodiging stuurt vanaf de pagina Volunteers."
+
+msgid "Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Plaatshouders: {first}, {last}, {site}, {link} (de inloglink; ontbreekt die, dan wordt hij aan het eind toegevoegd)."
+
+msgid "Email Subject (Registration)"
+msgstr "E-mailonderwerp (Registratie)"
+
+msgid "Email Text (Registration)"
+msgstr "E-mailtekst (Registratie)"
+
+msgid "Email Subject (Login link)"
+msgstr "E-mailonderwerp (Inloglink)"
+
+msgid "Email Text (Login link)"
+msgstr "E-mailtekst (Inloglink)"
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nThank you for registering at {site}.\n\nHere is your login link:\n{link}"
+msgstr "Hallo {first},\n\nBedankt voor je registratie bij {site}.\n\nHier is je inloglink:\n{link}"
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nYour login link:\n{link}"
+msgstr "Hallo {first},\n\nJe inloglink:\n{link}"

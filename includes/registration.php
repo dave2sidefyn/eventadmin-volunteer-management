@@ -193,6 +193,310 @@ function eventadmin_verify_captcha_response(): bool
     return !empty($data['success']);
 }
 
+/**
+ * Who may become a volunteer through the volunteer page (Settings → General → Registration →
+ * "New volunteers", option eventadmin_registration_mode):
+ * - 'open' (default): anyone can register and sign up for shifts right away;
+ * - 'approval': anyone can register, but sees no shifts until an organizer approves them on
+ *   the Volunteers page (user meta eventadmin_pending_approval, see
+ *   eventadmin_mark_pending_approval());
+ * - 'closed': no registration; only volunteers a manager adds can log in and see shifts.
+ */
+function eventadmin_registration_mode(): string
+{
+    $mode = (string) get_option('eventadmin_registration_mode', 'open');
+    return in_array($mode, ['open', 'approval', 'closed'], true) ? $mode : 'open';
+}
+
+/**
+ * Whether new volunteers may create their own account on the volunteer page. When not, the
+ * "I'm new" form is hidden and refused server-side, and logging in with a login link or
+ * social login never grants the volunteer role to an account that doesn't have it yet.
+ */
+function eventadmin_self_registration_enabled(): bool
+{
+    return eventadmin_registration_mode() !== 'closed';
+}
+
+/**
+ * Whether a volunteer registered while approval was required and hasn't been approved yet.
+ */
+function eventadmin_volunteer_is_pending(int $user_id): bool
+{
+    return (bool) get_user_meta($user_id, 'eventadmin_pending_approval', true);
+}
+
+/**
+ * Gives an account the volunteer role from the volunteer page (registration form, login link,
+ * social login), following the registration mode: nothing when registration is closed, and
+ * "awaiting approval" when approval is required.
+ */
+function eventadmin_grant_self_service_volunteer_role(WP_User $user, bool $replace_default_role = false): void
+{
+    if (!eventadmin_self_registration_enabled() || in_array('eventadmin_volunteer', (array) $user->roles, true)) {
+        return;
+    }
+    $roles = (array) $user->roles;
+    if ($replace_default_role && ($roles === [] || $roles === [get_option('default_role')])) {
+        $user->set_role('eventadmin_volunteer');
+    } else {
+        $user->add_role('eventadmin_volunteer');
+    }
+    if (eventadmin_registration_mode() === 'approval') {
+        eventadmin_mark_pending_approval((int) $user->ID);
+    }
+}
+
+/**
+ * Marks a volunteer as awaiting approval. The organizers are emailed once the person has
+ * confirmed their email address (used their login link or logged in) — accounts that never
+ * do are deleted by the daily cleanup, so nobody has to review those.
+ */
+function eventadmin_mark_pending_approval(int $user_id): void
+{
+    update_user_meta($user_id, 'eventadmin_pending_approval', time());
+    if (get_user_meta($user_id, 'eventadmin_verified', true)) {
+        eventadmin_send_approval_request($user_id);
+    }
+}
+
+/**
+ * Where approval requests go: Settings → General → Registration → "Send approval requests
+ * to", falling back to the site's admin email.
+ */
+function eventadmin_get_approval_email(): array
+{
+    $emails = eventadmin_parse_email_list((string) get_option('eventadmin_approval_email', ''));
+    return $emails ?: [(string) get_option('admin_email')];
+}
+
+/**
+ * Splits a comma-separated list of email addresses and keeps only the valid ones.
+ *
+ * @return string[]
+ */
+function eventadmin_parse_email_list(string $value): array
+{
+    $emails = array_map('sanitize_email', array_map('trim', explode(',', $value)));
+    return array_values(array_unique(array_filter($emails, 'is_email')));
+}
+
+/**
+ * Sanitizes the "Send approval requests to" setting: comma-separated valid addresses.
+ */
+function eventadmin_sanitize_email_list($value): string
+{
+    return implode(', ', eventadmin_parse_email_list(is_string($value) ? $value : ''));
+}
+
+/**
+ * Emails the organizers that a volunteer is waiting for approval (once per volunteer).
+ */
+function eventadmin_send_approval_request(int $user_id): void
+{
+    $user = get_userdata($user_id);
+    if (!$user || !eventadmin_volunteer_is_pending($user_id) || get_user_meta($user_id, 'eventadmin_approval_requested', true)) {
+        return;
+    }
+    update_user_meta($user_id, 'eventadmin_approval_requested', time());
+
+    $name  = trim($user->first_name . ' ' . $user->last_name) ?: $user->user_login;
+    $phone = (string) get_user_meta($user_id, 'eventadmin_phone', true);
+    $url   = admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-volunteers&pending=1');
+    $body  = sprintf(
+        /* translators: %1$s = site name, %2$s = volunteer name, %3$s = email, %4$s = phone */
+        __('A new volunteer registered at %1$s and is waiting for your approval:<br><br>Name: %2$s<br>Email: %3$s<br>Phone: %4$s<br><br>They can only see and sign up for shifts once you approve them.', 'eventadmin-volunteer-management'),
+        esc_html(get_bloginfo('name')),
+        esc_html($name),
+        esc_html($user->user_email),
+        esc_html($phone !== '' ? $phone : '—')
+    ) . '<br><br><a href="' . esc_url($url) . '">' . esc_html__('Review on the Volunteers page', 'eventadmin-volunteer-management') . '</a>';
+
+    eventadmin_send_HTML_e_mail(
+        eventadmin_get_approval_email(),
+        /* translators: %s = volunteer name */
+        sprintf(__('New volunteer waiting for approval: %s', 'eventadmin-volunteer-management'), $name),
+        $body
+    );
+}
+
+/**
+ * Builds a customizable volunteer email (Settings → Communication → Registration): the
+ * saved subject/text or the translated default, with {first}, {last}, {site} and {link}
+ * replaced. The login link is appended when the text leaves out {link}, so the volunteer
+ * always gets a way to log in.
+ *
+ * @param array{subject: string, text: string} $defaults
+ * @return array{subject: string, body: string}
+ */
+function eventadmin_build_volunteer_email(string $key, array $defaults, WP_User $user, string $login_url): array
+{
+    $subject = (string) get_option('eventadmin_email_subject_' . $key, '') ?: $defaults['subject'];
+    $text    = (string) get_option('eventadmin_email_text_' . $key, '') ?: $defaults['text'];
+    if (strpos($text, '{link}') === false) {
+        $text .= "\n\n{link}";
+    }
+    $site = get_bloginfo('name');
+    return [
+        'subject' => strtr($subject, ['{first}' => $user->first_name, '{last}' => $user->last_name, '{site}' => $site, '{link}' => '']),
+        'body'    => wpautop(strtr($text, [
+            '{first}' => esc_html($user->first_name),
+            '{last}'  => esc_html($user->last_name),
+            '{site}'  => esc_html($site),
+            '{link}'  => eventadmin_login_link_html($login_url),
+        ])),
+    ];
+}
+
+/**
+ * Defaults of the email sent right after someone registers on the volunteer page.
+ *
+ * @return array{subject: string, text: string}
+ */
+function eventadmin_welcome_email_defaults(): array
+{
+    return [
+        'subject' => __('Your login', 'eventadmin-volunteer-management'),
+        'text'    => __("Hello {first},\n\nThank you for registering at {site}.\n\nHere is your login link:\n{link}", 'eventadmin-volunteer-management'),
+    ];
+}
+
+/**
+ * Defaults of the "here is your login link" email (new link requested, invitation, "Send
+ * login link" on the Volunteers page).
+ *
+ * @return array{subject: string, text: string}
+ */
+function eventadmin_login_email_defaults(): array
+{
+    return [
+        'subject' => __('Your login', 'eventadmin-volunteer-management'),
+        'text'    => __("Hello {first},\n\nYour login link:\n{link}", 'eventadmin-volunteer-management'),
+    ];
+}
+
+/**
+ * Default subject and text of the "you have been approved" email (Settings → Communication →
+ * Registration overrides them). Placeholders: {first}, {last}, {site}, {link}.
+ *
+ * @return array{subject: string, text: string}
+ */
+function eventadmin_approved_email_defaults(): array
+{
+    return [
+        'subject' => __('You can now sign up for shifts', 'eventadmin-volunteer-management'),
+        'text'    => __("Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}", 'eventadmin-volunteer-management'),
+    ];
+}
+
+/**
+ * Approves a waiting volunteer and emails them a login link.
+ */
+function eventadmin_approve_volunteer(int $user_id): bool
+{
+    $user = get_userdata($user_id);
+    if (!$user || !eventadmin_volunteer_is_pending($user_id)) {
+        return false;
+    }
+    delete_user_meta($user_id, 'eventadmin_pending_approval');
+    delete_user_meta($user_id, 'eventadmin_approval_requested');
+
+    if (eventadmin_user_can_receive_email($user_id)) {
+        $page      = (string) get_user_meta($user_id, 'eventadmin_registered_from', true);
+        $login_url = eventadmin_create_login_url($user_id, $page ?: home_url('/'));
+        $mail      = eventadmin_build_volunteer_email('approved', eventadmin_approved_email_defaults(), $user, $login_url);
+        eventadmin_send_HTML_e_mail($user->user_email, $mail['subject'], $mail['body']);
+    }
+    return true;
+}
+
+/**
+ * "N volunteers are waiting for your approval" notice on the WordPress Dashboard and the
+ * Manager page, for everyone who can approve them (the Volunteers page has its own notice).
+ */
+function eventadmin_pending_approval_admin_notice(): void
+{
+    if (!current_user_can('eventadmin_manage_volunteers')) {
+        return;
+    }
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    $page   = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+    if (!($screen && $screen->id === 'dashboard') && $page !== 'eventadmin-shift-manager') {
+        return;
+    }
+    $pending = eventadmin_count_pending_volunteers();
+    if ($pending < 1) {
+        return;
+    }
+    $url = admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-volunteers&pending=1');
+    echo '<div class="notice notice-warning eventadmin-pending-approval-notice"><p>'
+        . esc_html(sprintf(
+            /* translators: %d = number of volunteers waiting for approval */
+            _n('%d volunteer is waiting for your approval.', '%d volunteers are waiting for your approval.', $pending, 'eventadmin-volunteer-management'),
+            $pending
+        ))
+        . ' <a href="' . esc_url($url) . '" class="button button-primary" style="margin-left:8px">' . esc_html__('Review on the Volunteers page', 'eventadmin-volunteer-management') . '</a>'
+        . '</p></div>';
+}
+
+add_action('admin_notices', 'eventadmin_pending_approval_admin_notice');
+
+/**
+ * Number of volunteers waiting for approval (for the menu bubble and the Volunteers page).
+ */
+function eventadmin_count_pending_volunteers(): int
+{
+    return count(get_users([
+        'role'       => 'eventadmin_volunteer',
+        'fields'     => 'ID',
+        'meta_query' => [['key' => 'eventadmin_pending_approval', 'compare' => 'EXISTS']],
+    ]));
+}
+
+/**
+ * Why the current (logged-in) user sees no shifts, for the cockpit and shift selector
+ * (escaped text; see eventadmin_volunteer_access_notice() for the boxed version).
+ */
+function eventadmin_volunteer_access_message(): string
+{
+    if (is_user_logged_in() && eventadmin_volunteer_is_pending(get_current_user_id())) {
+        return esc_html__('Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts.', 'eventadmin-volunteer-management');
+    }
+    return esc_html__('Your account is not set up as a volunteer yet. Please contact the organizers.', 'eventadmin-volunteer-management');
+}
+
+/**
+ * eventadmin_volunteer_access_message() in the same info box as the volunteer page's notices.
+ */
+function eventadmin_volunteer_access_notice(): string
+{
+    return '<div class="eventadmin-form-wrapper"><div class="eventadmin-info">' . eventadmin_volunteer_access_message() . '</div></div>';
+}
+
+/**
+ * Whether the current user may see and sign up for shifts. Never while waiting for approval.
+ * Otherwise always while self-registration is on (unchanged behaviour: any logged-in
+ * account); when it is off, only volunteers (role eventadmin_volunteer) and people who
+ * manage shifts or volunteers.
+ */
+function eventadmin_current_user_may_volunteer(): bool
+{
+    if (!is_user_logged_in()) {
+        return false;
+    }
+    // Waiting for approval: no shifts, whatever the registration mode is now.
+    if (eventadmin_volunteer_is_pending(get_current_user_id())) {
+        return false;
+    }
+    if (eventadmin_self_registration_enabled()) {
+        return true;
+    }
+    $user = wp_get_current_user();
+    return in_array('eventadmin_volunteer', (array) $user->roles, true)
+        || current_user_can('eventadmin_manage_shifts')
+        || current_user_can('eventadmin_manage_volunteers');
+}
+
 function eventadmin_main_shortcode($atts = []): string
 {
 
@@ -254,14 +558,28 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
     $show_login_view       = $login_link_expired || $login_error !== ''
         || (isset($_GET['eventadmin_view']) && $_GET['eventadmin_view'] === 'login');
     $password_enabled      = eventadmin_password_login_enabled();
+    $self_registration     = eventadmin_self_registration_enabled();
+    if (!$self_registration) {
+        $show_login_view = true;
+    }
     $signup_url            = remove_query_arg(['eventadmin_view', 'eventadmin_login', 'eventadmin_login_error']);
     $login_url             = add_query_arg('eventadmin_view', 'login', $signup_url);
+
+    // Logged in, but not a volunteer, while only organizers add volunteers: nothing to log
+    // in to or sign up for here.
+    if (is_user_logged_in() && !$self_registration) {
+        return eventadmin_volunteer_access_notice();
+    }
 
     ob_start(); ?>
     <div class="eventadmin-form-wrapper">
         <?php if ($registration_success) : ?>
             <div class="eventadmin-success">
-                <?php esc_html_e('Thank you for your registration. You will receive an email with your login link shortly.', 'eventadmin-volunteer-management'); ?>
+                <?php if (eventadmin_registration_mode() === 'approval') : ?>
+                    <?php esc_html_e('Thank you for your registration. Please confirm your email address with the login link we are sending you. The organizers will then check your registration and email you once you can sign up for shifts.', 'eventadmin-volunteer-management'); ?>
+                <?php else : ?>
+                    <?php esc_html_e('Thank you for your registration. You will receive an email with your login link shortly.', 'eventadmin-volunteer-management'); ?>
+                <?php endif; ?>
             </div>
         <?php elseif ($registration_exists) : ?>
             <div class="eventadmin-info">
@@ -282,10 +600,12 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
             // reload (assets/js/registration-tabs.js). They stay real links, so without
             // JavaScript — and for server-chosen views like a login error or an expired link —
             // the ?eventadmin_view=login URL still decides which one is shown. ?>
+            <?php if ($self_registration) : ?>
             <nav class="eventadmin-view-tabs">
                 <a href="<?php echo esc_url($signup_url); ?>" data-eventadmin-view-tab="signup"<?php echo $show_login_view ? '' : ' class="is-active" aria-current="page"'; ?>><?php esc_html_e('I\'m new', 'eventadmin-volunteer-management'); ?></a>
                 <a href="<?php echo esc_url($login_url); ?>" data-eventadmin-view-tab="login"<?php echo $show_login_view ? ' class="is-active" aria-current="page"' : ''; ?>><?php esc_html_e('I already have an account', 'eventadmin-volunteer-management'); ?></a>
             </nav>
+            <?php endif; ?>
             <div class="eventadmin-view" data-eventadmin-view="login"<?php echo $show_login_view ? '' : ' hidden'; ?>>
                 <?php if ($login_link_expired) : ?>
                     <div class="eventadmin-info">
@@ -299,6 +619,9 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                     <div class="eventadmin-error">
                         <?php esc_html_e('Too many failed attempts. Please wait 15 minutes, or log in with a link sent by email.', 'eventadmin-volunteer-management'); ?>
                     </div>
+                <?php endif; ?>
+                <?php if (!$self_registration) : ?>
+                    <p class="eventadmin-field-hint"><?php esc_html_e('New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link.', 'eventadmin-volunteer-management'); ?></p>
                 <?php endif; ?>
                 <form method="post" class="eventadmin-form">
                     <?php wp_nonce_field('eventadmin_request_login_link', 'eventadmin_request_link_nonce'); ?>
@@ -327,6 +650,7 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                     <?php endif; ?>
                 </form>
             </div>
+            <?php if ($self_registration) : ?>
             <div class="eventadmin-view" data-eventadmin-view="signup"<?php echo $show_login_view ? ' hidden' : ''; ?>>
             <p class="eventadmin-field-hint"><?php esc_html_e('Register, then check your email for a login link. No password needed. All fields are required.', 'eventadmin-volunteer-management'); ?></p>
             <form method="post" class="eventadmin-form">
@@ -350,6 +674,7 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                 <input type="submit" name="eventadmin_register_submit" value="<?php esc_attr_e('Register and email me a login link', 'eventadmin-volunteer-management'); ?>"/>
             </form>
             </div>
+            <?php endif; ?>
             <?php // Honeypot: bots that don't run JavaScript leave this empty (checked in
             // eventadmin_handle_registration() / eventadmin_handle_login_link_request()). ?>
             <script>document.querySelectorAll('.eventadmin-form input[name="eventadmin_hp"]').forEach(function (el) { el.value = '1'; });</script>
@@ -415,13 +740,8 @@ function eventadmin_nsl_register_new_user(int $user_id): void
     }
 
     // The account was created a moment ago and only holds WordPress's default role
-    // (normally Subscriber), so replace it. Anything else is only ever added to.
-    $roles = (array) $user->roles;
-    if ($roles === [] || $roles === [get_option('default_role')]) {
-        $user->set_role('eventadmin_volunteer');
-    } elseif (!in_array('eventadmin_volunteer', $roles, true)) {
-        $user->add_role('eventadmin_volunteer');
-    }
+    // (normally Subscriber), so that is replaced. Anything else is only ever added to.
+    eventadmin_grant_self_service_volunteer_role($user, true);
 }
 
 add_action('nsl_register_new_user', 'eventadmin_nsl_register_new_user', 10, 1);
@@ -442,7 +762,7 @@ function eventadmin_nsl_login(int $user_id): void
     }
 
     if (eventadmin_consume_registration_cookie()) {
-        $user->add_role('eventadmin_volunteer');
+        eventadmin_grant_self_service_volunteer_role($user);
     }
 }
 
@@ -471,6 +791,11 @@ function eventadmin_handle_registration(): void
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_register_nonce'])), 'eventadmin_register_action')
     ) {
         wp_die(esc_html__('Invalid form submission.', 'eventadmin-volunteer-management'));
+    }
+
+    // Self-registration switched off: the form isn't shown, so refuse a direct POST too.
+    if (!eventadmin_self_registration_enabled()) {
+        wp_die(esc_html__('New volunteers are added by the organizers. Please contact them.', 'eventadmin-volunteer-management'));
     }
 
     // 3. JS-based bot check — JS sets this to '1' on page load; bots that skip JS submit empty
@@ -544,25 +869,24 @@ function eventadmin_handle_registration(): void
 
     // 10. Save additional metadata
     update_user_meta($user_id, 'eventadmin_phone', $phone);
+    // The page they registered on: the approval email's login link leads back there.
+    update_user_meta($user_id, 'eventadmin_registered_from', $referer_url);
+    if (eventadmin_registration_mode() === 'approval') {
+        eventadmin_mark_pending_approval((int) $user_id);
+    }
 
     // 11. Generate login link
     $login_url = eventadmin_create_login_url($user_id, $referer_url);
 
-    // 12. Send email to new user
-    $site_name = get_bloginfo('name');
-    $site_url = home_url();
-
+    // 12. Send email to new user (customizable under Settings → Communication → Registration)
+    $mail = eventadmin_build_volunteer_email('welcome', eventadmin_welcome_email_defaults(), get_userdata((int) $user_id), $login_url);
     eventadmin_send_HTML_e_mail(
         $email,
-        esc_html__('Your login', 'eventadmin-volunteer-management'),
-        sprintf(
-        /* translators: %1$s = first name, %2$s = site name, %3$s = site url, %4$s = login url */
-            wp_kses_post(__('Hello %1$s,<br><br>Thank you for registering at %2$s (%3$s).<br><br>Here is your login link:<br>%4$s', 'eventadmin-volunteer-management')),
-            $first,
-            $site_name,
-            $site_url,
-            eventadmin_login_link_html($login_url)
-        ) . eventadmin_password_tip_html((int) $user_id));
+        $mail['subject'],
+        $mail['body'] . (eventadmin_registration_mode() === 'approval'
+            ? '<p>' . esc_html__('Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts.', 'eventadmin-volunteer-management') . '</p>'
+            : eventadmin_password_tip_html((int) $user_id))
+    );
 
     // 13. Redirect with success
     wp_safe_redirect(add_query_arg([
@@ -637,16 +961,8 @@ function eventadmin_send_login_link(int $user_id, string $redirect_to = ''): boo
 
     $login_url = eventadmin_create_login_url($user_id, $redirect_to);
 
-    return eventadmin_send_HTML_e_mail(
-        $user->user_email,
-        esc_html__('Your login', 'eventadmin-volunteer-management'),
-        sprintf(
-        /* translators: %1$s = first name, %2$s = login url */
-            wp_kses_post(__('Hello %1$s,<br><br>Your login link:<br>%2$s', 'eventadmin-volunteer-management')),
-            $user->first_name,
-            eventadmin_login_link_html($login_url)
-        ) . eventadmin_password_tip_html($user_id)
-    );
+    $mail = eventadmin_build_volunteer_email('login', eventadmin_login_email_defaults(), $user, $login_url);
+    return eventadmin_send_HTML_e_mail($user->user_email, $mail['subject'], $mail['body'] . eventadmin_password_tip_html($user_id));
 }
 
 add_action('init', 'eventadmin_handle_registration');

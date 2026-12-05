@@ -230,6 +230,29 @@ jQuery(function ($) {
     });
 
     // Remove volunteer role
+    $(document).on('click', '.eventadmin-approve-volunteer', function () {
+        const $btn = $(this);
+        $btn.prop('disabled', true);
+        $.post(cfg.ajax_url, {
+            action:      'eventadmin_approve_volunteer',
+            _ajax_nonce: cfg.nonce_approve,
+            user_id:     $btn.data('user-id'),
+        })
+        .done(function (res) {
+            if (res.success) {
+                $btn.text(cfg.i18n.approved);
+                window.location.reload();
+            } else {
+                $btn.prop('disabled', false);
+                window.alert((res.data && res.data.message) || cfg.i18n.error);
+            }
+        })
+        .fail(function () {
+            $btn.prop('disabled', false);
+            window.alert(cfg.i18n.error);
+        });
+    });
+
     $(document).on('click', '.eventadmin-remove-role', function () {
         const $btn       = $(this);
         const userId     = $btn.data('user-id');

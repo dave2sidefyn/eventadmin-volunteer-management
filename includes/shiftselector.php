@@ -176,6 +176,7 @@ function eventadmin_shift_in_departments(int $shift_id, array $department_ids): 
 function eventadmin_shiftselector_shortcode($atts = []): bool|string
 {
     if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
+    if (!eventadmin_current_user_may_volunteer()) return eventadmin_volunteer_access_notice();
 
     $current_user_id = get_current_user_id();
     $shifts = get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1]);
@@ -424,6 +425,10 @@ function eventadmin_assign_ajax(): void
         wp_send_json_error(['message' => esc_html__('Please log in first.', 'eventadmin-volunteer-management')]);
     }
 
+    if (!eventadmin_current_user_may_volunteer()) {
+        wp_send_json_error(['message' => eventadmin_volunteer_access_message()]);
+    }
+
     if (
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_assign_shift')
@@ -451,7 +456,9 @@ function eventadmin_assign_ajax(): void
     // Save assignment
     add_post_meta($shift_id, 'assigned_user_' . $user_id, $user_id);
     eventadmin_log_shift_activity('assign', $user_id, $shift_id, 'self');
-    eventadmin_send_shift_un_assignment_notification($user_id, $shift_id, 'assign');
+    // The organizer email follows its own setting; the volunteer's confirmation follows
+    // their profile preference (both on unless switched off).
+    eventadmin_send_shift_un_assignment_notification($user_id, $shift_id, 'assign', true, eventadmin_volunteer_wants_email($user_id, 'assign'));
 
     $names = eventadmin_get_user_display_names($shift_id);
     $count = eventadmin_count_assignments($shift_id);
@@ -515,7 +522,7 @@ function eventadmin_unassign_ajax(): void
     if (get_post_meta($shift_id, $meta_key, true)) {
         delete_post_meta($shift_id, $meta_key);
         eventadmin_log_shift_activity('unassign', $user_id, $shift_id, 'self');
-        eventadmin_send_shift_un_assignment_notification($user_id, $shift_id, 'unassign');
+        eventadmin_send_shift_un_assignment_notification($user_id, $shift_id, 'unassign', true, eventadmin_volunteer_wants_email($user_id, 'unassign'));
 
         $names = eventadmin_get_user_display_names($shift_id);
         $count = eventadmin_count_assignments($shift_id);

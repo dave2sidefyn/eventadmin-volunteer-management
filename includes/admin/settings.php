@@ -116,6 +116,10 @@ function eventadmin_render_communication_subtabs(string $page): void
             'label'    => esc_html__('Reminders', 'eventadmin-volunteer-management'),
             'sections' => ['eventadmin_communication_reminders'],
         ],
+        'registration' => [
+            'label'    => esc_html__('Registration', 'eventadmin-volunteer-management'),
+            'sections' => ['eventadmin_communication_welcome', 'eventadmin_communication_login', 'eventadmin_communication_approval'],
+        ],
     ];
 
     $active = isset($_GET['subtab']) && array_key_exists(sanitize_key(wp_unslash($_GET['subtab'])), $groups)
@@ -262,21 +266,30 @@ function eventadmin_sanitize_reminder_days($value): string
     $days  = [];
 
     foreach ($parts as $part) {
-        if ($part === '') {
+        // Only plain whole numbers: "0" = on the day of the shift; negative values like
+        // "-1" are discarded rather than having their sign flipped.
+        if ($part === '' || !ctype_digit($part)) {
             continue;
         }
-        // A plain (int) cast — not absint() — so a negative value like "-1" is
-        // discarded rather than having its sign flipped into a real reminder day.
-        $day = (int) $part;
-        if ($day > 0) {
-            $days[] = $day;
-        }
+        $days[] = (int) $part;
     }
 
     $days = array_values(array_unique($days));
     sort($days, SORT_NUMERIC);
 
     return implode(', ', $days);
+}
+
+/**
+ * Sanitizes the reminder send hour (0–23); anything else falls back to the default 9.
+ *
+ * @param mixed $value Raw option value.
+ * @return int
+ */
+function eventadmin_sanitize_reminder_hour($value): int
+{
+    $hour = is_numeric($value) ? (int) $value : -1;
+    return ($hour >= 0 && $hour <= 23) ? $hour : 9;
 }
 
 /**
@@ -302,6 +315,14 @@ function eventadmin_plugin_register_settings(): void
 {
     register_setting('eventadmin_plugin_settings_general', 'eventadmin_suppress_wp_password_email', [
         'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_general', 'eventadmin_registration_mode', [
+        'sanitize_callback' => static fn($value) => in_array($value, ['open', 'approval', 'closed'], true) ? $value : 'open',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_general', 'eventadmin_approval_email', [
+        'sanitize_callback' => 'eventadmin_sanitize_email_list',
     ]);
 
     register_setting('eventadmin_plugin_settings_general', 'eventadmin_allow_password_login', [
@@ -417,11 +438,28 @@ function eventadmin_plugin_register_settings(): void
         'sanitize_callback' => 'eventadmin_sanitize_reminder_days',
     ]);
 
+    register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_reminder_hour', [
+        'sanitize_callback' => 'eventadmin_sanitize_reminder_hour',
+    ]);
+
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_subject_reminder', [
         'sanitize_callback' => 'sanitize_text_field',
     ]);
 
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_text_reminder', [
+        'sanitize_callback' => 'wp_kses_post',
+    ]);
+
+    foreach (['welcome', 'login'] as $key) {
+        register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_subject_' . $key, ['sanitize_callback' => 'sanitize_text_field']);
+        register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_text_' . $key, ['sanitize_callback' => 'wp_kses_post']);
+    }
+
+    register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_subject_approved', [
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_text_approved', [
         'sanitize_callback' => 'wp_kses_post',
     ]);
 
@@ -449,6 +487,40 @@ function eventadmin_plugin_register_settings(): void
         esc_html__('Registration', 'eventadmin-volunteer-management'),
         null,
         'eventadmin-settings-general'
+    );
+
+    add_settings_field(
+        'eventadmin_registration_mode',
+        esc_html__('New volunteers', 'eventadmin-volunteer-management'),
+        static function () {
+            $mode    = eventadmin_registration_mode();
+            $options = [
+                'open'     => [__('Anyone can register and sign up for shifts right away', 'eventadmin-volunteer-management'), ''],
+                'approval' => [__('Anyone can register, but an organizer approves them first', 'eventadmin-volunteer-management'), __('E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration.', 'eventadmin-volunteer-management')],
+                'closed'   => [__('Only volunteers you add', 'eventadmin-volunteer-management'), __('The volunteer page only offers the login; you add volunteers under Volunteers → "Create new volunteer".', 'eventadmin-volunteer-management')],
+            ];
+            echo '<fieldset><legend class="screen-reader-text">' . esc_html__('New volunteers', 'eventadmin-volunteer-management') . '</legend>';
+            foreach ($options as $value => [$label, $hint]) {
+                echo '<label style="display:block;margin-bottom:6px;"><input type="radio" name="eventadmin_registration_mode" value="' . esc_attr($value) . '" ' . checked($mode, $value, false) . '> ' . esc_html($label) . '</label>';
+                if ($hint !== '') {
+                    echo '<p class="description" style="margin:-2px 0 8px 24px;">' . esc_html($hint) . '</p>';
+                }
+            }
+            echo '</fieldset>';
+        },
+        'eventadmin-settings-general',
+        'eventadmin_general_registration'
+    );
+
+    add_settings_field(
+        'eventadmin_approval_email',
+        esc_html__('Send approval requests to', 'eventadmin-volunteer-management'),
+        static function () {
+            echo '<input type="text" name="eventadmin_approval_email" value="' . esc_attr((string) get_option('eventadmin_approval_email', '')) . '" class="regular-text" placeholder="' . esc_attr((string) get_option('admin_email')) . '">';
+            echo '<p class="description">' . esc_html__('Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site\'s admin email.', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-general',
+        'eventadmin_general_registration'
     );
 
     add_settings_field(
@@ -1090,7 +1162,29 @@ function eventadmin_plugin_register_settings(): void
         static function () {
             $val = get_option('eventadmin_email_reminder_days', '7, 1');
             echo '<input type="text" name="eventadmin_email_reminder_days" value="' . esc_attr($val) . '" class="regular-text">';
-            echo '<p class="description">' . esc_html__('Comma-separated whole days, e.g. 7, 1. Negative or zero values are ignored. Leave empty to turn reminder emails off entirely.', 'eventadmin-volunteer-management') . '</p>';
+            echo '<p class="description">' . esc_html__('Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely.', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-communication',
+        'eventadmin_communication_reminders'
+    );
+
+    add_settings_field(
+        'eventadmin_email_reminder_hour',
+        esc_html__('Send reminders at', 'eventadmin-volunteer-management'),
+        static function () {
+            $current = eventadmin_get_reminder_hour();
+            $format  = get_option('time_format') ?: 'H:i';
+            echo '<select name="eventadmin_email_reminder_hour" id="eventadmin_email_reminder_hour">';
+            for ($hour = 0; $hour <= 23; $hour++) {
+                $label = wp_date($format, gmmktime($hour, 0, 0, 1, 1, 2000), new DateTimeZone('UTC'));
+                echo '<option value="' . esc_attr((string) $hour) . '"' . selected($current, $hour, false) . '>' . esc_html($label) . '</option>';
+            }
+            echo '</select>';
+            echo '<p class="description">' . esc_html(sprintf(
+                /* translators: %s: the site's time zone, e.g. "Europe/London" */
+                __('Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later.', 'eventadmin-volunteer-management'),
+                wp_timezone_string()
+            )) . '</p>';
         },
         'eventadmin-settings-communication',
         'eventadmin_communication_reminders'
@@ -1118,6 +1212,88 @@ function eventadmin_plugin_register_settings(): void
         },
         'eventadmin-settings-communication',
         'eventadmin_communication_reminders'
+    );
+
+    $login_sections = [
+        'welcome' => [
+            esc_html__('Email after registering', 'eventadmin-volunteer-management'),
+            esc_html__('Sent right after someone registers on the volunteer page. While new volunteers need approval, a sentence asking them to confirm their email address is added below.', 'eventadmin-volunteer-management'),
+            eventadmin_welcome_email_defaults(),
+            esc_html__('Email Subject (Registration)', 'eventadmin-volunteer-management'),
+            esc_html__('Email Text (Registration)', 'eventadmin-volunteer-management'),
+        ],
+        'login' => [
+            esc_html__('Login link email', 'eventadmin-volunteer-management'),
+            esc_html__('Sent when a volunteer asks for a new login link, and when you send someone a login link or invitation from the Volunteers page.', 'eventadmin-volunteer-management'),
+            eventadmin_login_email_defaults(),
+            esc_html__('Email Subject (Login link)', 'eventadmin-volunteer-management'),
+            esc_html__('Email Text (Login link)', 'eventadmin-volunteer-management'),
+        ],
+    ];
+    foreach ($login_sections as $key => [$title, $intro, $defaults, $subject_label, $text_label]) {
+        add_settings_section(
+            'eventadmin_communication_' . $key,
+            $title,
+            static function () use ($intro) {
+                echo '<p class="description">' . $intro . ' ' . esc_html__('Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end).', 'eventadmin-volunteer-management') . '</p>';
+            },
+            'eventadmin-settings-communication'
+        );
+        add_settings_field(
+            'eventadmin_email_subject_' . $key,
+            $subject_label,
+            static function () use ($key, $defaults) {
+                $val = get_option('eventadmin_email_subject_' . $key, '') ?: $defaults['subject'];
+                echo '<input type="text" name="eventadmin_email_subject_' . esc_attr($key) . '" value="' . esc_attr($val) . '" class="regular-text">';
+            },
+            'eventadmin-settings-communication',
+            'eventadmin_communication_' . $key
+        );
+        add_settings_field(
+            'eventadmin_email_text_' . $key,
+            $text_label,
+            static function () use ($key, $defaults) {
+                eventadmin_render_email_text_field('eventadmin_email_text_' . $key, $defaults['text']);
+            },
+            'eventadmin-settings-communication',
+            'eventadmin_communication_' . $key
+        );
+    }
+
+    add_settings_section(
+        'eventadmin_communication_approval',
+        esc_html__('Email when a volunteer is approved', 'eventadmin-volunteer-management'),
+        static function () {
+            if (eventadmin_registration_mode() !== 'approval') {
+                $url = admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-settings&tab=general');
+                echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__('This email is not sent at the moment.', 'eventadmin-volunteer-management') . '</strong> '
+                    . esc_html__('It is only used while new volunteers need approval. To switch that on, choose "Anyone can register, but an organizer approves them first" under General → Registration → "New volunteers".', 'eventadmin-volunteer-management')
+                    . ' <a href="' . esc_url($url) . '">' . esc_html__('Open General settings', 'eventadmin-volunteer-management') . '</a></p></div>';
+            }
+            echo '<p class="description">' . esc_html__('Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end).', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-communication'
+    );
+
+    add_settings_field(
+        'eventadmin_email_subject_approved',
+        esc_html__('Email Subject (Approved)', 'eventadmin-volunteer-management'),
+        static function () {
+            $val = get_option('eventadmin_email_subject_approved', '') ?: eventadmin_approved_email_defaults()['subject'];
+            echo '<input type="text" name="eventadmin_email_subject_approved" value="' . esc_attr($val) . '" class="regular-text">';
+        },
+        'eventadmin-settings-communication',
+        'eventadmin_communication_approval'
+    );
+
+    add_settings_field(
+        'eventadmin_email_text_approved',
+        esc_html__('Email Text (Approved)', 'eventadmin-volunteer-management'),
+        static function () {
+            eventadmin_render_email_text_field('eventadmin_email_text_approved', eventadmin_approved_email_defaults()['text']);
+        },
+        'eventadmin-settings-communication',
+        'eventadmin_communication_approval'
     );
 }
 
@@ -1201,9 +1377,12 @@ function eventadmin_plugin_preview_field(): void
         'admin_assign'   => ['label' => esc_html__('Organizer: Sign up', 'eventadmin-volunteer-management'), 'subtabs' => ['confirmations']],
         'admin_unassign' => ['label' => esc_html__('Organizer: Sign out', 'eventadmin-volunteer-management'), 'subtabs' => ['confirmations']],
         'reminder'       => ['label' => esc_html__('Reminder', 'eventadmin-volunteer-management'), 'subtabs' => ['reminders']],
+        'welcome'        => ['label' => esc_html__('Email after registering', 'eventadmin-volunteer-management'), 'subtabs' => ['registration']],
+        'login'          => ['label' => esc_html__('Login link email', 'eventadmin-volunteer-management'), 'subtabs' => ['registration']],
+        'approved'       => ['label' => esc_html__('Email when a volunteer is approved', 'eventadmin-volunteer-management'), 'subtabs' => ['registration']],
     ];
 
-    $active_subtab = isset($_GET['subtab']) && in_array(sanitize_key(wp_unslash($_GET['subtab'])), ['general', 'confirmations', 'reminders'], true)
+    $active_subtab = isset($_GET['subtab']) && in_array(sanitize_key(wp_unslash($_GET['subtab'])), ['general', 'confirmations', 'reminders', 'registration'], true)
         ? sanitize_key(wp_unslash($_GET['subtab']))
         : 'general';
 
@@ -1269,6 +1448,8 @@ function eventadmin_admin_enqueue_settings_scripts(): void
             $example_end_ts
         ),
         'days_label'  => '7',
+        'site_label'  => get_bloginfo('name'),
+        'link_label'  => eventadmin_login_link_html(home_url('/')),
     ]);
 }
 

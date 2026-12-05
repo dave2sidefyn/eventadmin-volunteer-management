@@ -37,6 +37,65 @@
     margin: 0;
 }
 
+/* Notification settings ([eventadmin_notifications], cockpit "Notifications" tab): one
+   card per group, every option the same checkbox row. */
+.eventadmin-pref-group {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.1rem 0.6rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.eventadmin-form-wrapper .eventadmin-pref-heading {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.eventadmin-form-wrapper .eventadmin-pref-subheading {
+    margin: 1rem 0 0.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #eee;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.eventadmin-form-wrapper .eventadmin-pref-intro,
+.eventadmin-form-wrapper .eventadmin-pref-note {
+    margin: 0 0 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    font-weight: normal;
+    color: #50575e;
+}
+
+.eventadmin-form-wrapper .eventadmin-pref-note {
+    margin-top: 0.4rem;
+}
+
+.eventadmin-form-wrapper .eventadmin-pref {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.4rem 0;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.eventadmin-form-wrapper .eventadmin-pref input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0.1rem 0 0;
+    flex-shrink: 0;
+    accent-color: #0073aa;
+}
+
 .eventadmin-departments-toggle {
     margin: -0.3rem 0 1rem;
     padding: 0.6rem 0.8rem;

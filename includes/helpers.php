@@ -413,6 +413,11 @@ function eventadmin_mark_user_verified(int $user_id): void
 {
     if ($user_id && !get_user_meta($user_id, 'eventadmin_verified', true)) {
         update_user_meta($user_id, 'eventadmin_verified', time());
+        // A volunteer waiting for approval has now confirmed their email address: only now
+        // ask the organizers to review them (unconfirmed accounts are cleaned up anyway).
+        if (function_exists('eventadmin_send_approval_request')) {
+            eventadmin_send_approval_request($user_id);
+        }
     }
 }
 
@@ -498,9 +503,11 @@ function eventadmin_magic_login_check(): void
         // (e.g. the site admin testing with their own address) would otherwise land on
         // the registration form again instead of the shifts. add_role() keeps all
         // existing roles.
+        // Follows the registration mode: not while registration is closed (then only a
+        // manager makes someone a volunteer), "awaiting approval" while approval is required.
         $user = get_userdata($user_id);
-        if ($user && !in_array('eventadmin_volunteer', (array) $user->roles, true)) {
-            $user->add_role('eventadmin_volunteer');
+        if ($user) {
+            eventadmin_grant_self_service_volunteer_role($user);
         }
 
         // For the Getting Started checklist (includes/admin/getting-started-checklist.php)

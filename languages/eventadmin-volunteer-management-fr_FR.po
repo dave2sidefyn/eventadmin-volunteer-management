@@ -67,10 +67,6 @@ msgstr "Faire un don"
 msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s est disponible !"
 
-#: eventadmin-volunteer-management.php:278
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
-msgstr "Si la création d’un bénévole échoue, la fenêtre affiche désormais des détails techniques à copier pour le support, et les administrateurs retrouvent les dernières tentatives sous Outils → Diagnostic EventAdmin."
-
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
 msgstr "Fermer"
@@ -5358,22 +5354,6 @@ msgstr "Erreur d'inscription. Veuillez réessayer ultérieurement."
 msgid "Your login"
 msgstr "Votre connexion"
 
-#. translators: %1$s = first name, %2$s = site name, %3$s = site url, %4$s = login url
-#: includes/registration.php:559
-#, php-format
-msgid ""
-"Hello %1$s,<br><br>Thank you for registering at %2$s (%3$s).<br><br>Here is "
-"your login link:<br>%4$s"
-msgstr ""
-"Bonjour %1$s,<br><br>Merci de votre inscription sur %2$s (%3$s)."
-"<br><br>Voici votre lien de connexion :<br>%4$s"
-
-#. translators: %1$s = first name, %2$s = login url
-#: includes/registration.php:644
-#, php-format
-msgid "Hello %1$s,<br><br>Your login link:<br>%2$s"
-msgstr "Bonjour %1$s,<br><br>Votre lien de connexion :<br>%2$s"
-
 #: includes/rest-api.php:367
 msgid "This shift has no assigned volunteers."
 msgstr "Aucun bénévole n'est assigné à ce créneau."
@@ -6616,3 +6596,195 @@ msgstr "Affiche la page de documentation EventAdmin en texte brut, pour répondr
 
 #~ msgid "PHP date format string for the shift end time."
 #~ msgstr "Format de date PHP pour l'heure de fin du créneau."
+
+msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
+msgstr "Jours entiers séparés par des virgules, p. ex. 7, 1. Utilisez 0 pour un rappel le jour du créneau. Laissez vide pour désactiver complètement les rappels."
+
+msgid "Confirmation when I cancel a shift"
+msgstr "Confirmation quand j'annule un créneau"
+
+msgid "Confirmation when I sign up for a shift"
+msgstr "Confirmation quand je m'inscris à un créneau"
+
+msgid "New volunteers"
+msgstr "Nouveaux bénévoles"
+
+msgid "New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link."
+msgstr "Les nouveaux bénévoles sont ajoutés par les organisateurs. Une fois ajouté, saisissez votre adresse e-mail pour recevoir votre lien de connexion."
+
+msgid "New volunteers are added by the organizers. Please contact them."
+msgstr "Les nouveaux bénévoles sont ajoutés par les organisateurs. Veuillez les contacter."
+
+msgid "Reminders before my shifts"
+msgstr "Rappels avant mes créneaux"
+
+msgid "Reminders go out at the time set under \"Send reminders at\" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00."
+msgstr "Les rappels partent à l'heure définie sous « Envoyer les rappels à » (9:00 par défaut, fuseau horaire du site). Ajoutez 0 aux jours pour un rappel le jour même du créneau, p. ex. à 7:00 pour des créneaux commençant à 9:00."
+
+#, php-format
+msgid "Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Les rappels partent à cette heure le jour prévu (fuseau horaire du site : %s). Un rappel le jour du créneau est ignoré si le créneau commence plus tôt. WordPress exécute les tâches planifiées lors des visites du site ; sur un site peu visité, ils peuvent donc arriver un peu plus tard."
+
+msgid "Send reminders at"
+msgstr "Envoyer les rappels à"
+
+msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
+msgstr "Lorsque les organisateurs vous ajoutent à un créneau ou vous en retirent, ils peuvent toujours vous prévenir par e-mail."
+
+msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
+msgstr "Votre compte n'est pas encore configuré comme bénévole. Veuillez contacter les organisateurs."
+
+#, php-format
+msgid "A new volunteer registered at %1$s and is waiting for your approval:<br><br>Name: %2$s<br>Email: %3$s<br>Phone: %4$s<br><br>They can only see and sign up for shifts once you approve them."
+msgstr "Un nouveau bénévole s'est inscrit sur %1$s et attend votre validation :<br><br>Nom : %2$s<br>E-mail : %3$s<br>Téléphone : %4$s<br><br>Il ne pourra voir les créneaux et s'y inscrire qu'après votre validation."
+
+msgid "Anyone can register and sign up for shifts right away"
+msgstr "Tout le monde peut s'inscrire et choisir des créneaux immédiatement"
+
+msgid "Anyone can register, but an organizer approves them first"
+msgstr "Tout le monde peut s'inscrire, mais un organisateur valide d'abord l'inscription"
+
+msgid "Approve"
+msgstr "Valider"
+
+msgid "Approved. Reloading…"
+msgstr "Validé. Rechargement…"
+
+msgid "Awaiting approval"
+msgstr "En attente de validation"
+
+msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
+msgstr "P. ex. si vous vérifiez des références. Tant que vous ne les avez pas validés sur la page Bénévoles, ils ne voient aucun créneau. Vous recevez un e-mail pour chaque nouvelle inscription."
+
+msgid "Emails about the shifts you sign up for."
+msgstr "E-mails concernant les créneaux auxquels vous vous inscrivez."
+
+#, php-format
+msgid "New volunteer waiting for approval: %s"
+msgstr "Nouveau bénévole en attente de validation : %s"
+
+msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
+msgstr "Nouveau : les bénévoles choisissent leurs e-mails dans leur propre onglet « Notifications », les rappels partent à l'heure de votre choix (Paramètres → Communication → Rappels), et les nouveaux bénévoles peuvent devoir être validés d'abord (Paramètres → Général → Inscription)."
+
+msgid "News from the organizers"
+msgstr "Actualités des organisateurs"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "Dans l'onglet « Notifications » de la page bénévoles, les bénévoles choisissent les e-mails qu'ils reçoivent : confirmations des inscriptions et annulations qu'ils font eux-mêmes, rappels de créneaux, annonces et actualités des départements. Tout est activé par défaut, sauf les départements. Les e-mails que vous envoyez en ajoutant ou retirant quelqu'un partent toujours, tout comme les e-mails aux organisateurs."
+
+msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
+msgstr "Utilisé uniquement lorsque les nouveaux bénévoles doivent être validés. Séparez plusieurs adresses par des virgules. Laissez vide pour utiliser l'e-mail d'administration du site."
+
+msgid "Only volunteers you add"
+msgstr "Uniquement les bénévoles que vous ajoutez"
+
+msgid "Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr "Veuillez utiliser ce lien pour confirmer votre adresse e-mail. Les organisateurs vérifieront ensuite votre inscription et vous écriront dès que vous pourrez vous inscrire à des créneaux."
+
+msgid "Registered while new volunteers need approval. Sees no shifts until you approve them."
+msgstr "Inscrit alors que les nouveaux bénévoles doivent être validés. Ne voit aucun créneau tant que vous ne l'avez pas validé."
+
+msgid "Review on the Volunteers page"
+msgstr "Vérifier sur la page Bénévoles"
+
+msgid "Send approval requests to"
+msgstr "Envoyer les demandes de validation à"
+
+msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
+msgstr "Paramètres → Général → Inscription → « Nouveaux bénévoles » définit qui peut participer : tout le monde immédiatement (par défaut) ; tout le monde, mais seulement après validation par un organisateur ; ou uniquement les bénévoles que vous ajoutez vous-même. Avec validation, les nouveaux bénévoles confirment d'abord leur adresse e-mail, puis vous recevez un e-mail et les validez sur la page Bénévoles (badge « En attente de validation », bouton « Valider ») ; ils reçoivent ensuite un lien de connexion. D'ici là, ils ne voient aucun créneau et ne reçoivent aucun e-mail groupé."
+
+msgid "Show all volunteers"
+msgstr "Afficher tous les bénévoles"
+
+msgid "Show only these"
+msgstr "Afficher uniquement ceux-ci"
+
+msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
+msgstr "Affiche les réglages de notification aux bénévoles connectés (onglet « Notifications » du cockpit). Un [eventadmin_profile] seul les affiche sous le profil."
+
+msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
+msgstr "Merci pour votre inscription ! Les organisateurs la vérifient. Nous vous écrirons dès que vous pourrez vous inscrire à des créneaux."
+
+msgid "Thank you for your registration. Please confirm your email address with the login link we are sending you. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr "Merci pour votre inscription. Veuillez confirmer votre adresse e-mail avec le lien de connexion que nous vous envoyons. Les organisateurs vérifieront ensuite votre inscription et vous écriront dès que vous pourrez vous inscrire à des créneaux."
+
+msgid "The volunteer page only offers the login; you add volunteers under Volunteers → \"Create new volunteer\"."
+msgstr "La page bénévoles ne propose que la connexion ; vous ajoutez les bénévoles sous Bénévoles → « Créer un nouveau bénévole »."
+
+msgid "Waiting until they confirm their email address with the login link."
+msgstr "En attente de la confirmation de l'adresse e-mail via le lien de connexion."
+
+msgid "You can now sign up for shifts"
+msgstr "Vous pouvez maintenant vous inscrire à des créneaux"
+
+msgid "✅ Your notification settings were saved."
+msgstr "✅ Vos réglages de notification ont été enregistrés."
+
+#, php-format
+msgid "%d volunteer is waiting for your approval."
+msgid_plural "%d volunteers are waiting for your approval."
+msgstr[0] "%d bénévole attend votre validation."
+msgstr[1] "%d bénévoles attendent votre validation."
+
+msgid "Email when a volunteer is approved"
+msgstr "E-mail quand un bénévole est validé"
+
+msgid "This email is not sent at the moment."
+msgstr "Cet e-mail n'est pas envoyé actuellement."
+
+msgid "It is only used while new volunteers need approval. To switch that on, choose \"Anyone can register, but an organizer approves them first\" under General → Registration → \"New volunteers\"."
+msgstr "Il n'est utilisé que lorsque les nouveaux bénévoles doivent être validés. Pour l'activer, choisissez « Tout le monde peut s'inscrire, mais un organisateur valide d'abord l'inscription » sous Général → Inscription → « Nouveaux bénévoles »."
+
+msgid "Open General settings"
+msgstr "Ouvrir les paramètres généraux"
+
+msgid "Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Envoyé à un bénévole quand vous le validez sur la page Bénévoles. Variables : {first}, {last}, {site}, {link} (son lien de connexion ; si vous l'omettez, il est ajouté à la fin)."
+
+msgid "Email Subject (Approved)"
+msgstr "Objet de l'e-mail (Validation)"
+
+msgid "Email Text (Approved)"
+msgstr "Texte de l'e-mail (Validation)"
+
+#. translators: keep the placeholders {first}, {site} and {link} unchanged
+msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr "Bonjour {first},\n\nVotre inscription sur {site} a été validée. Vous pouvez maintenant vous inscrire à des créneaux.\n\nVoici votre lien de connexion :\n{link}"
+
+msgid "Email after registering"
+msgstr "E-mail après l'inscription"
+
+msgid "Login link email"
+msgstr "E-mail avec lien de connexion"
+
+msgid "Sent right after someone registers on the volunteer page. While new volunteers need approval, a sentence asking them to confirm their email address is added below."
+msgstr "Envoyé juste après l'inscription sur la page bénévoles. Lorsque les nouveaux bénévoles doivent être validés, une phrase leur demandant de confirmer leur adresse e-mail est ajoutée en dessous."
+
+msgid "Sent when a volunteer asks for a new login link, and when you send someone a login link or invitation from the Volunteers page."
+msgstr "Envoyé quand un bénévole demande un nouveau lien de connexion, et quand vous envoyez un lien de connexion ou une invitation depuis la page Bénévoles."
+
+msgid "Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Variables : {first}, {last}, {site}, {link} (le lien de connexion ; s'il manque, il est ajouté à la fin)."
+
+msgid "Email Subject (Registration)"
+msgstr "Objet de l'e-mail (Inscription)"
+
+msgid "Email Text (Registration)"
+msgstr "Texte de l'e-mail (Inscription)"
+
+msgid "Email Subject (Login link)"
+msgstr "Objet de l'e-mail (Lien de connexion)"
+
+msgid "Email Text (Login link)"
+msgstr "Texte de l'e-mail (Lien de connexion)"
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nThank you for registering at {site}.\n\nHere is your login link:\n{link}"
+msgstr "Bonjour {first},\n\nMerci de votre inscription sur {site}.\n\nVoici votre lien de connexion :\n{link}"
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nYour login link:\n{link}"
+msgstr "Bonjour {first},\n\nVotre lien de connexion :\n{link}"

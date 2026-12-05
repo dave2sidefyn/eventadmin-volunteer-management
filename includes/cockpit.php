@@ -22,6 +22,7 @@ if (!defined('ABSPATH')) {
 function eventadmin_cockpit_shortcode($atts = []): bool|string
 {
     if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
+    if (!eventadmin_current_user_may_volunteer()) return eventadmin_volunteer_access_notice();
 
     $user_id = get_current_user_id();
     $has_phone = get_user_meta($user_id, 'eventadmin_phone', true);
@@ -32,14 +33,33 @@ function eventadmin_cockpit_shortcode($atts = []): bool|string
     // volunteer hasn't set one or declined (see includes/password-login.php).
     echo eventadmin_render_password_prompt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     ?>
-    <?php $tabs_id = wp_unique_id('eventadmin-tabs-'); ?>
+    <?php
+    $tabs_id = wp_unique_id('eventadmin-tabs-');
+    $tabs    = [
+        'shifts'        => [esc_html__('Shifts', 'eventadmin-volunteer-management'), do_shortcode('[eventadmin_shiftselector' . eventadmin_department_shortcode_passthrough($atts) . ']')],
+        'notifications' => [esc_html__('Notifications', 'eventadmin-volunteer-management'), do_shortcode('[eventadmin_notifications]')],
+        'profile'       => [
+            esc_html__('Profile', 'eventadmin-volunteer-management')
+                . (empty($has_phone) ? ' <span class="eventadmin-profile-warning">' . esc_html__('Phone number missing', 'eventadmin-volunteer-management') . '</span>' : ''),
+            do_shortcode('[eventadmin_profile notifications="no"]'),
+        ],
+    ];
+    // After saving the profile or the notification settings, reopen that tab (set by the
+    // save handlers in includes/profile.php; only switches the visible tab).
+    $active = isset($_GET['eventadmin_tab']) ? sanitize_key(wp_unslash($_GET['eventadmin_tab'])) : 'shifts';
+    if (!isset($tabs[$active])) {
+        $active = 'shifts';
+    }
+    ?>
     <div class="eventadmin-tabs">
         <div class="tab-nav" role="tablist" aria-label="<?php esc_attr_e('Volunteer dashboard', 'eventadmin-volunteer-management'); ?>">
-            <button type="button" class="tab-item active" role="tab" id="<?php echo esc_attr($tabs_id . 'shifts-tab'); ?>" aria-controls="<?php echo esc_attr($tabs_id . 'shifts'); ?>" aria-selected="true" data-tab="<?php echo esc_attr($tabs_id . 'shifts'); ?>"><?php esc_html_e('Shifts', 'eventadmin-volunteer-management'); ?></button>
-            <button type="button" class="tab-item" role="tab" id="<?php echo esc_attr($tabs_id . 'profile-tab'); ?>" aria-controls="<?php echo esc_attr($tabs_id . 'profile'); ?>" aria-selected="false" tabindex="-1" data-tab="<?php echo esc_attr($tabs_id . 'profile'); ?>"><?php esc_html_e('Profile', 'eventadmin-volunteer-management'); ?><?php if (empty($has_phone)) : ?> <span class="eventadmin-profile-warning"><?php esc_html_e('Phone number missing', 'eventadmin-volunteer-management'); ?></span><?php endif; ?></button>
+            <?php foreach ($tabs as $slug => [$label]) : $is_active = $slug === $active; ?>
+                <button type="button" class="tab-item<?php echo $is_active ? ' active' : ''; ?>" role="tab" id="<?php echo esc_attr($tabs_id . $slug . '-tab'); ?>" aria-controls="<?php echo esc_attr($tabs_id . $slug); ?>" aria-selected="<?php echo $is_active ? 'true' : 'false'; ?>"<?php echo $is_active ? '' : ' tabindex="-1"'; ?> data-tab="<?php echo esc_attr($tabs_id . $slug); ?>"><?php echo $label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?></button>
+            <?php endforeach; ?>
         </div>
-        <div class="tab-panel" role="tabpanel" id="<?php echo esc_attr($tabs_id . 'shifts'); ?>" aria-labelledby="<?php echo esc_attr($tabs_id . 'shifts-tab'); ?>"><?php echo do_shortcode('[eventadmin_shiftselector' . eventadmin_department_shortcode_passthrough($atts) . ']'); ?></div>
-        <div class="tab-panel" role="tabpanel" id="<?php echo esc_attr($tabs_id . 'profile'); ?>" aria-labelledby="<?php echo esc_attr($tabs_id . 'profile-tab'); ?>" hidden><?php echo do_shortcode('[eventadmin_profile]'); ?></div>
+        <?php foreach ($tabs as $slug => [, $content]) : ?>
+            <div class="tab-panel" role="tabpanel" id="<?php echo esc_attr($tabs_id . $slug); ?>" aria-labelledby="<?php echo esc_attr($tabs_id . $slug . '-tab'); ?>"<?php echo $slug === $active ? '' : ' hidden'; ?>><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output ?></div>
+        <?php endforeach; ?>
     </div>
     <?php
     return ob_get_clean();

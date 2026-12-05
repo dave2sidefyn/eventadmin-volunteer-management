@@ -57,10 +57,6 @@ msgstr ""
 msgid "EventAdmin %s is here!"
 msgstr ""
 
-#: eventadmin-volunteer-management.php
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
-msgstr ""
-
 #: eventadmin-volunteer-management.php:278
 msgid "Organizer emails for sign-ups and cancellations can now be switched off separately (Settings → Communication), and \"Copy shifts\" can copy the volunteers into a repeating series too."
 msgstr ""
@@ -4238,18 +4234,6 @@ msgstr ""
 msgid "Your login"
 msgstr ""
 
-#. translators: %1$s = first name, %2$s = site name, %3$s = site url, %4$s = login url
-#: includes/registration.php:559
-#, php-format
-msgid "Hello %1$s,<br><br>Thank you for registering at %2$s (%3$s).<br><br>Here is your login link:<br>%4$s"
-msgstr ""
-
-#. translators: %1$s = first name, %2$s = login url
-#: includes/registration.php:644
-#, php-format
-msgid "Hello %1$s,<br><br>Your login link:<br>%2$s"
-msgstr ""
-
 #: includes/rest-api.php:367
 msgid "This shift has no assigned volunteers."
 msgstr ""
@@ -4572,4 +4556,197 @@ msgstr ""
 
 #: includes/diagnostics.php:88
 msgid "No volunteer creation requests logged yet."
+msgstr ""
+
+msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
+msgstr ""
+
+msgid "Confirmation when I cancel a shift"
+msgstr ""
+
+msgid "Confirmation when I sign up for a shift"
+msgstr ""
+
+msgid "New volunteers"
+msgstr ""
+
+msgid "New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link."
+msgstr ""
+
+msgid "New volunteers are added by the organizers. Please contact them."
+msgstr ""
+
+msgid "Reminders before my shifts"
+msgstr ""
+
+msgid "Reminders go out at the time set under \"Send reminders at\" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00."
+msgstr ""
+
+#. translators: %s: the site's time zone, e.g. "Europe/London"
+#, php-format
+msgid "Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr ""
+
+msgid "Send reminders at"
+msgstr ""
+
+msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
+msgstr ""
+
+msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
+msgstr ""
+
+#, php-format
+msgid "A new volunteer registered at %1$s and is waiting for your approval:<br><br>Name: %2$s<br>Email: %3$s<br>Phone: %4$s<br><br>They can only see and sign up for shifts once you approve them."
+msgstr ""
+
+msgid "Anyone can register and sign up for shifts right away"
+msgstr ""
+
+msgid "Anyone can register, but an organizer approves them first"
+msgstr ""
+
+msgid "Approve"
+msgstr ""
+
+msgid "Approved. Reloading…"
+msgstr ""
+
+msgid "Awaiting approval"
+msgstr ""
+
+msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
+msgstr ""
+
+msgid "Emails about the shifts you sign up for."
+msgstr ""
+
+#, php-format
+msgid "New volunteer waiting for approval: %s"
+msgstr ""
+
+msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
+msgstr ""
+
+msgid "News from the organizers"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr ""
+
+msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
+msgstr ""
+
+msgid "Only volunteers you add"
+msgstr ""
+
+msgid "Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr ""
+
+msgid "Registered while new volunteers need approval. Sees no shifts until you approve them."
+msgstr ""
+
+msgid "Review on the Volunteers page"
+msgstr ""
+
+msgid "Send approval requests to"
+msgstr ""
+
+msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
+msgstr ""
+
+msgid "Show all volunteers"
+msgstr ""
+
+msgid "Show only these"
+msgstr ""
+
+msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
+msgstr ""
+
+msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
+msgstr ""
+
+msgid "Thank you for your registration. Please confirm your email address with the login link we are sending you. The organizers will then check your registration and email you once you can sign up for shifts."
+msgstr ""
+
+msgid "The volunteer page only offers the login; you add volunteers under Volunteers → \"Create new volunteer\"."
+msgstr ""
+
+msgid "Waiting until they confirm their email address with the login link."
+msgstr ""
+
+msgid "You can now sign up for shifts"
+msgstr ""
+
+msgid "✅ Your notification settings were saved."
+msgstr ""
+
+#, php-format
+msgid "%d volunteer is waiting for your approval."
+msgid_plural "%d volunteers are waiting for your approval."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Email when a volunteer is approved"
+msgstr ""
+
+msgid "This email is not sent at the moment."
+msgstr ""
+
+msgid "It is only used while new volunteers need approval. To switch that on, choose \"Anyone can register, but an organizer approves them first\" under General → Registration → \"New volunteers\"."
+msgstr ""
+
+msgid "Open General settings"
+msgstr ""
+
+msgid "Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr ""
+
+msgid "Email Subject (Approved)"
+msgstr ""
+
+msgid "Email Text (Approved)"
+msgstr ""
+
+#. translators: keep the placeholders {first}, {site} and {link} unchanged
+msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr ""
+
+msgid "Email after registering"
+msgstr ""
+
+msgid "Login link email"
+msgstr ""
+
+msgid "Sent right after someone registers on the volunteer page. While new volunteers need approval, a sentence asking them to confirm their email address is added below."
+msgstr ""
+
+msgid "Sent when a volunteer asks for a new login link, and when you send someone a login link or invitation from the Volunteers page."
+msgstr ""
+
+msgid "Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr ""
+
+msgid "Email Subject (Registration)"
+msgstr ""
+
+msgid "Email Text (Registration)"
+msgstr ""
+
+msgid "Email Subject (Login link)"
+msgstr ""
+
+msgid "Email Text (Login link)"
+msgstr ""
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nThank you for registering at {site}.\n\nHere is your login link:\n{link}"
+msgstr ""
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nYour login link:\n{link}"
 msgstr ""

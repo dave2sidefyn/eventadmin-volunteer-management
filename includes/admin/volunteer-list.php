@@ -30,10 +30,14 @@ function eventadmin_render_copy_value_button(string $raw_value, string $label): 
 
 function eventadmin_volunteer_list_admin_menu(): void
 {
+    // Like WordPress's own "awaiting moderation" bubble: volunteers waiting for approval.
+    $pending    = eventadmin_count_pending_volunteers();
+    $menu_title = esc_html__('Volunteers', 'eventadmin-volunteer-management')
+        . ($pending ? ' <span class="awaiting-mod">' . esc_html(number_format_i18n($pending)) . '</span>' : '');
     add_submenu_page(
         'edit.php?post_type=eventadmin_shift',
         esc_html__('Volunteers', 'eventadmin-volunteer-management'),
-        esc_html__('Volunteers', 'eventadmin-volunteer-management'),
+        $menu_title,
         'eventadmin_manage_volunteers',
         'eventadmin-volunteers',
         'eventadmin_volunteer_list_page'
@@ -108,6 +112,14 @@ function eventadmin_volunteer_list_page(): void
 
         $cat_user_ids = array_unique(array_merge($cat_user_ids, array_map('absint', $linked_user_ids)));
         $volunteers   = array_filter($volunteers, fn($u) => in_array($u->ID, $cat_user_ids, true));
+    }
+
+    // "Waiting for approval" (link from the notice below and from the approval email). Only
+    // narrows the list, so no nonce needed.
+    $pending_count = eventadmin_count_pending_volunteers();
+    $only_pending  = isset($_GET['pending']) && $_GET['pending'] === '1';
+    if ($only_pending) {
+        $volunteers = array_filter($volunteers, fn($u) => eventadmin_volunteer_is_pending($u->ID));
     }
 
     $blocked_log = get_option('eventadmin_blocked_log', []);
@@ -380,6 +392,20 @@ function eventadmin_volunteer_list_page(): void
     // Timeline view and user-edit.php (see includes/admin/user-profile.php).
     eventadmin_render_shared_volunteer_modals();
 
+    if ($pending_count || $only_pending) {
+        $base = admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-volunteers');
+        echo '<div class="notice notice-warning inline" style="margin:12px 0;"><p>';
+        echo esc_html(sprintf(
+            /* translators: %d: number of volunteers waiting for approval */
+            _n('%d volunteer is waiting for your approval.', '%d volunteers are waiting for your approval.', $pending_count, 'eventadmin-volunteer-management'),
+            $pending_count
+        )) . ' ';
+        echo $only_pending
+            ? '<a href="' . esc_url($base) . '">' . esc_html__('Show all volunteers', 'eventadmin-volunteer-management') . '</a>'
+            : '<a href="' . esc_url(add_query_arg('pending', '1', $base)) . '">' . esc_html__('Show only these', 'eventadmin-volunteer-management') . '</a>';
+        echo '</p></div>';
+    }
+
     // Volunteer table
     $sortable_cols = [
         'name'          => esc_html__('Name', 'eventadmin-volunteer-management'),
@@ -466,6 +492,11 @@ function eventadmin_volunteer_list_page(): void
         if ($is_offline) {
             $tip = esc_attr__('Created by an admin without an email address. Cannot log in and receives no notifications.', 'eventadmin-volunteer-management');
             $display_name .= ' <span class="eventadmin-badge" tabindex="0" data-tooltip="' . $tip . '" aria-label="' . $tip . '" style="background:#777;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:normal;">' . esc_html__('Offline', 'eventadmin-volunteer-management') . '</span>';
+        }
+        $is_pending = eventadmin_volunteer_is_pending($volunteer->ID);
+        if ($is_pending) {
+            $tip = esc_attr__('Registered while new volunteers need approval. Sees no shifts until you approve them.', 'eventadmin-volunteer-management');
+            $display_name .= ' <span class="eventadmin-badge" tabindex="0" data-tooltip="' . $tip . '" aria-label="' . $tip . '" style="background:#d63638;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:normal;">' . esc_html__('Awaiting approval', 'eventadmin-volunteer-management') . '</span>';
         }
         if ($is_unverified) {
             $tip = esc_attr__('Registered via the public form but has not yet clicked the magic login link. The account is auto-deleted once the link expires (~24 h). The badge disappears as soon as the link is clicked.', 'eventadmin-volunteer-management');
@@ -583,6 +614,11 @@ function eventadmin_volunteer_list_page(): void
         // tall regardless of how many actions a row ends up needing — each icon's title/
         // aria-label carries the explanation a full-text button used to show.
         echo '<td style="white-space:nowrap;">';
+        if ($is_pending) {
+            echo '<button type="button" class="button button-small button-primary eventadmin-approve-volunteer" data-user-id="' . esc_attr($volunteer->ID) . '"'
+                . ($is_unverified ? ' disabled title="' . esc_attr__('Waiting until they confirm their email address with the login link.', 'eventadmin-volunteer-management') . '"' : '')
+                . '>' . esc_html__('Approve', 'eventadmin-volunteer-management') . '</button> ';
+        }
         if (!$is_offline) {
             $email_label = esc_attr__('Send this volunteer an email', 'eventadmin-volunteer-management');
             echo '<a href="' . esc_url(admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-bulk-email&recipient_user_id=' . $volunteer->ID)) . '" class="button button-small" title="' . $email_label . '" aria-label="' . $email_label . '">'
@@ -620,11 +656,13 @@ function eventadmin_volunteer_list_page(): void
             'request_failed' => __('The request could not be completed. Check the volunteer list before trying again. You can copy technical details below for support.', 'eventadmin-volunteer-management'),
         ],
         'nonce_remove'  => wp_create_nonce('eventadmin_remove_volunteer_role'),
+        'nonce_approve' => wp_create_nonce('eventadmin_approve_volunteer'),
         'i18n'          => [
             'volunteers'              => esc_html__('volunteers', 'eventadmin-volunteer-management'),
             'error'                   => esc_html__('An error occurred. Please try again.', 'eventadmin-volunteer-management'),
             'role_granted'            => esc_html__('Role granted. Reloading…', 'eventadmin-volunteer-management'),
             'role_removed'            => esc_html__('Role removed.', 'eventadmin-volunteer-management'),
+            'approved'                => esc_html__('Approved. Reloading…', 'eventadmin-volunteer-management'),
             'volunteer_created'       => esc_html__('Volunteer created. Reloading…', 'eventadmin-volunteer-management'),
             'remove_confirm'          => esc_html__('Remove the volunteer role from {name}? They still have {shifts} upcoming shift(s).', 'eventadmin-volunteer-management'),
             'remove_confirm_no_shifts' => esc_html__('Remove the volunteer role from {name}?', 'eventadmin-volunteer-management'),
@@ -692,6 +730,32 @@ function eventadmin_remove_volunteer_role_handler(): void
 }
 
 add_action('wp_ajax_eventadmin_remove_volunteer_role', 'eventadmin_remove_volunteer_role_handler');
+
+/**
+ * AJAX: approve a volunteer who registered while approval was required (emails them a
+ * login link, see eventadmin_approve_volunteer()).
+ */
+function eventadmin_approve_volunteer_handler(): void
+{
+    if (
+        !isset($_POST['_ajax_nonce']) ||
+        !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_approve_volunteer')
+    ) {
+        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+    }
+
+    if (!current_user_can('eventadmin_manage_volunteers')) {
+        wp_send_json_error(['message' => esc_html__('Insufficient permissions.', 'eventadmin-volunteer-management')]);
+    }
+
+    $user_id = isset($_POST['user_id']) ? absint($_POST['user_id']) : 0;
+    if (!$user_id || !eventadmin_approve_volunteer($user_id)) {
+        wp_send_json_error(['message' => esc_html__('User not found.', 'eventadmin-volunteer-management')]);
+    }
+    wp_send_json_success();
+}
+
+add_action('wp_ajax_eventadmin_approve_volunteer', 'eventadmin_approve_volunteer_handler');
 
 /**
  * AJAX: create a brand-new volunteer user (online or offline).
