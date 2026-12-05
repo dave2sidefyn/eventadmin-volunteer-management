@@ -480,7 +480,7 @@ function eventadmin_get_reminder_hours(): array
  *
  * Runs hourly. Every reminder is timed relative to the shift's own start:
  * - "N days before" is due N × 24 hours before the start (a 9:00 shift: 9:00 N days earlier)
- *   and is sent on the first run within 24 hours after that moment — so a missed cron run
+ *   and is sent on the first run within 12 hours after that moment — so a missed cron run
  *   (WordPress only runs scheduled tasks when the site gets visits) delays it instead of
  *   losing it, while someone who signs up later doesn't get an outdated "in 7 days" reminder.
  * - "N hours before" is due N hours before the start and is sent on the first run after that.
@@ -501,7 +501,7 @@ function eventadmin_send_scheduled_shift_reminders(): void
     // Days use calendar days, so the clock time stays the same across a DST change.
     $reminders = [];
     foreach ($days as $day) {
-        $reminders[] = [(string) $day, $day, 0, '-' . $day . ' days', '+1 day'];
+        $reminders[] = [(string) $day, $day, 0, '-' . $day . ' days', '+12 hours'];
     }
     foreach ($hours as $hour) {
         $reminders[] = ['h' . $hour, 0, $hour, '-' . $hour . ' hours', null];
@@ -535,25 +535,39 @@ function eventadmin_send_scheduled_shift_reminders(): void
             continue;
         }
 
+        // All reminders due right now, latest-due (closest to the start) first.
+        $due_now = [];
         foreach ($reminders as [$suffix, $day, $hour, $due_modifier, $catch_up]) {
             $due = $shift_dt->modify($due_modifier);
             if ($now < $due || ($catch_up !== null && $now >= $due->modify($catch_up))) {
                 continue;
             }
+            $due_now[] = [$due, $suffix, $day, $hour];
+        }
+        if (!$due_now) {
+            continue;
+        }
+        usort($due_now, static fn($a, $b) => $b[0] <=> $a[0]);
 
-            $meta = get_post_meta($shift->ID);
-            foreach ($meta as $key => $values) {
-                if (!str_starts_with($key, 'assigned_user_')) {
-                    continue;
-                }
+        $meta = get_post_meta($shift->ID);
+        foreach ($meta as $key => $values) {
+            if (!str_starts_with($key, 'assigned_user_')) {
+                continue;
+            }
 
-                $user_id  = absint($values[0]);
+            $user_id = absint($values[0]);
+            // Only one email per run: if several reminders are due at once (late sign-up,
+            // missed cron run), send the one closest to the start and mark the others sent.
+            $sent_now = false;
+            foreach ($due_now as [, $suffix, $day, $hour]) {
                 $sent_key = 'eventadmin_reminder_sent_' . $suffix . '_' . $user_id;
                 if (get_post_meta($shift->ID, $sent_key, true)) {
                     continue;
                 }
-
-                eventadmin_send_shift_reminder_notification($user_id, $shift->ID, $day, $hour);
+                if (!$sent_now) {
+                    eventadmin_send_shift_reminder_notification($user_id, $shift->ID, $day, $hour);
+                    $sent_now = true;
+                }
                 update_post_meta($shift->ID, $sent_key, current_time('mysql'));
             }
         }
