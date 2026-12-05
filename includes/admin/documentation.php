@@ -427,6 +427,7 @@ function eventadmin_plugin_documentation_page()
 
         <h3 id="eventadmin-doc-reminders"><?php echo esc_html__('Reminder & Notification Emails', 'eventadmin-volunteer-management'); ?></h3>
         <p><?php echo esc_html__('Volunteers are emailed when they are assigned to or removed from a shift, and again as a reminder a configurable number of days before it starts (Settings → Communication → Reminders — leave the days field empty to switch reminders off). All three messages use a rich-text editor and share placeholders such as {first}, {last}, {title}, {start}, {end}, {desc}, {department}, {department_desc}, and {days}. Each shift can override the sender through a linked WordPress user and/or a manual organizer name and email.', 'eventadmin-volunteer-management'); ?></p>
+        <p><?php echo esc_html__('Reminders are timed from each shift\'s start: "1 day before" a 9:00 shift goes out at 9:00 the day before. Under "Send reminder X hours before start" you can add short-notice reminders, e.g. 2 hours before. Both use the same email text; {hours} gives the number of hours.', 'eventadmin-volunteer-management'); ?></p>
         <?php
         eventadmin_doc_screenshot(
             'volunteer-notifications.webp',

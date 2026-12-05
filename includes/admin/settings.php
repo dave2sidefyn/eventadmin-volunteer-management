@@ -246,6 +246,7 @@ function eventadmin_plugin_placeholders_info(): void
     echo '<li><code>{start}</code> – ' . esc_html__('Start time of the shift (formatted)', 'eventadmin-volunteer-management') . '</li>';
     echo '<li><code>{end}</code> – ' . esc_html__('End time of the shift (formatted)', 'eventadmin-volunteer-management') . '</li>';
     echo '<li><code>{days}</code> – ' . esc_html__('Number of days before the shift starts', 'eventadmin-volunteer-management') . '</li>';
+    echo '<li><code>{hours}</code> – ' . esc_html__('Number of hours before the shift starts', 'eventadmin-volunteer-management') . '</li>';
     echo '</ul>';
     echo '</details>';
 }
@@ -414,6 +415,10 @@ function eventadmin_plugin_register_settings(): void
     ]);
 
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_reminder_days', [
+        'sanitize_callback' => 'eventadmin_sanitize_reminder_days',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_reminder_hours', [
         'sanitize_callback' => 'eventadmin_sanitize_reminder_days',
     ]);
 
@@ -1090,7 +1095,20 @@ function eventadmin_plugin_register_settings(): void
         static function () {
             $val = get_option('eventadmin_email_reminder_days', '7, 1');
             echo '<input type="text" name="eventadmin_email_reminder_days" value="' . esc_attr($val) . '" class="regular-text">';
-            echo '<p class="description">' . esc_html__('Comma-separated whole days, e.g. 7, 1. Negative or zero values are ignored. Leave empty to turn reminder emails off entirely.', 'eventadmin-volunteer-management') . '</p>';
+            echo '<p class="description">' . esc_html__('Comma-separated whole days, e.g. 7, 1. Each reminder goes out at the shift\'s own start time that many days earlier (a 9:00 shift: 9:00 the day before). Leave empty for no day reminders.', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-communication',
+        'eventadmin_communication_reminders'
+    );
+
+    add_settings_field(
+        'eventadmin_email_reminder_hours',
+        esc_html__('Send reminder X hours before start', 'eventadmin-volunteer-management'),
+        static function () {
+            $val = get_option('eventadmin_email_reminder_hours', '');
+            echo '<input type="text" name="eventadmin_email_reminder_hours" value="' . esc_attr($val) . '" class="regular-text" placeholder="' . esc_attr__('e.g. 2', 'eventadmin-volunteer-management') . '">';
+            echo '<p class="description">' . esc_html__('Comma-separated whole hours, e.g. 2 for a reminder two hours before the shift starts (also at night for early shifts). Uses the same email text: {hours} is the number of hours, {start} the start time. Leave empty for no hour reminders.', 'eventadmin-volunteer-management') . '</p>';
+            echo '<p class="description">' . esc_html__('WordPress runs scheduled tasks hourly when the site gets visits, so reminders can arrive up to an hour later than set — on a quiet site, later still.', 'eventadmin-volunteer-management') . '</p>';
         },
         'eventadmin-settings-communication',
         'eventadmin_communication_reminders'
