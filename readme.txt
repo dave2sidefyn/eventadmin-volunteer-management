@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.14.0
+Stable tag: 3.15.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -129,6 +129,12 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 9. Registration page — one-click sign-in via Google, Facebook, or X through the free Nextend Social Login plugin, or a password-free magic email link for everyone else
 
 == Changelog ==
+
+= Version 3.15.0 =
+* New: In their profile, volunteers can switch off the confirmation emails for shifts they sign up for or cancel themselves, and the shift reminders. All stay on by default; emails sent when a manager adds or removes them still go out
+* New: "Send reminders at" under Settings → Communication → Reminders sets the time of day reminders go out (default 9:00; before, they went out shortly after midnight). Enter 0 among the reminder days for a reminder on the day of the shift
+* New: Reminders delayed by a missed scheduled run are sent late instead of being lost, and never two at once
+* New: "Anyone can register as a volunteer" under Settings → General → Registration. Switch it off if you check new volunteers first: the volunteer page then only offers the login, and only volunteers you add can see and sign up for shifts
 
 = Version 3.14.0 =
 * New: An optional, skippable survey when deactivating EventAdmin on the Plugins screen: pick a reason, add a note, and optionally let the developer contact you about what is missing. It never blocks deactivation, and nothing is sent unless you press "Send & deactivate" (see Privacy / External services)
@@ -290,6 +296,9 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 3.15.0 =
+Volunteers can switch off their own confirmation and reminder emails, reminders go out at 9:00 instead of midnight (adjustable), and self-registration can be switched off. No breaking changes.
 
 = 3.14.0 =
 Clearer errors with copyable technical details when creating a volunteer fails, plus Tools → EventAdmin Diagnostics. Optional deactivation survey, "Tell us how you use EventAdmin" link, and an optional (off by default) "Volunteer scheduling with EventAdmin" note. Complete French for Swiss and Canadian sites. No breaking changes.

@@ -67,8 +67,8 @@ msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s er her!"
 
 #: eventadmin-volunteer-management.php:278
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
-msgstr "Hvis det mislykkes å opprette en frivillig, viser vinduet nå tekniske detaljer du kan kopiere til support, og administratorer finner de siste forsøkene under Verktøy → EventAdmin-diagnostikk."
+msgid "Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General)."
+msgstr "Frivillige kan nå slå av egne bekreftelses- og påminnelses-e-poster i profilen, påminnelser sendes på et tidspunkt dere velger (Innstillinger → Kommunikasjon → Påminnelser), og dere kan begrense påmelding til personer dere legger til selv (Innstillinger → Generelt)."
 
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
@@ -6239,3 +6239,55 @@ msgstr "Henter EventAdmin-dokumentasjonssiden som ren tekst, for å svare på sp
 #~ "må beskrive hver enkelt vakt. I tillegg har Verktøy → EventAdmin Data et "
 #~ "nytt skjermbilde «Importer frivillige» for å opprette frivillig-kontoer i "
 #~ "bulk fra en CSV-fil (rader uten e-postadresse blir offline frivillige)."
+
+msgid "Anyone can register as a volunteer on the volunteer page"
+msgstr "Alle kan registrere seg som frivillig på frivilligsiden"
+
+msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
+msgstr "Hele dager, kommaseparert, f.eks. 7, 1. Bruk 0 for en påminnelse på selve vaktdagen. La feltet stå tomt for å slå av påminnelser helt."
+
+msgid "Confirmation when I cancel a shift"
+msgstr "Bekreftelse når jeg melder meg av en vakt"
+
+msgid "Confirmation when I sign up for a shift"
+msgstr "Bekreftelse når jeg melder meg på en vakt"
+
+msgid "Emails about my shifts"
+msgstr "E-poster om vaktene mine"
+
+msgid "If you check new volunteers first (e.g. references), switch off Settings → General → Registration → \"Anyone can register as a volunteer\". The page then only offers the login: you add each volunteer under Volunteers → \"Create new volunteer\" and they log in with their email address. Accounts without the volunteer role see a \"please contact the organizers\" note instead of the shifts."
+msgstr "Hvis dere sjekker nye frivillige først (f.eks. referanser), slå av Innstillinger → Generelt → Registrering → «Alle kan registrere seg som frivillig på frivilligsiden». Siden viser da bare innloggingen: dere legger til hver frivillig under Frivillige → «Opprett ny frivillig», og de logger inn med e-postadressen sin. Kontoer uten frivillig-rollen ser en beskjed om å kontakte arrangørene i stedet for vaktene."
+
+msgid "In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "I profilen kan frivillige slå av bekreftelsene for på- og avmeldinger de gjør selv, og vaktpåminnelsene. Alle tre er på som standard. E-poster dere sender når dere legger til eller fjerner noen, sendes fortsatt, og det samme gjør varslene til arrangør."
+
+msgid "New volunteers"
+msgstr "Nye frivillige"
+
+msgid "New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link."
+msgstr "Nye frivillige legges til av arrangørene. Når du er lagt til, skriver du inn e-postadressen din for å få innloggingslenken."
+
+msgid "New volunteers are added by the organizers. Please contact them."
+msgstr "Nye frivillige legges til av arrangørene. Ta kontakt med dem."
+
+msgid "Reminders before my shifts"
+msgstr "Påminnelser før vaktene mine"
+
+msgid "Reminders go out at the time set under \"Send reminders at\" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00."
+msgstr "Påminnelser sendes på tidspunktet under «Send påminnelser kl.» (standard 9:00, nettstedets tidssone). Legg inn 0 blant dagene for en påminnelse på selve vaktdagen, f.eks. kl. 7:00 for vakter som starter kl. 9:00."
+
+#, php-format
+msgid "Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Påminnelser sendes på dette tidspunktet på sin dag (nettstedets tidssone: %s). En påminnelse på selve vaktdagen hoppes over hvis vakten starter tidligere. WordPress kjører planlagte oppgaver når nettstedet får besøk, så på et stille nettsted kan de komme litt senere."
+
+msgid "Send reminders at"
+msgstr "Send påminnelser kl."
+
+msgid "Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → \"Create new volunteer\"; nobody else can sign up or see shifts. Nobody is notified about refused attempts."
+msgstr "Slå dette av hvis dere sjekker nye frivillige først (f.eks. referanser). Frivilligsiden viser da bare innlogging for personer dere har lagt til under Frivillige → «Opprett ny frivillig»; ingen andre kan registrere seg eller se vakter. Ingen varsles om avviste forsøk."
+
+msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
+msgstr "Når arrangørene legger deg til på en vakt eller fjerner deg fra en, kan de fortsatt gi deg beskjed på e-post."
+
+msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
+msgstr "Kontoen din er ikke satt opp som frivillig ennå. Ta kontakt med arrangørene."

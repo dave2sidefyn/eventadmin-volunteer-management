@@ -69,8 +69,8 @@ msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s ist da!"
 
 #: eventadmin-volunteer-management.php:278
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
-msgstr "Schlägt das Erstellen eines Volunteers fehl, zeigt das Fenster jetzt technische Details zum Kopieren für den Support, und Administratoren finden die letzten Versuche unter Werkzeuge → EventAdmin-Diagnose."
+msgid "Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General)."
+msgstr "Volunteers können ihre Bestätigungs- und Erinnerungsmails jetzt im Profil ausschalten, Erinnerungen gehen zu einer Uhrzeit Ihrer Wahl raus (Einstellungen → Kommunikation → Erinnerungen), und Sie können die Registrierung auf Personen beschränken, die Sie selbst anlegen (Einstellungen → Allgemein)."
 
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
@@ -6642,3 +6642,55 @@ msgstr "Ruft die EventAdmin-Dokumentationsseite als reinen Text ab, um Fragen zu
 
 #~ msgid "PHP date format string for the shift end time."
 #~ msgstr "PHP-Datumsformat für die Uhrzeit des Schichtendes."
+
+msgid "Anyone can register as a volunteer on the volunteer page"
+msgstr "Jede Person kann sich auf der Volunteer-Seite als Volunteer registrieren"
+
+msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
+msgstr "Ganze Tage, durch Kommas getrennt, z. B. 7, 1. Mit 0 kommt eine Erinnerung am Tag der Schicht. Leer lassen, um Erinnerungsmails ganz auszuschalten."
+
+msgid "Confirmation when I cancel a shift"
+msgstr "Bestätigung, wenn ich mich von einer Schicht abmelde"
+
+msgid "Confirmation when I sign up for a shift"
+msgstr "Bestätigung, wenn ich mich für eine Schicht anmelde"
+
+msgid "Emails about my shifts"
+msgstr "E-Mails zu meinen Schichten"
+
+msgid "If you check new volunteers first (e.g. references), switch off Settings → General → Registration → \"Anyone can register as a volunteer\". The page then only offers the login: you add each volunteer under Volunteers → \"Create new volunteer\" and they log in with their email address. Accounts without the volunteer role see a \"please contact the organizers\" note instead of the shifts."
+msgstr "Wenn Sie neue Volunteers zuerst prüfen (z. B. Referenzen), schalten Sie unter Einstellungen → Allgemein → Registrierung „Jede Person kann sich auf der Volunteer-Seite als Volunteer registrieren“ aus. Die Seite bietet dann nur noch die Anmeldung: Sie legen jeden Volunteer unter Volunteers → „Neuen Volunteers erstellen“ an, und er meldet sich mit seiner E-Mail-Adresse an. Konten ohne Volunteer-Rolle sehen statt der Schichten den Hinweis, sich an die Organisatoren zu wenden."
+
+msgid "In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "Im Profil können Volunteers die Bestätigungsmails für selbst vorgenommene An- und Abmeldungen sowie die Schichterinnerungen ausschalten. Alle drei sind standardmäßig an. E-Mails, die Sie beim Hinzufügen oder Entfernen senden, gehen weiterhin raus, ebenso die Organisator-Benachrichtigungen."
+
+msgid "New volunteers"
+msgstr "Neue Volunteers"
+
+msgid "New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link."
+msgstr "Neue Volunteers werden von den Organisatoren angelegt. Sobald Sie angelegt sind, geben Sie Ihre E-Mail-Adresse ein, um Ihren Anmeldelink zu erhalten."
+
+msgid "New volunteers are added by the organizers. Please contact them."
+msgstr "Neue Volunteers werden von den Organisatoren angelegt. Bitte wenden Sie sich an sie."
+
+msgid "Reminders before my shifts"
+msgstr "Erinnerungen vor meinen Schichten"
+
+msgid "Reminders go out at the time set under \"Send reminders at\" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00."
+msgstr "Erinnerungen gehen zur Uhrzeit unter „Erinnerungen senden um“ raus (standardmäßig 9:00, Zeitzone der Website). Tragen Sie bei den Tagen 0 ein für eine Erinnerung am Tag der Schicht selbst, z. B. um 7:00 für Schichten ab 9:00."
+
+#, php-format
+msgid "Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Erinnerungen gehen an ihrem Tag zu dieser Uhrzeit raus (Zeitzone der Website: %s). Eine Erinnerung am Tag der Schicht entfällt, wenn die Schicht früher beginnt. WordPress führt geplante Aufgaben bei Besuchen der Website aus, auf einer ruhigen Website können sie also etwas später ankommen."
+
+msgid "Send reminders at"
+msgstr "Erinnerungen senden um"
+
+msgid "Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → \"Create new volunteer\"; nobody else can sign up or see shifts. Nobody is notified about refused attempts."
+msgstr "Schalten Sie dies aus, wenn Sie neue Volunteers zuerst prüfen (z. B. Referenzen). Die Volunteer-Seite bietet dann nur noch die Anmeldung für Personen, die Sie unter Volunteers → „Neuen Volunteers erstellen“ angelegt haben; sonst kann sich niemand registrieren oder Schichten sehen. Über abgewiesene Versuche wird niemand benachrichtigt."
+
+msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
+msgstr "Wenn die Organisatoren Sie zu einer Schicht hinzufügen oder davon entfernen, können sie Sie weiterhin per E-Mail informieren."
+
+msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
+msgstr "Ihr Konto ist noch nicht als Volunteer eingerichtet. Bitte wenden Sie sich an die Organisatoren."

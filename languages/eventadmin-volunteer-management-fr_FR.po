@@ -68,8 +68,8 @@ msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s est disponible !"
 
 #: eventadmin-volunteer-management.php:278
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
-msgstr "Si la création d’un bénévole échoue, la fenêtre affiche désormais des détails techniques à copier pour le support, et les administrateurs retrouvent les dernières tentatives sous Outils → Diagnostic EventAdmin."
+msgid "Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General)."
+msgstr "Les bénévoles peuvent désormais désactiver leurs e-mails de confirmation et de rappel dans leur profil, les rappels partent à l'heure de votre choix (Paramètres → Communication → Rappels), et vous pouvez réserver l'accès aux personnes que vous ajoutez vous-même (Paramètres → Général)."
 
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
@@ -6616,3 +6616,55 @@ msgstr "Affiche la page de documentation EventAdmin en texte brut, pour répondr
 
 #~ msgid "PHP date format string for the shift end time."
 #~ msgstr "Format de date PHP pour l'heure de fin du créneau."
+
+msgid "Anyone can register as a volunteer on the volunteer page"
+msgstr "Tout le monde peut s'inscrire comme bénévole sur la page bénévoles"
+
+msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
+msgstr "Jours entiers séparés par des virgules, p. ex. 7, 1. Utilisez 0 pour un rappel le jour du créneau. Laissez vide pour désactiver complètement les rappels."
+
+msgid "Confirmation when I cancel a shift"
+msgstr "Confirmation quand j'annule un créneau"
+
+msgid "Confirmation when I sign up for a shift"
+msgstr "Confirmation quand je m'inscris à un créneau"
+
+msgid "Emails about my shifts"
+msgstr "E-mails concernant mes créneaux"
+
+msgid "If you check new volunteers first (e.g. references), switch off Settings → General → Registration → \"Anyone can register as a volunteer\". The page then only offers the login: you add each volunteer under Volunteers → \"Create new volunteer\" and they log in with their email address. Accounts without the volunteer role see a \"please contact the organizers\" note instead of the shifts."
+msgstr "Si vous vérifiez d'abord les nouveaux bénévoles (p. ex. références), désactivez Paramètres → Général → Inscription → « Tout le monde peut s'inscrire comme bénévole sur la page bénévoles ». La page ne propose alors que la connexion : vous ajoutez chaque bénévole sous Bénévoles → « Créer un nouveau bénévole », et il se connecte avec son adresse e-mail. Les comptes sans rôle de bénévole voient, au lieu des créneaux, un message les invitant à contacter les organisateurs."
+
+msgid "In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "Dans leur profil, les bénévoles peuvent désactiver les e-mails de confirmation des inscriptions et désinscriptions qu'ils font eux-mêmes, ainsi que les rappels de créneau. Les trois sont activés par défaut. Les e-mails que vous envoyez en ajoutant ou retirant quelqu'un partent toujours, tout comme les notifications à l'organisateur."
+
+msgid "New volunteers"
+msgstr "Nouveaux bénévoles"
+
+msgid "New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link."
+msgstr "Les nouveaux bénévoles sont ajoutés par les organisateurs. Une fois ajouté, saisissez votre adresse e-mail pour recevoir votre lien de connexion."
+
+msgid "New volunteers are added by the organizers. Please contact them."
+msgstr "Les nouveaux bénévoles sont ajoutés par les organisateurs. Veuillez les contacter."
+
+msgid "Reminders before my shifts"
+msgstr "Rappels avant mes créneaux"
+
+msgid "Reminders go out at the time set under \"Send reminders at\" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00."
+msgstr "Les rappels partent à l'heure définie sous « Envoyer les rappels à » (9:00 par défaut, fuseau horaire du site). Ajoutez 0 aux jours pour un rappel le jour même du créneau, p. ex. à 7:00 pour des créneaux commençant à 9:00."
+
+#, php-format
+msgid "Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Les rappels partent à cette heure le jour prévu (fuseau horaire du site : %s). Un rappel le jour du créneau est ignoré si le créneau commence plus tôt. WordPress exécute les tâches planifiées lors des visites du site ; sur un site peu visité, ils peuvent donc arriver un peu plus tard."
+
+msgid "Send reminders at"
+msgstr "Envoyer les rappels à"
+
+msgid "Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → \"Create new volunteer\"; nobody else can sign up or see shifts. Nobody is notified about refused attempts."
+msgstr "Désactivez cette option si vous vérifiez d'abord les nouveaux bénévoles (p. ex. références). La page bénévoles ne propose alors que la connexion aux personnes que vous avez ajoutées sous Bénévoles → « Créer un nouveau bénévole » ; personne d'autre ne peut s'inscrire ni voir les créneaux. Personne n'est averti des tentatives refusées."
+
+msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
+msgstr "Lorsque les organisateurs vous ajoutent à un créneau ou vous en retirent, ils peuvent toujours vous prévenir par e-mail."
+
+msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
+msgstr "Votre compte n'est pas encore configuré comme bénévole. Veuillez contacter les organisateurs."

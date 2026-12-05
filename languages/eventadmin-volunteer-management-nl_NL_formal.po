@@ -68,8 +68,8 @@ msgid "EventAdmin %s is here!"
 msgstr "EventAdmin %s is er!"
 
 #: eventadmin-volunteer-management.php:278
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
-msgstr "Als het aanmaken van een vrijwilliger mislukt, toont het venster nu technische details die u voor support kunt kopiëren, en beheerders vinden de laatste pogingen onder Gereedschap → EventAdmin-diagnose."
+msgid "Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General)."
+msgstr "Vrijwilligers kunnen nu hun bevestigings- en herinneringsmails uitzetten in hun profiel, herinneringen gaan uit op een tijdstip naar keuze (Instellingen → Communicatie → Herinneringen), en u kunt aanmelden beperken tot mensen die u zelf toevoegt (Instellingen → Algemeen)."
 
 #: eventadmin-volunteer-management.php:284
 msgid "Dismiss"
@@ -6532,3 +6532,55 @@ msgstr "Haalt de EventAdmin-documentatiepagina op als platte tekst, om vragen ov
 
 #~ msgid "PHP date format string for the shift end time."
 #~ msgstr "PHP-datumnotatie voor het tijdstip van het einde van de dienst."
+
+msgid "Anyone can register as a volunteer on the volunteer page"
+msgstr "Iedereen kan zich op de vrijwilligerspagina als vrijwilliger registreren"
+
+msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
+msgstr "Hele dagen, gescheiden door komma's, bijv. 7, 1. Gebruik 0 voor een herinnering op de dag van de dienst. Laat leeg om herinneringsmails helemaal uit te zetten."
+
+msgid "Confirmation when I cancel a shift"
+msgstr "Bevestiging als ik me afmeld voor een dienst"
+
+msgid "Confirmation when I sign up for a shift"
+msgstr "Bevestiging als ik me aanmeld voor een dienst"
+
+msgid "Emails about my shifts"
+msgstr "E-mails over mijn diensten"
+
+msgid "If you check new volunteers first (e.g. references), switch off Settings → General → Registration → \"Anyone can register as a volunteer\". The page then only offers the login: you add each volunteer under Volunteers → \"Create new volunteer\" and they log in with their email address. Accounts without the volunteer role see a \"please contact the organizers\" note instead of the shifts."
+msgstr "Controleert u nieuwe vrijwilligers eerst (bijv. referenties), zet dan Instellingen → Algemeen → Registratie → 'Iedereen kan zich op de vrijwilligerspagina als vrijwilliger registreren' uit. De pagina biedt dan alleen nog het inloggen: u voegt elke vrijwilliger toe onder Volunteers → 'Nieuwe vrijwilliger aanmaken' en die logt in met zijn of haar e-mailadres. Accounts zonder vrijwilligersrol zien in plaats van de diensten een melding om contact op te nemen met de organisatoren."
+
+msgid "In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "In hun profiel kunnen vrijwilligers de bevestigingsmails voor aan- en afmeldingen die ze zelf doen, en de dienstherinneringen uitzetten. Alle drie staan standaard aan. E-mails die u verstuurt bij het toevoegen of verwijderen van iemand gaan nog steeds uit, net als de meldingen aan de organisator."
+
+msgid "New volunteers"
+msgstr "Nieuwe vrijwilligers"
+
+msgid "New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link."
+msgstr "Nieuwe vrijwilligers worden door de organisatoren toegevoegd. Zodra u bent toegevoegd, vult u uw e-mailadres in om uw inloglink te ontvangen."
+
+msgid "New volunteers are added by the organizers. Please contact them."
+msgstr "Nieuwe vrijwilligers worden door de organisatoren toegevoegd. Neem contact met hen op."
+
+msgid "Reminders before my shifts"
+msgstr "Herinneringen vóór mijn diensten"
+
+msgid "Reminders go out at the time set under \"Send reminders at\" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00."
+msgstr "Herinneringen gaan uit op het tijdstip bij 'Herinneringen versturen om' (standaard 9:00, tijdzone van de site). Vul 0 in bij de dagen voor een herinnering op de dag van de dienst zelf, bijv. om 7:00 voor diensten die om 9:00 beginnen."
+
+#, php-format
+msgid "Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr "Herinneringen gaan op hun dag op dit tijdstip uit (tijdzone van de site: %s). Een herinnering op de dag van de dienst vervalt als de dienst eerder begint. WordPress voert geplande taken uit wanneer de site bezoek krijgt, dus op een rustige site kunnen ze iets later aankomen."
+
+msgid "Send reminders at"
+msgstr "Herinneringen versturen om"
+
+msgid "Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → \"Create new volunteer\"; nobody else can sign up or see shifts. Nobody is notified about refused attempts."
+msgstr "Zet dit uit als u nieuwe vrijwilligers eerst controleert (bijv. referenties). De vrijwilligerspagina biedt dan alleen het inloggen voor mensen die u hebt toegevoegd onder Volunteers → 'Nieuwe vrijwilliger aanmaken'; niemand anders kan zich registreren of diensten zien. Niemand krijgt een melding van geweigerde pogingen."
+
+msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
+msgstr "Als de organisatoren u aan een dienst toevoegen of eruit verwijderen, kunnen ze u nog steeds per e-mail op de hoogte brengen."
+
+msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
+msgstr "Uw account is nog niet ingesteld als vrijwilliger. Neem contact op met de organisatoren."

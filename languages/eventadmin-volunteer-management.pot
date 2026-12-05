@@ -58,7 +58,7 @@ msgid "EventAdmin %s is here!"
 msgstr ""
 
 #: eventadmin-volunteer-management.php
-msgid "If creating a volunteer fails, the window now shows technical details you can copy for support, and administrators find recent attempts under Tools → EventAdmin Diagnostics."
+msgid "Volunteers can now switch off their own confirmation and reminder emails in their profile, reminders go out at a time you choose (Settings → Communication → Reminders), and you can let only people you add sign up (Settings → General)."
 msgstr ""
 
 #: eventadmin-volunteer-management.php:278
@@ -4572,4 +4572,57 @@ msgstr ""
 
 #: includes/diagnostics.php:88
 msgid "No volunteer creation requests logged yet."
+msgstr ""
+
+msgid "Anyone can register as a volunteer on the volunteer page"
+msgstr ""
+
+msgid "Comma-separated whole days, e.g. 7, 1. Use 0 for a reminder on the day of the shift. Leave empty to turn reminder emails off entirely."
+msgstr ""
+
+msgid "Confirmation when I cancel a shift"
+msgstr ""
+
+msgid "Confirmation when I sign up for a shift"
+msgstr ""
+
+msgid "Emails about my shifts"
+msgstr ""
+
+msgid "If you check new volunteers first (e.g. references), switch off Settings → General → Registration → \"Anyone can register as a volunteer\". The page then only offers the login: you add each volunteer under Volunteers → \"Create new volunteer\" and they log in with their email address. Accounts without the volunteer role see a \"please contact the organizers\" note instead of the shifts."
+msgstr ""
+
+msgid "In their profile, volunteers can switch off the confirmation emails for sign-ups and cancellations they make themselves, and the shift reminders. All three are on by default. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr ""
+
+msgid "New volunteers"
+msgstr ""
+
+msgid "New volunteers are added by the organizers. Once you have been added, enter your email address to receive your login link."
+msgstr ""
+
+msgid "New volunteers are added by the organizers. Please contact them."
+msgstr ""
+
+msgid "Reminders before my shifts"
+msgstr ""
+
+msgid "Reminders go out at the time set under \"Send reminders at\" (9:00 by default, site time zone). Enter 0 among the days for a reminder on the day of the shift itself, e.g. at 7:00 for shifts starting at 9:00."
+msgstr ""
+
+#. translators: %s: the site's time zone, e.g. "Europe/London"
+#, php-format
+msgid "Reminders go out at this time on their day (site time zone: %s). A reminder for the day of the shift is skipped if the shift starts earlier. WordPress runs scheduled tasks when the site gets visits, so on a quiet site they can arrive a little later."
+msgstr ""
+
+msgid "Send reminders at"
+msgstr ""
+
+msgid "Turn this off if you check new volunteers first (e.g. references). The volunteer page then only offers the login for people you have added under Volunteers → \"Create new volunteer\"; nobody else can sign up or see shifts. Nobody is notified about refused attempts."
+msgstr ""
+
+msgid "When the organizers add you to a shift or remove you from one, they can still let you know by email."
+msgstr ""
+
+msgid "Your account is not set up as a volunteer yet. Please contact the organizers."
 msgstr ""
