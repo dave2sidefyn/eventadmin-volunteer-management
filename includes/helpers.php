@@ -498,8 +498,9 @@ function eventadmin_magic_login_check(): void
         // (e.g. the site admin testing with their own address) would otherwise land on
         // the registration form again instead of the shifts. add_role() keeps all
         // existing roles.
+        // Not while self-registration is off: then only a manager makes someone a volunteer.
         $user = get_userdata($user_id);
-        if ($user && !in_array('eventadmin_volunteer', (array) $user->roles, true)) {
+        if ($user && !in_array('eventadmin_volunteer', (array) $user->roles, true) && eventadmin_self_registration_enabled()) {
             $user->add_role('eventadmin_volunteer');
         }
 
