@@ -5349,22 +5349,6 @@ msgstr "Registrierungsfehler. Bitte versuchen Sie es später erneut."
 msgid "Your login"
 msgstr "Ihr Login"
 
-#. translators: %1$s = first name, %2$s = site name, %3$s = site url, %4$s = login url
-#: includes/registration.php:559
-#, php-format
-msgid ""
-"Hello %1$s,<br><br>Thank you for registering at %2$s (%3$s).<br><br>Here is "
-"your login link:<br>%4$s"
-msgstr ""
-"Hallo %1$s,<br><br>vielen Dank für Ihre Registrierung bei %2$s (%3$s)."
-"<br><br>Hier ist Ihr Anmeldelink:<br>%4$s"
-
-#. translators: %1$s = first name, %2$s = login url
-#: includes/registration.php:644
-#, php-format
-msgid "Hello %1$s,<br><br>Your login link:<br>%2$s"
-msgstr "Hallo %1$s,<br><br>Ihr Login-Link:<br>%2$s"
-
 #: includes/rest-api.php:367
 msgid "This shift has no assigned volunteers."
 msgstr "Dieser Schicht sind keine Volunteers zugewiesen."
@@ -6795,3 +6779,38 @@ msgstr "E-Mail-Text (Freigabe)"
 #. translators: keep the placeholders {first}, {site} and {link} unchanged
 msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
 msgstr "Hallo {first}\n\nIhre Registrierung bei {site} wurde freigegeben. Sie können sich jetzt für Schichten anmelden.\n\nHier ist Ihr Anmeldelink:\n{link}"
+
+msgid "Email after registering"
+msgstr "E-Mail nach der Registrierung"
+
+msgid "Login link email"
+msgstr "E-Mail mit Anmeldelink"
+
+msgid "Sent right after someone registers on the volunteer page. While new volunteers need approval, a sentence asking them to confirm their email address is added below."
+msgstr "Geht direkt nach der Registrierung auf der Volunteer-Seite raus. Solange neue Volunteers eine Freigabe brauchen, wird darunter ein Satz angefügt, der sie bittet, ihre E-Mail-Adresse zu bestätigen."
+
+msgid "Sent when a volunteer asks for a new login link, and when you send someone a login link or invitation from the Volunteers page."
+msgstr "Geht raus, wenn ein Volunteer einen neuen Anmeldelink anfordert, und wenn Sie jemandem auf der Seite Volunteers einen Anmeldelink oder eine Einladung schicken."
+
+msgid "Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Platzhalter: {first}, {last}, {site}, {link} (der Anmeldelink; fehlt er, wird er am Ende angefügt)."
+
+msgid "Email Subject (Registration)"
+msgstr "E-Mail-Betreff (Registrierung)"
+
+msgid "Email Text (Registration)"
+msgstr "E-Mail-Text (Registrierung)"
+
+msgid "Email Subject (Login link)"
+msgstr "E-Mail-Betreff (Anmeldelink)"
+
+msgid "Email Text (Login link)"
+msgstr "E-Mail-Text (Anmeldelink)"
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nThank you for registering at {site}.\n\nHere is your login link:\n{link}"
+msgstr "Hallo {first},\n\nvielen Dank für Ihre Registrierung bei {site}.\n\nHier ist Ihr Anmeldelink:\n{link}"
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nYour login link:\n{link}"
+msgstr "Hallo {first},\n\nIhr Login-Link:\n{link}"

@@ -47,6 +47,8 @@ document.addEventListener('DOMContentLoaded', function () {
             ['admin_assign', 'eventadmin_email_subject_admin_assign', 'eventadmin_email_text_admin_assign'],
             ['admin_unassign', 'eventadmin_email_subject_admin_unassign', 'eventadmin_email_text_admin_unassign'],
             ['reminder', 'eventadmin_email_subject_reminder', 'eventadmin_email_text_reminder'],
+            ['welcome', 'eventadmin_email_subject_welcome', 'eventadmin_email_text_welcome'],
+            ['login', 'eventadmin_email_subject_login', 'eventadmin_email_text_login'],
             ['approved', 'eventadmin_email_subject_approved', 'eventadmin_email_text_approved']
         ];
 

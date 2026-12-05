@@ -4234,18 +4234,6 @@ msgstr ""
 msgid "Your login"
 msgstr ""
 
-#. translators: %1$s = first name, %2$s = site name, %3$s = site url, %4$s = login url
-#: includes/registration.php:559
-#, php-format
-msgid "Hello %1$s,<br><br>Thank you for registering at %2$s (%3$s).<br><br>Here is your login link:<br>%4$s"
-msgstr ""
-
-#. translators: %1$s = first name, %2$s = login url
-#: includes/registration.php:644
-#, php-format
-msgid "Hello %1$s,<br><br>Your login link:<br>%2$s"
-msgstr ""
-
 #: includes/rest-api.php:367
 msgid "This shift has no assigned volunteers."
 msgstr ""
@@ -4726,4 +4714,39 @@ msgstr ""
 
 #. translators: keep the placeholders {first}, {site} and {link} unchanged
 msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr ""
+
+msgid "Email after registering"
+msgstr ""
+
+msgid "Login link email"
+msgstr ""
+
+msgid "Sent right after someone registers on the volunteer page. While new volunteers need approval, a sentence asking them to confirm their email address is added below."
+msgstr ""
+
+msgid "Sent when a volunteer asks for a new login link, and when you send someone a login link or invitation from the Volunteers page."
+msgstr ""
+
+msgid "Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr ""
+
+msgid "Email Subject (Registration)"
+msgstr ""
+
+msgid "Email Text (Registration)"
+msgstr ""
+
+msgid "Email Subject (Login link)"
+msgstr ""
+
+msgid "Email Text (Login link)"
+msgstr ""
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nThank you for registering at {site}.\n\nHere is your login link:\n{link}"
+msgstr ""
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nYour login link:\n{link}"
 msgstr ""

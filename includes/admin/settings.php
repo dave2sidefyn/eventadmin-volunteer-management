@@ -118,7 +118,7 @@ function eventadmin_render_communication_subtabs(string $page): void
         ],
         'registration' => [
             'label'    => esc_html__('Registration', 'eventadmin-volunteer-management'),
-            'sections' => ['eventadmin_communication_approval'],
+            'sections' => ['eventadmin_communication_welcome', 'eventadmin_communication_login', 'eventadmin_communication_approval'],
         ],
     ];
 
@@ -449,6 +449,11 @@ function eventadmin_plugin_register_settings(): void
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_text_reminder', [
         'sanitize_callback' => 'wp_kses_post',
     ]);
+
+    foreach (['welcome', 'login'] as $key) {
+        register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_subject_' . $key, ['sanitize_callback' => 'sanitize_text_field']);
+        register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_text_' . $key, ['sanitize_callback' => 'wp_kses_post']);
+    }
 
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_subject_approved', [
         'sanitize_callback' => 'sanitize_text_field',
@@ -1209,6 +1214,52 @@ function eventadmin_plugin_register_settings(): void
         'eventadmin_communication_reminders'
     );
 
+    $login_sections = [
+        'welcome' => [
+            esc_html__('Email after registering', 'eventadmin-volunteer-management'),
+            esc_html__('Sent right after someone registers on the volunteer page. While new volunteers need approval, a sentence asking them to confirm their email address is added below.', 'eventadmin-volunteer-management'),
+            eventadmin_welcome_email_defaults(),
+            esc_html__('Email Subject (Registration)', 'eventadmin-volunteer-management'),
+            esc_html__('Email Text (Registration)', 'eventadmin-volunteer-management'),
+        ],
+        'login' => [
+            esc_html__('Login link email', 'eventadmin-volunteer-management'),
+            esc_html__('Sent when a volunteer asks for a new login link, and when you send someone a login link or invitation from the Volunteers page.', 'eventadmin-volunteer-management'),
+            eventadmin_login_email_defaults(),
+            esc_html__('Email Subject (Login link)', 'eventadmin-volunteer-management'),
+            esc_html__('Email Text (Login link)', 'eventadmin-volunteer-management'),
+        ],
+    ];
+    foreach ($login_sections as $key => [$title, $intro, $defaults, $subject_label, $text_label]) {
+        add_settings_section(
+            'eventadmin_communication_' . $key,
+            $title,
+            static function () use ($intro) {
+                echo '<p class="description">' . $intro . ' ' . esc_html__('Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end).', 'eventadmin-volunteer-management') . '</p>';
+            },
+            'eventadmin-settings-communication'
+        );
+        add_settings_field(
+            'eventadmin_email_subject_' . $key,
+            $subject_label,
+            static function () use ($key, $defaults) {
+                $val = get_option('eventadmin_email_subject_' . $key, '') ?: $defaults['subject'];
+                echo '<input type="text" name="eventadmin_email_subject_' . esc_attr($key) . '" value="' . esc_attr($val) . '" class="regular-text">';
+            },
+            'eventadmin-settings-communication',
+            'eventadmin_communication_' . $key
+        );
+        add_settings_field(
+            'eventadmin_email_text_' . $key,
+            $text_label,
+            static function () use ($key, $defaults) {
+                eventadmin_render_email_text_field('eventadmin_email_text_' . $key, $defaults['text']);
+            },
+            'eventadmin-settings-communication',
+            'eventadmin_communication_' . $key
+        );
+    }
+
     add_settings_section(
         'eventadmin_communication_approval',
         esc_html__('Email when a volunteer is approved', 'eventadmin-volunteer-management'),
@@ -1326,6 +1377,8 @@ function eventadmin_plugin_preview_field(): void
         'admin_assign'   => ['label' => esc_html__('Organizer: Sign up', 'eventadmin-volunteer-management'), 'subtabs' => ['confirmations']],
         'admin_unassign' => ['label' => esc_html__('Organizer: Sign out', 'eventadmin-volunteer-management'), 'subtabs' => ['confirmations']],
         'reminder'       => ['label' => esc_html__('Reminder', 'eventadmin-volunteer-management'), 'subtabs' => ['reminders']],
+        'welcome'        => ['label' => esc_html__('Email after registering', 'eventadmin-volunteer-management'), 'subtabs' => ['registration']],
+        'login'          => ['label' => esc_html__('Login link email', 'eventadmin-volunteer-management'), 'subtabs' => ['registration']],
         'approved'       => ['label' => esc_html__('Email when a volunteer is approved', 'eventadmin-volunteer-management'), 'subtabs' => ['registration']],
     ];
 

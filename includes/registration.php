@@ -321,6 +321,61 @@ function eventadmin_send_approval_request(int $user_id): void
 }
 
 /**
+ * Builds a customizable volunteer email (Settings → Communication → Registration): the
+ * saved subject/text or the translated default, with {first}, {last}, {site} and {link}
+ * replaced. The login link is appended when the text leaves out {link}, so the volunteer
+ * always gets a way to log in.
+ *
+ * @param array{subject: string, text: string} $defaults
+ * @return array{subject: string, body: string}
+ */
+function eventadmin_build_volunteer_email(string $key, array $defaults, WP_User $user, string $login_url): array
+{
+    $subject = (string) get_option('eventadmin_email_subject_' . $key, '') ?: $defaults['subject'];
+    $text    = (string) get_option('eventadmin_email_text_' . $key, '') ?: $defaults['text'];
+    if (strpos($text, '{link}') === false) {
+        $text .= "\n\n{link}";
+    }
+    $site = get_bloginfo('name');
+    return [
+        'subject' => strtr($subject, ['{first}' => $user->first_name, '{last}' => $user->last_name, '{site}' => $site, '{link}' => '']),
+        'body'    => wpautop(strtr($text, [
+            '{first}' => esc_html($user->first_name),
+            '{last}'  => esc_html($user->last_name),
+            '{site}'  => esc_html($site),
+            '{link}'  => eventadmin_login_link_html($login_url),
+        ])),
+    ];
+}
+
+/**
+ * Defaults of the email sent right after someone registers on the volunteer page.
+ *
+ * @return array{subject: string, text: string}
+ */
+function eventadmin_welcome_email_defaults(): array
+{
+    return [
+        'subject' => __('Your login', 'eventadmin-volunteer-management'),
+        'text'    => __("Hello {first},\n\nThank you for registering at {site}.\n\nHere is your login link:\n{link}", 'eventadmin-volunteer-management'),
+    ];
+}
+
+/**
+ * Defaults of the "here is your login link" email (new link requested, invitation, "Send
+ * login link" on the Volunteers page).
+ *
+ * @return array{subject: string, text: string}
+ */
+function eventadmin_login_email_defaults(): array
+{
+    return [
+        'subject' => __('Your login', 'eventadmin-volunteer-management'),
+        'text'    => __("Hello {first},\n\nYour login link:\n{link}", 'eventadmin-volunteer-management'),
+    ];
+}
+
+/**
  * Default subject and text of the "you have been approved" email (Settings → Communication →
  * Registration overrides them). Placeholders: {first}, {last}, {site}, {link}.
  *
@@ -349,24 +404,8 @@ function eventadmin_approve_volunteer(int $user_id): bool
     if (eventadmin_user_can_receive_email($user_id)) {
         $page      = (string) get_user_meta($user_id, 'eventadmin_registered_from', true);
         $login_url = eventadmin_create_login_url($user_id, $page ?: home_url('/'));
-        $defaults  = eventadmin_approved_email_defaults();
-        $subject   = (string) get_option('eventadmin_email_subject_approved', '') ?: $defaults['subject'];
-        $text      = (string) get_option('eventadmin_email_text_approved', '') ?: $defaults['text'];
-        if (strpos($text, '{link}') === false) {
-            // Without the link the volunteer would have no way to log in.
-            $text .= "\n\n{link}";
-        }
-        $site = get_bloginfo('name');
-        eventadmin_send_HTML_e_mail(
-            $user->user_email,
-            strtr($subject, ['{first}' => $user->first_name, '{last}' => $user->last_name, '{site}' => $site, '{link}' => '']),
-            wpautop(strtr($text, [
-                '{first}' => esc_html($user->first_name),
-                '{last}'  => esc_html($user->last_name),
-                '{site}'  => esc_html($site),
-                '{link}'  => eventadmin_login_link_html($login_url),
-            ]))
-        );
+        $mail      = eventadmin_build_volunteer_email('approved', eventadmin_approved_email_defaults(), $user, $login_url);
+        eventadmin_send_HTML_e_mail($user->user_email, $mail['subject'], $mail['body']);
     }
     return true;
 }
@@ -839,23 +878,15 @@ function eventadmin_handle_registration(): void
     // 11. Generate login link
     $login_url = eventadmin_create_login_url($user_id, $referer_url);
 
-    // 12. Send email to new user
-    $site_name = get_bloginfo('name');
-    $site_url = home_url();
-
+    // 12. Send email to new user (customizable under Settings → Communication → Registration)
+    $mail = eventadmin_build_volunteer_email('welcome', eventadmin_welcome_email_defaults(), get_userdata((int) $user_id), $login_url);
     eventadmin_send_HTML_e_mail(
         $email,
-        esc_html__('Your login', 'eventadmin-volunteer-management'),
-        sprintf(
-        /* translators: %1$s = first name, %2$s = site name, %3$s = site url, %4$s = login url */
-            wp_kses_post(__('Hello %1$s,<br><br>Thank you for registering at %2$s (%3$s).<br><br>Here is your login link:<br>%4$s', 'eventadmin-volunteer-management')),
-            $first,
-            $site_name,
-            $site_url,
-            eventadmin_login_link_html($login_url)
-        ) . (eventadmin_registration_mode() === 'approval'
-            ? '<br><br>' . esc_html__('Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts.', 'eventadmin-volunteer-management')
-            : eventadmin_password_tip_html((int) $user_id)));
+        $mail['subject'],
+        $mail['body'] . (eventadmin_registration_mode() === 'approval'
+            ? '<p>' . esc_html__('Please use this link to confirm your email address. The organizers will then check your registration and email you once you can sign up for shifts.', 'eventadmin-volunteer-management') . '</p>'
+            : eventadmin_password_tip_html((int) $user_id))
+    );
 
     // 13. Redirect with success
     wp_safe_redirect(add_query_arg([
@@ -930,16 +961,8 @@ function eventadmin_send_login_link(int $user_id, string $redirect_to = ''): boo
 
     $login_url = eventadmin_create_login_url($user_id, $redirect_to);
 
-    return eventadmin_send_HTML_e_mail(
-        $user->user_email,
-        esc_html__('Your login', 'eventadmin-volunteer-management'),
-        sprintf(
-        /* translators: %1$s = first name, %2$s = login url */
-            wp_kses_post(__('Hello %1$s,<br><br>Your login link:<br>%2$s', 'eventadmin-volunteer-management')),
-            $user->first_name,
-            eventadmin_login_link_html($login_url)
-        ) . eventadmin_password_tip_html($user_id)
-    );
+    $mail = eventadmin_build_volunteer_email('login', eventadmin_login_email_defaults(), $user, $login_url);
+    return eventadmin_send_HTML_e_mail($user->user_email, $mail['subject'], $mail['body'] . eventadmin_password_tip_html($user_id));
 }
 
 add_action('init', 'eventadmin_handle_registration');

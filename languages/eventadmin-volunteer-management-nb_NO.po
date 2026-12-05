@@ -5240,22 +5240,6 @@ msgstr "Registreringsfeil. Prøv igjen senere."
 msgid "Your login"
 msgstr "Din innlogging"
 
-#. translators: %1$s = first name, %2$s = site name, %3$s = site url, %4$s = login url
-#: includes/registration.php:559
-#, php-format
-msgid ""
-"Hello %1$s,<br><br>Thank you for registering at %2$s (%3$s).<br><br>Here is "
-"your login link:<br>%4$s"
-msgstr ""
-"Hei %1$s,<br><br>Takk for at du registrerte deg hos %2$s (%3$s).<br><br>Her "
-"er innloggingslenken din:<br>%4$s"
-
-#. translators: %1$s = first name, %2$s = login url
-#: includes/registration.php:644
-#, php-format
-msgid "Hello %1$s,<br><br>Your login link:<br>%2$s"
-msgstr "Hei %1$s,<br><br>Innloggingslenken din:<br>%2$s"
-
 #: includes/rest-api.php:367
 msgid "This shift has no assigned volunteers."
 msgstr "Ingen frivillige er tildelt denne vakten."
@@ -6392,3 +6376,38 @@ msgstr "E-posttekst (Godkjent)"
 #. translators: keep the placeholders {first}, {site} and {link} unchanged
 msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
 msgstr "Hei {first},\n\nRegistreringen din på {site} er godkjent. Du kan nå melde deg på vakter.\n\nHer er innloggingslenken din:\n{link}"
+
+msgid "Email after registering"
+msgstr "E-post etter registrering"
+
+msgid "Login link email"
+msgstr "E-post med innloggingslenke"
+
+msgid "Sent right after someone registers on the volunteer page. While new volunteers need approval, a sentence asking them to confirm their email address is added below."
+msgstr "Sendes rett etter at noen registrerer seg på frivilligsiden. Når nye frivillige må godkjennes, legges det til en setning som ber dem bekrefte e-postadressen sin."
+
+msgid "Sent when a volunteer asks for a new login link, and when you send someone a login link or invitation from the Volunteers page."
+msgstr "Sendes når en frivillig ber om en ny innloggingslenke, og når dere sender noen en innloggingslenke eller invitasjon fra siden Frivillige."
+
+msgid "Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Plassholdere: {first}, {last}, {site}, {link} (innloggingslenken; mangler den, legges den til på slutten)."
+
+msgid "Email Subject (Registration)"
+msgstr "E-postemne (Registrering)"
+
+msgid "Email Text (Registration)"
+msgstr "E-posttekst (Registrering)"
+
+msgid "Email Subject (Login link)"
+msgstr "E-postemne (Innloggingslenke)"
+
+msgid "Email Text (Login link)"
+msgstr "E-posttekst (Innloggingslenke)"
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nThank you for registering at {site}.\n\nHere is your login link:\n{link}"
+msgstr "Hei {first},\n\nTakk for at du registrerte deg hos {site}.\n\nHer er innloggingslenken din:\n{link}"
+
+#. translators: keep the placeholders in curly braces unchanged
+msgid "Hello {first},\n\nYour login link:\n{link}"
+msgstr "Hei {first},\n\nInnloggingslenken din:\n{link}"
