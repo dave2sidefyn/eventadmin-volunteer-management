@@ -6592,10 +6592,6 @@ msgid "Emails about the shifts you sign up for."
 msgstr "E-mails over de diensten waarvoor u zich aanmeldt."
 
 #, php-format
-msgid "Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s"
-msgstr "Beste %1$s,<br><br>Uw registratie op %2$s is goedgekeurd. U kunt zich nu aanmelden voor diensten.<br><br>Hier is uw inloglink:<br>%3$s"
-
-#, php-format
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nieuwe vrijwilliger wacht op goedkeuring: %s"
 
@@ -6664,3 +6660,28 @@ msgid "%d volunteer is waiting for your approval."
 msgid_plural "%d volunteers are waiting for your approval."
 msgstr[0] "%d vrijwilliger wacht op uw goedkeuring."
 msgstr[1] "%d vrijwilligers wachten op uw goedkeuring."
+
+msgid "Email when a volunteer is approved"
+msgstr "E-mail wanneer een vrijwilliger is goedgekeurd"
+
+msgid "This email is not sent at the moment."
+msgstr "Deze e-mail wordt op dit moment niet verstuurd."
+
+msgid "It is only used while new volunteers need approval. To switch that on, choose \"Anyone can register, but an organizer approves them first\" under General → Registration → \"New volunteers\"."
+msgstr "Hij wordt alleen gebruikt zolang nieuwe vrijwilligers goedkeuring nodig hebben. Kies om dat aan te zetten 'Iedereen kan zich registreren, maar een organisator keurt hen eerst goed' onder Algemeen → Registratie → 'Nieuwe vrijwilligers'."
+
+msgid "Open General settings"
+msgstr "Algemene instellingen openen"
+
+msgid "Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Wordt naar een vrijwilliger gestuurd wanneer u hem of haar goedkeurt op de pagina Volunteers. Plaatshouders: {first}, {last}, {site}, {link} (de inloglink; laat u die weg, dan wordt hij aan het eind toegevoegd)."
+
+msgid "Email Subject (Approved)"
+msgstr "E-mailonderwerp (Goedgekeurd)"
+
+msgid "Email Text (Approved)"
+msgstr "E-mailtekst (Goedgekeurd)"
+
+#. translators: keep the placeholders {first}, {site} and {link} unchanged
+msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr "Beste {first},\n\nUw registratie op {site} is goedgekeurd. U kunt zich nu aanmelden voor diensten.\n\nHier is uw inloglink:\n{link}"

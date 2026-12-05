@@ -6676,10 +6676,6 @@ msgid "Emails about the shifts you sign up for."
 msgstr "E-mails concernant les créneaux auxquels vous vous inscrivez."
 
 #, php-format
-msgid "Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s"
-msgstr "Bonjour %1$s,<br><br>Votre inscription sur %2$s a été validée. Vous pouvez maintenant vous inscrire à des créneaux.<br><br>Voici votre lien de connexion :<br>%3$s"
-
-#, php-format
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nouveau bénévole en attente de validation : %s"
 
@@ -6748,3 +6744,28 @@ msgid "%d volunteer is waiting for your approval."
 msgid_plural "%d volunteers are waiting for your approval."
 msgstr[0] "%d bénévole attend votre validation."
 msgstr[1] "%d bénévoles attendent votre validation."
+
+msgid "Email when a volunteer is approved"
+msgstr "E-mail quand un bénévole est validé"
+
+msgid "This email is not sent at the moment."
+msgstr "Cet e-mail n'est pas envoyé actuellement."
+
+msgid "It is only used while new volunteers need approval. To switch that on, choose \"Anyone can register, but an organizer approves them first\" under General → Registration → \"New volunteers\"."
+msgstr "Il n'est utilisé que lorsque les nouveaux bénévoles doivent être validés. Pour l'activer, choisissez « Tout le monde peut s'inscrire, mais un organisateur valide d'abord l'inscription » sous Général → Inscription → « Nouveaux bénévoles »."
+
+msgid "Open General settings"
+msgstr "Ouvrir les paramètres généraux"
+
+msgid "Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Envoyé à un bénévole quand vous le validez sur la page Bénévoles. Variables : {first}, {last}, {site}, {link} (son lien de connexion ; si vous l'omettez, il est ajouté à la fin)."
+
+msgid "Email Subject (Approved)"
+msgstr "Objet de l'e-mail (Validation)"
+
+msgid "Email Text (Approved)"
+msgstr "Texte de l'e-mail (Validation)"
+
+#. translators: keep the placeholders {first}, {site} and {link} unchanged
+msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr "Bonjour {first},\n\nVotre inscription sur {site} a été validée. Vous pouvez maintenant vous inscrire à des créneaux.\n\nVoici votre lien de connexion :\n{link}"

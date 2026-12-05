@@ -321,6 +321,20 @@ function eventadmin_send_approval_request(int $user_id): void
 }
 
 /**
+ * Default subject and text of the "you have been approved" email (Settings → Communication →
+ * Registration overrides them). Placeholders: {first}, {last}, {site}, {link}.
+ *
+ * @return array{subject: string, text: string}
+ */
+function eventadmin_approved_email_defaults(): array
+{
+    return [
+        'subject' => __('You can now sign up for shifts', 'eventadmin-volunteer-management'),
+        'text'    => __("Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}", 'eventadmin-volunteer-management'),
+    ];
+}
+
+/**
  * Approves a waiting volunteer and emails them a login link.
  */
 function eventadmin_approve_volunteer(int $user_id): bool
@@ -335,16 +349,23 @@ function eventadmin_approve_volunteer(int $user_id): bool
     if (eventadmin_user_can_receive_email($user_id)) {
         $page      = (string) get_user_meta($user_id, 'eventadmin_registered_from', true);
         $login_url = eventadmin_create_login_url($user_id, $page ?: home_url('/'));
+        $defaults  = eventadmin_approved_email_defaults();
+        $subject   = (string) get_option('eventadmin_email_subject_approved', '') ?: $defaults['subject'];
+        $text      = (string) get_option('eventadmin_email_text_approved', '') ?: $defaults['text'];
+        if (strpos($text, '{link}') === false) {
+            // Without the link the volunteer would have no way to log in.
+            $text .= "\n\n{link}";
+        }
+        $site = get_bloginfo('name');
         eventadmin_send_HTML_e_mail(
             $user->user_email,
-            esc_html__('You can now sign up for shifts', 'eventadmin-volunteer-management'),
-            sprintf(
-                /* translators: %1$s = first name, %2$s = site name, %3$s = login link */
-                wp_kses_post(__('Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s', 'eventadmin-volunteer-management')),
-                esc_html($user->first_name),
-                esc_html(get_bloginfo('name')),
-                eventadmin_login_link_html($login_url)
-            )
+            strtr($subject, ['{first}' => $user->first_name, '{last}' => $user->last_name, '{site}' => $site, '{link}' => '']),
+            wpautop(strtr($text, [
+                '{first}' => esc_html($user->first_name),
+                '{last}'  => esc_html($user->last_name),
+                '{site}'  => esc_html($site),
+                '{link}'  => eventadmin_login_link_html($login_url),
+            ]))
         );
     }
     return true;

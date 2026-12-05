@@ -4634,10 +4634,6 @@ msgid "Emails about the shifts you sign up for."
 msgstr ""
 
 #, php-format
-msgid "Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s"
-msgstr ""
-
-#, php-format
 msgid "New volunteer waiting for approval: %s"
 msgstr ""
 
@@ -4706,3 +4702,28 @@ msgid "%d volunteer is waiting for your approval."
 msgid_plural "%d volunteers are waiting for your approval."
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Email when a volunteer is approved"
+msgstr ""
+
+msgid "This email is not sent at the moment."
+msgstr ""
+
+msgid "It is only used while new volunteers need approval. To switch that on, choose \"Anyone can register, but an organizer approves them first\" under General → Registration → \"New volunteers\"."
+msgstr ""
+
+msgid "Open General settings"
+msgstr ""
+
+msgid "Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr ""
+
+msgid "Email Subject (Approved)"
+msgstr ""
+
+msgid "Email Text (Approved)"
+msgstr ""
+
+#. translators: keep the placeholders {first}, {site} and {link} unchanged
+msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr ""

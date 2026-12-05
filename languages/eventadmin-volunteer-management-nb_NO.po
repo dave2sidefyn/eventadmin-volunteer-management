@@ -6299,10 +6299,6 @@ msgid "Emails about the shifts you sign up for."
 msgstr "E-poster om vaktene du melder deg på."
 
 #, php-format
-msgid "Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s"
-msgstr "Hei %1$s,<br><br>Registreringen din på %2$s er godkjent. Du kan nå melde deg på vakter.<br><br>Her er innloggingslenken din:<br>%3$s"
-
-#, php-format
 msgid "New volunteer waiting for approval: %s"
 msgstr "Ny frivillig venter på godkjenning: %s"
 
@@ -6371,3 +6367,28 @@ msgid "%d volunteer is waiting for your approval."
 msgid_plural "%d volunteers are waiting for your approval."
 msgstr[0] "%d frivillig venter på godkjenning."
 msgstr[1] "%d frivillige venter på godkjenning."
+
+msgid "Email when a volunteer is approved"
+msgstr "E-post når en frivillig blir godkjent"
+
+msgid "This email is not sent at the moment."
+msgstr "Denne e-posten sendes ikke for øyeblikket."
+
+msgid "It is only used while new volunteers need approval. To switch that on, choose \"Anyone can register, but an organizer approves them first\" under General → Registration → \"New volunteers\"."
+msgstr "Den brukes bare når nye frivillige må godkjennes. For å slå det på, velg «Alle kan registrere seg, men en arrangør godkjenner dem først» under Generelt → Registrering → «Nye frivillige»."
+
+msgid "Open General settings"
+msgstr "Åpne generelle innstillinger"
+
+msgid "Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Sendes til en frivillig når dere godkjenner vedkommende på siden Frivillige. Plassholdere: {first}, {last}, {site}, {link} (innloggingslenken; hvis dere utelater den, legges den til på slutten)."
+
+msgid "Email Subject (Approved)"
+msgstr "E-postemne (Godkjent)"
+
+msgid "Email Text (Approved)"
+msgstr "E-posttekst (Godkjent)"
+
+#. translators: keep the placeholders {first}, {site} and {link} unchanged
+msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr "Hei {first},\n\nRegistreringen din på {site} er godkjent. Du kan nå melde deg på vakter.\n\nHer er innloggingslenken din:\n{link}"

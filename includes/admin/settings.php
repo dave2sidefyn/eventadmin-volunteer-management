@@ -116,6 +116,10 @@ function eventadmin_render_communication_subtabs(string $page): void
             'label'    => esc_html__('Reminders', 'eventadmin-volunteer-management'),
             'sections' => ['eventadmin_communication_reminders'],
         ],
+        'registration' => [
+            'label'    => esc_html__('Registration', 'eventadmin-volunteer-management'),
+            'sections' => ['eventadmin_communication_approval'],
+        ],
     ];
 
     $active = isset($_GET['subtab']) && array_key_exists(sanitize_key(wp_unslash($_GET['subtab'])), $groups)
@@ -443,6 +447,14 @@ function eventadmin_plugin_register_settings(): void
     ]);
 
     register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_text_reminder', [
+        'sanitize_callback' => 'wp_kses_post',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_subject_approved', [
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_communication', 'eventadmin_email_text_approved', [
         'sanitize_callback' => 'wp_kses_post',
     ]);
 
@@ -1196,6 +1208,42 @@ function eventadmin_plugin_register_settings(): void
         'eventadmin-settings-communication',
         'eventadmin_communication_reminders'
     );
+
+    add_settings_section(
+        'eventadmin_communication_approval',
+        esc_html__('Email when a volunteer is approved', 'eventadmin-volunteer-management'),
+        static function () {
+            if (eventadmin_registration_mode() !== 'approval') {
+                $url = admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-settings&tab=general');
+                echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__('This email is not sent at the moment.', 'eventadmin-volunteer-management') . '</strong> '
+                    . esc_html__('It is only used while new volunteers need approval. To switch that on, choose "Anyone can register, but an organizer approves them first" under General → Registration → "New volunteers".', 'eventadmin-volunteer-management')
+                    . ' <a href="' . esc_url($url) . '">' . esc_html__('Open General settings', 'eventadmin-volunteer-management') . '</a></p></div>';
+            }
+            echo '<p class="description">' . esc_html__('Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end).', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-communication'
+    );
+
+    add_settings_field(
+        'eventadmin_email_subject_approved',
+        esc_html__('Email Subject (Approved)', 'eventadmin-volunteer-management'),
+        static function () {
+            $val = get_option('eventadmin_email_subject_approved', '') ?: eventadmin_approved_email_defaults()['subject'];
+            echo '<input type="text" name="eventadmin_email_subject_approved" value="' . esc_attr($val) . '" class="regular-text">';
+        },
+        'eventadmin-settings-communication',
+        'eventadmin_communication_approval'
+    );
+
+    add_settings_field(
+        'eventadmin_email_text_approved',
+        esc_html__('Email Text (Approved)', 'eventadmin-volunteer-management'),
+        static function () {
+            eventadmin_render_email_text_field('eventadmin_email_text_approved', eventadmin_approved_email_defaults()['text']);
+        },
+        'eventadmin-settings-communication',
+        'eventadmin_communication_approval'
+    );
 }
 
 add_action('admin_init', 'eventadmin_plugin_register_settings');
@@ -1278,9 +1326,10 @@ function eventadmin_plugin_preview_field(): void
         'admin_assign'   => ['label' => esc_html__('Organizer: Sign up', 'eventadmin-volunteer-management'), 'subtabs' => ['confirmations']],
         'admin_unassign' => ['label' => esc_html__('Organizer: Sign out', 'eventadmin-volunteer-management'), 'subtabs' => ['confirmations']],
         'reminder'       => ['label' => esc_html__('Reminder', 'eventadmin-volunteer-management'), 'subtabs' => ['reminders']],
+        'approved'       => ['label' => esc_html__('Email when a volunteer is approved', 'eventadmin-volunteer-management'), 'subtabs' => ['registration']],
     ];
 
-    $active_subtab = isset($_GET['subtab']) && in_array(sanitize_key(wp_unslash($_GET['subtab'])), ['general', 'confirmations', 'reminders'], true)
+    $active_subtab = isset($_GET['subtab']) && in_array(sanitize_key(wp_unslash($_GET['subtab'])), ['general', 'confirmations', 'reminders', 'registration'], true)
         ? sanitize_key(wp_unslash($_GET['subtab']))
         : 'general';
 
@@ -1346,6 +1395,8 @@ function eventadmin_admin_enqueue_settings_scripts(): void
             $example_end_ts
         ),
         'days_label'  => '7',
+        'site_label'  => get_bloginfo('name'),
+        'link_label'  => eventadmin_login_link_html(home_url('/')),
     ]);
 }
 

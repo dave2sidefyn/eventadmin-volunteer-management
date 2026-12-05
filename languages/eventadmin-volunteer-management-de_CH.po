@@ -6653,10 +6653,6 @@ msgid "Emails about the shifts you sign up for."
 msgstr "E-Mails zu den Schichten, für die du dich anmeldest."
 
 #, php-format
-msgid "Hello %1$s,<br><br>Your registration at %2$s has been approved. You can now sign up for shifts.<br><br>Here is your login link:<br>%3$s"
-msgstr "Hallo %1$s<br><br>Deine Registrierung bei %2$s wurde freigegeben. Du kannst dich jetzt für Schichten anmelden.<br><br>Hier ist dein Anmeldelink:<br>%3$s"
-
-#, php-format
 msgid "New volunteer waiting for approval: %s"
 msgstr "Neuer Volunteer wartet auf Freigabe: %s"
 
@@ -6725,3 +6721,28 @@ msgid "%d volunteer is waiting for your approval."
 msgid_plural "%d volunteers are waiting for your approval."
 msgstr[0] "%d Volunteer wartet auf deine Freigabe."
 msgstr[1] "%d Volunteers warten auf deine Freigabe."
+
+msgid "Email when a volunteer is approved"
+msgstr "E-Mail, wenn ein Volunteer freigegeben wird"
+
+msgid "This email is not sent at the moment."
+msgstr "Diese E-Mail wird im Moment nicht gesendet."
+
+msgid "It is only used while new volunteers need approval. To switch that on, choose \"Anyone can register, but an organizer approves them first\" under General → Registration → \"New volunteers\"."
+msgstr "Sie wird nur genutzt, solange neue Volunteers eine Freigabe brauchen. Um das einzuschalten, wähle unter Allgemein → Registrierung → „Neue Volunteers“ die Option „Jede Person kann sich registrieren, wird aber zuerst von den Organisatoren freigegeben“."
+
+msgid "Open General settings"
+msgstr "Allgemeine Einstellungen öffnen"
+
+msgid "Sent to a volunteer when you approve them on the Volunteers page. Placeholders: {first}, {last}, {site}, {link} (their login link; if you leave it out, it is added at the end)."
+msgstr "Geht an einen Volunteer, wenn du ihn auf der Seite Volunteers freigibst. Platzhalter: {first}, {last}, {site}, {link} (sein Anmeldelink; lässt du ihn weg, wird er am Ende angefügt)."
+
+msgid "Email Subject (Approved)"
+msgstr "E-Mail-Betreff (Freigabe)"
+
+msgid "Email Text (Approved)"
+msgstr "E-Mail-Text (Freigabe)"
+
+#. translators: keep the placeholders {first}, {site} and {link} unchanged
+msgid "Hello {first},\n\nYour registration at {site} has been approved. You can now sign up for shifts.\n\nHere is your login link:\n{link}"
+msgstr "Hallo {first}\n\nDeine Registrierung bei {site} wurde freigegeben. Du kannst dich jetzt für Schichten anmelden.\n\nHier ist dein Anmeldelink:\n{link}"
