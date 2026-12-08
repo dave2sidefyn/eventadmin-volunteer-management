@@ -6672,6 +6672,10 @@ msgstr "Freigabe-Anfragen senden an"
 msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
 msgstr "Einstellungen → Allgemein → Registrierung → „Neue Volunteers“ legt fest, wer mitmachen kann: jede Person sofort (Standard); jede Person, aber erst nach Freigabe durch die Organisatoren; oder nur Volunteers, die du selbst anlegst. Mit Freigabe bestätigen neue Volunteers zuerst ihre E-Mail-Adresse, dann bekommst du eine E-Mail und gibst sie auf der Seite Volunteers frei (Badge „Wartet auf Freigabe“, Button „Freigeben“); danach erhalten sie einen Anmeldelink. Bis dahin sehen sie keine Schichten und bekommen keine Gruppen-E-Mails."
 
+#: includes/admin/documentation.php:297
+msgid "If you remove someone's Volunteer role, what happens when they log in on the volunteer page again also follows this setting: with \"anyone right away\" they are a volunteer again at once; with approval they appear under \"Awaiting approval\" again and see no shifts until you approve them; with \"only volunteers you add\" they see no shifts until you give them the role back."
+msgstr "Wenn du einer Person die Volunteer-Rolle entziehst, richtet sich auch nach dieser Einstellung, was passiert, wenn sie sich wieder auf der Volunteer-Seite anmeldet: Bei „jede Person sofort“ ist sie sofort wieder Volunteer; mit Freigabe erscheint sie wieder unter „Wartet auf Freigabe“ und sieht keine Schichten, bis du sie freigibst; bei „nur Volunteers, die du selbst anlegst“ sieht sie keine Schichten, bis du ihr die Rolle wieder gibst."
+
 msgid "Show all volunteers"
 msgstr "Alle Volunteers anzeigen"
 

@@ -475,9 +475,12 @@ function eventadmin_volunteer_access_notice(): string
 
 /**
  * Whether the current user may see and sign up for shifts. Never while waiting for approval.
- * Otherwise always while self-registration is on (unchanged behaviour: any logged-in
- * account); when it is off, only volunteers (role eventadmin_volunteer) and people who
- * manage shifts or volunteers.
+ * Otherwise any logged-in account while registration is open (unchanged behaviour); while
+ * approval is required or registration is closed, only volunteers (role
+ * eventadmin_volunteer) and people who manage shifts or volunteers. (Before 3.15.1, approval
+ * mode let any logged-in account without the role book on a page with [eventadmin_cockpit]
+ * or [eventadmin_shiftselector] — e.g. someone whose volunteer role an organizer had removed.
+ * They now have to go through the volunteer page again, which marks them as awaiting approval.)
  */
 function eventadmin_current_user_may_volunteer(): bool
 {
@@ -488,7 +491,7 @@ function eventadmin_current_user_may_volunteer(): bool
     if (eventadmin_volunteer_is_pending(get_current_user_id())) {
         return false;
     }
-    if (eventadmin_self_registration_enabled()) {
+    if (eventadmin_registration_mode() === 'open') {
         return true;
     }
     $user = wp_get_current_user();

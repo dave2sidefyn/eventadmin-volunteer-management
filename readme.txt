@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.15.0
+Stable tag: 3.15.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -129,6 +129,10 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 9. Registration page — one-click sign-in via Google, Facebook, or X through the free Nextend Social Login plugin, or a password-free magic email link for everyone else
 
 == Changelog ==
+
+= Version 3.15.1 =
+* Fix: With "anyone, but only after an organizer approves them", a logged-in account without the Volunteer role (for example someone whose role you removed) could still sign up for shifts on a page with [eventadmin_cockpit] or [eventadmin_shiftselector]. Only volunteers and shift/volunteer managers can now do that; anyone else goes back through the volunteer page and waits for your approval
+* Documentation: explains what happens when someone whose Volunteer role you removed logs in again, for each "New volunteers" setting
 
 = Version 3.15.0 =
 * New: "Notifications" tab on the volunteer page ([eventadmin_notifications]): volunteers choose which emails they get – confirmations for shifts they sign up for or cancel themselves, shift reminders, announcements and department updates – in one place. All stay on by default; emails sent when a manager adds or removes them still go out
@@ -296,6 +300,9 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 3.15.1 =
+Fix for sites that approve new volunteers: accounts without the Volunteer role can no longer sign up for shifts. No breaking changes.
 
 = 3.15.0 =
 New "Notifications" tab for volunteers, optional approval of new volunteers, and reminders at 9:00 instead of midnight (adjustable). No breaking changes.

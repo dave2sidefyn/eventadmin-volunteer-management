@@ -6319,6 +6319,10 @@ msgstr "Send godkjenningsforespørsler til"
 msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
 msgstr "Innstillinger → Generelt → Registrering → «Nye frivillige» bestemmer hvem som kan bli med: alle med en gang (standard); alle, men først etter at en arrangør har godkjent dem; eller bare frivillige dere legger til selv. Med godkjenning bekrefter nye frivillige først e-postadressen sin, så får dere en e-post og godkjenner dem på siden Frivillige (merket «Venter på godkjenning», knappen «Godkjenn»); deretter får de en innloggingslenke. Til da ser de ingen vakter og får ingen gruppe-e-poster."
 
+#: includes/admin/documentation.php:297
+msgid "If you remove someone's Volunteer role, what happens when they log in on the volunteer page again also follows this setting: with \"anyone right away\" they are a volunteer again at once; with approval they appear under \"Awaiting approval\" again and see no shifts until you approve them; with \"only volunteers you add\" they see no shifts until you give them the role back."
+msgstr "Hvis dere fjerner frivillig-rollen fra noen, avhenger det også av denne innstillingen hva som skjer når de logger inn på frivilligsiden igjen: med «alle med en gang» er de frivillige igjen med en gang; med godkjenning havner de igjen under «Venter på godkjenning» og ser ingen vakter før dere godkjenner dem; med «bare frivillige dere legger til» ser de ingen vakter før dere gir dem rollen tilbake."
+
 msgid "Show all volunteers"
 msgstr "Vis alle frivillige"
 
