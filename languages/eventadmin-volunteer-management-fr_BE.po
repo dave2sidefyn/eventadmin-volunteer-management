@@ -6696,6 +6696,10 @@ msgstr "Envoyer les demandes de validation à"
 msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
 msgstr "Paramètres → Général → Inscription → « Nouveaux bénévoles » définit qui peut participer : tout le monde immédiatement (par défaut) ; tout le monde, mais seulement après validation par un organisateur ; ou uniquement les bénévoles que vous ajoutez vous-même. Avec validation, les nouveaux bénévoles confirment d'abord leur adresse e-mail, puis vous recevez un e-mail et les validez sur la page Bénévoles (badge « En attente de validation », bouton « Valider ») ; ils reçoivent ensuite un lien de connexion. D'ici là, ils ne voient aucun créneau et ne reçoivent aucun e-mail groupé."
 
+#: includes/admin/documentation.php:297
+msgid "If you remove someone's Volunteer role, what happens when they log in on the volunteer page again also follows this setting: with \"anyone right away\" they are a volunteer again at once; with approval they appear under \"Awaiting approval\" again and see no shifts until you approve them; with \"only volunteers you add\" they see no shifts until you give them the role back."
+msgstr "Si vous retirez le rôle Bénévole à quelqu'un, ce qui se passe lorsqu'il se reconnecte sur la page des bénévoles dépend aussi de ce réglage : avec « tout le monde immédiatement », il redevient bénévole aussitôt ; avec validation, il réapparaît sous « En attente de validation » et ne voit aucun créneau tant que vous ne l'avez pas validé ; avec « uniquement les bénévoles que vous ajoutez », il ne voit aucun créneau tant que vous ne lui avez pas rendu le rôle."
+
 msgid "Show all volunteers"
 msgstr "Afficher tous les bénévoles"
 

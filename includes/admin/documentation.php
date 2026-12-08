@@ -294,6 +294,7 @@ function eventadmin_plugin_documentation_page()
         </ul>
         <p><?php echo esc_html__('Both create the same volunteer account underneath. Someone who registers via Google still receives the same assignment and reminder emails, shows up once on the Volunteers page, and is badged "Social" there (see Volunteer List & Badges below) so you can see at a glance how each volunteer signed up.', 'eventadmin-volunteer-management'); ?></p>
         <p><?php echo esc_html__('Settings → General → Registration → "New volunteers" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page ("Awaiting approval" badge, "Approve" button); they then receive a login link. Until then they see no shifts and get no group emails.', 'eventadmin-volunteer-management'); ?></p>
+        <p><?php echo esc_html__('If you remove someone\'s Volunteer role, what happens when they log in on the volunteer page again also follows this setting: with "anyone right away" they are a volunteer again at once; with approval they appear under "Awaiting approval" again and see no shifts until you approve them; with "only volunteers you add" they see no shifts until you give them the role back.', 'eventadmin-volunteer-management'); ?></p>
         <?php
         eventadmin_doc_screenshot(
             'volunteer-available-shifts.webp',

@@ -4658,6 +4658,10 @@ msgstr ""
 msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
 msgstr ""
 
+#: includes/admin/documentation.php:297
+msgid "If you remove someone's Volunteer role, what happens when they log in on the volunteer page again also follows this setting: with \"anyone right away\" they are a volunteer again at once; with approval they appear under \"Awaiting approval\" again and see no shifts until you approve them; with \"only volunteers you add\" they see no shifts until you give them the role back."
+msgstr ""
+
 msgid "Show all volunteers"
 msgstr ""
 

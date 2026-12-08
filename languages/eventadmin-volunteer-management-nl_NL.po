@@ -6614,6 +6614,10 @@ msgstr "Goedkeuringsverzoeken sturen naar"
 msgid "Settings → General → Registration → \"New volunteers\" decides who can join: anyone right away (default); anyone, but only after an organizer approves them; or only volunteers you add yourself. With approval, new volunteers first confirm their email address, then you get an email and approve them on the Volunteers page (\"Awaiting approval\" badge, \"Approve\" button); they then receive a login link. Until then they see no shifts and get no group emails."
 msgstr "Instellingen → Algemeen → Registratie → 'Nieuwe vrijwilligers' bepaalt wie mee kan doen: iedereen meteen (standaard); iedereen, maar pas na goedkeuring door een organisator; of alleen vrijwilligers die je zelf toevoegt. Met goedkeuring bevestigen nieuwe vrijwilligers eerst hun e-mailadres, daarna krijg je een e-mail en keur je hen goed op de pagina Volunteers (label 'Wacht op goedkeuring', knop 'Goedkeuren'); daarna ontvangen ze een inloglink. Tot dan zien ze geen diensten en krijgen ze geen groepsmails."
 
+#: includes/admin/documentation.php:297
+msgid "If you remove someone's Volunteer role, what happens when they log in on the volunteer page again also follows this setting: with \"anyone right away\" they are a volunteer again at once; with approval they appear under \"Awaiting approval\" again and see no shifts until you approve them; with \"only volunteers you add\" they see no shifts until you give them the role back."
+msgstr "Als je iemands vrijwilligersrol verwijdert, hangt ook van deze instelling af wat er gebeurt wanneer die persoon weer inlogt op de vrijwilligerspagina: met 'iedereen meteen' is die meteen weer vrijwilliger; met goedkeuring verschijnt die weer onder 'Wacht op goedkeuring' en ziet geen diensten tot je hem of haar goedkeurt; met 'alleen vrijwilligers die je zelf toevoegt' ziet die geen diensten tot je de rol teruggeeft."
+
 msgid "Show all volunteers"
 msgstr "Alle vrijwilligers tonen"
 
