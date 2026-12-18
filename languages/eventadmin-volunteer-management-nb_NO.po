@@ -6286,8 +6286,8 @@ msgstr "E-poster om vaktene du melder deg på."
 msgid "New volunteer waiting for approval: %s"
 msgstr "Ny frivillig venter på godkjenning: %s"
 
-msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
-msgstr "Nytt: frivillige velger e-postene sine i en egen fane «Varsler», påminnelser sendes på et tidspunkt dere velger (Innstillinger → Kommunikasjon → Påminnelser), og nye frivillige kan måtte godkjennes først (Innstillinger → Generelt → Registrering)."
+msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
+msgstr "Nytt: påminn alle frivillige som ikke har brukt innloggingslenken sin ennå med ett klikk (siden Frivillige), eller én og én fra raden deres. Innloggingslenker dere sender, er nå gyldige i 7 dager."
 
 msgid "News from the organizers"
 msgstr "Nytt fra arrangørene"
@@ -6415,3 +6415,65 @@ msgstr "Hei {first},\n\nTakk for at du registrerte deg hos {site}.\n\nHer er inn
 #. translators: keep the placeholders in curly braces unchanged
 msgid "Hello {first},\n\nYour login link:\n{link}"
 msgstr "Hei {first},\n\nInnloggingslenken din:\n{link}"
+
+msgid "%d volunteer has not used their login link yet."
+msgid_plural "%d volunteers have not used their login link yet."
+msgstr[0] "%d frivillig har ikke brukt innloggingslenken sin ennå."
+msgstr[1] "%d frivillige har ikke brukt innloggingslenken sin ennå."
+
+msgid "Each selected volunteer gets the login link email again, with a new personal link that is valid for %d day. Links sent to them before stop working."
+msgid_plural "Each selected volunteer gets the login link email again, with a new personal link that is valid for %d days. Links sent to them before stop working."
+msgstr[0] "Hver valgte frivillig får e-posten med innloggingslenken på nytt, med en ny personlig lenke som er gyldig i %d dag. Lenker som er sendt tidligere, slutter å virke."
+msgstr[1] "Hver valgte frivillig får e-posten med innloggingslenken på nytt, med en ny personlig lenke som er gyldig i %d dager. Lenker som er sendt tidligere, slutter å virke."
+
+msgid "Resend login links…"
+msgstr "Send innloggingslenker på nytt…"
+
+msgid "Resend login links"
+msgstr "Send innloggingslenker på nytt"
+
+msgid "Select all"
+msgstr "Velg alle"
+
+msgid "Send login links"
+msgstr "Send innloggingslenker"
+
+msgid "Resend login link"
+msgstr "Send innloggingslenke på nytt"
+
+msgid "Sending… %1$d of %2$d"
+msgstr "Sender… %1$d av %2$d"
+
+msgid "Login link emails handed to your mail server: %d"
+msgstr "E-poster med innloggingslenke levert til e-postserveren: %d"
+
+msgid "Skipped (already confirmed, or no longer a volunteer or no email address): %d"
+msgstr "Hoppet over (allerede bekreftet, ikke lenger frivillig eller ingen e-postadresse): %d"
+
+msgid "Could not be sent: %d. Please check your email settings."
+msgstr "Kunne ikke sendes: %d. Sjekk e-postinnstillingene."
+
+msgid "This does not confirm that the emails reached the inboxes. The \"Unverified\" badge disappears once a volunteer uses their link."
+msgstr "Dette bekrefter ikke at e-postene har kommet fram til innboksene. Merket «Ubekreftet» forsvinner så snart en frivillig bruker lenken sin."
+
+msgid "Select at least one volunteer."
+msgstr "Velg minst én frivillig."
+
+msgid "Login link sent"
+msgstr "Innloggingslenke sendt"
+
+msgid "Already confirmed, nothing sent"
+msgstr "Allerede bekreftet, ingenting sendt"
+
+msgid "Has not used their login link yet. Added by an organizer, so the account is never auto-deleted. The badge disappears as soon as the link is clicked. You can send a new link from the Volunteers page."
+msgstr "Har ikke brukt innloggingslenken sin ennå. Lagt til av en arrangør, så kontoen slettes aldri automatisk. Merket forsvinner så snart lenken klikkes. Dere kan sende en ny lenke fra siden Frivillige."
+
+msgid "Volunteers you added yourself keep the badge until they use their link and are never auto-deleted. To remind them, use \"Resend login links…\" above the volunteer list or the link button in their row: each gets a new link by email."
+msgstr "Frivillige dere har lagt til selv, beholder merket til de bruker lenken sin, og slettes aldri automatisk. For å minne dem på det, bruk «Send innloggingslenker på nytt…» over listen eller lenkeknappen i raden deres: hver får en ny lenke på e-post."
+
+msgid "Links you send as an organizer (when creating a volunteer, \"Send login link\", approval, \"Resend login links…\") stay valid for 7 days, because invitations are often opened days later. Each new link replaces the previous one."
+msgstr "Lenker dere sender som arrangør (når en frivillig opprettes, «Send innloggingslenke», godkjenning, «Send innloggingslenker på nytt…»), er gyldige i 7 dager, fordi invitasjoner ofte åpnes flere dager senere. Hver nye lenke erstatter den forrige."
+
+msgctxt "login link"
+msgid "Sent"
+msgstr "Sendt"

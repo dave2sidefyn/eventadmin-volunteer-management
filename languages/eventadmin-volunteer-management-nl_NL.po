@@ -6581,8 +6581,8 @@ msgstr "E-mails over de diensten waarvoor je je aanmeldt."
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nieuwe vrijwilliger wacht op goedkeuring: %s"
 
-msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
-msgstr "Nieuw: vrijwilligers kiezen hun e-mails op een eigen tabblad 'Meldingen', herinneringen gaan uit op een tijdstip naar keuze (Instellingen → Communicatie → Herinneringen), en nieuwe vrijwilligers kunnen eerst je goedkeuring nodig hebben (Instellingen → Algemeen → Registratie)."
+msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
+msgstr "Nieuw: herinner met één klik alle vrijwilligers die hun inloglink nog niet hebben gebruikt (pagina Volunteers), of één voor één vanuit hun rij. Inloglinks die je verstuurt, blijven nu 7 dagen geldig."
 
 msgid "News from the organizers"
 msgstr "Nieuws van de organisatoren"
@@ -6710,3 +6710,65 @@ msgstr "Hallo {first},\n\nBedankt voor je registratie bij {site}.\n\nHier is je 
 #. translators: keep the placeholders in curly braces unchanged
 msgid "Hello {first},\n\nYour login link:\n{link}"
 msgstr "Hallo {first},\n\nJe inloglink:\n{link}"
+
+msgid "%d volunteer has not used their login link yet."
+msgid_plural "%d volunteers have not used their login link yet."
+msgstr[0] "%d vrijwilliger heeft de inloglink nog niet gebruikt."
+msgstr[1] "%d vrijwilligers hebben de inloglink nog niet gebruikt."
+
+msgid "Each selected volunteer gets the login link email again, with a new personal link that is valid for %d day. Links sent to them before stop working."
+msgid_plural "Each selected volunteer gets the login link email again, with a new personal link that is valid for %d days. Links sent to them before stop working."
+msgstr[0] "Elke geselecteerde vrijwilliger krijgt de e-mail met de inloglink opnieuw, met een nieuwe persoonlijke link die %d dag geldig is. Eerder verstuurde links werken dan niet meer."
+msgstr[1] "Elke geselecteerde vrijwilliger krijgt de e-mail met de inloglink opnieuw, met een nieuwe persoonlijke link die %d dagen geldig is. Eerder verstuurde links werken dan niet meer."
+
+msgid "Resend login links…"
+msgstr "Inloglinks opnieuw versturen…"
+
+msgid "Resend login links"
+msgstr "Inloglinks opnieuw versturen"
+
+msgid "Select all"
+msgstr "Alles selecteren"
+
+msgid "Send login links"
+msgstr "Inloglinks versturen"
+
+msgid "Resend login link"
+msgstr "Inloglink opnieuw versturen"
+
+msgid "Sending… %1$d of %2$d"
+msgstr "Bezig met versturen… %1$d van %2$d"
+
+msgid "Login link emails handed to your mail server: %d"
+msgstr "E-mails met inloglink overgedragen aan je mailserver: %d"
+
+msgid "Skipped (already confirmed, or no longer a volunteer or no email address): %d"
+msgstr "Overgeslagen (inmiddels bevestigd, geen vrijwilliger meer of geen e-mailadres): %d"
+
+msgid "Could not be sent: %d. Please check your email settings."
+msgstr "Konden niet worden verstuurd: %d. Controleer je e-mailinstellingen."
+
+msgid "This does not confirm that the emails reached the inboxes. The \"Unverified\" badge disappears once a volunteer uses their link."
+msgstr "Dit bevestigt niet dat de e-mails in de inboxen zijn aangekomen. Het label 'Niet geverifieerd' verdwijnt zodra een vrijwilliger de link gebruikt."
+
+msgid "Select at least one volunteer."
+msgstr "Selecteer minstens één vrijwilliger."
+
+msgid "Login link sent"
+msgstr "Inloglink verstuurd"
+
+msgid "Already confirmed, nothing sent"
+msgstr "Al bevestigd, niets verstuurd"
+
+msgid "Has not used their login link yet. Added by an organizer, so the account is never auto-deleted. The badge disappears as soon as the link is clicked. You can send a new link from the Volunteers page."
+msgstr "Heeft de inloglink nog niet gebruikt. Toegevoegd door een organisator, dus het account wordt nooit automatisch verwijderd. Het label verdwijnt zodra op de link is geklikt. Je kunt een nieuwe link versturen vanaf de pagina Volunteers."
+
+msgid "Volunteers you added yourself keep the badge until they use their link and are never auto-deleted. To remind them, use \"Resend login links…\" above the volunteer list or the link button in their row: each gets a new link by email."
+msgstr "Vrijwilligers die je zelf hebt toegevoegd, houden het label tot ze hun link gebruiken en worden nooit automatisch verwijderd. Gebruik 'Inloglinks opnieuw versturen…' boven de lijst of de linkknop in hun rij om ze te herinneren: iedereen krijgt een nieuwe link per e-mail."
+
+msgid "Links you send as an organizer (when creating a volunteer, \"Send login link\", approval, \"Resend login links…\") stay valid for 7 days, because invitations are often opened days later. Each new link replaces the previous one."
+msgstr "Links die je als organisator verstuurt (bij het aanmaken van een vrijwilliger, 'Inloglink versturen', goedkeuring, 'Inloglinks opnieuw versturen…'), blijven 7 dagen geldig, omdat uitnodigingen vaak pas dagen later worden geopend. Elke nieuwe link vervangt de vorige."
+
+msgctxt "login link"
+msgid "Sent"
+msgstr "Verstuurd"

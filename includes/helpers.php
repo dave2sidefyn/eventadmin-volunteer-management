@@ -432,6 +432,46 @@ function eventadmin_user_is_unverified(int $user_id): bool
         && !get_user_meta($user_id, 'eventadmin_verified', true);
 }
 
+/**
+ * Volunteers who have been sent a login link but never used it (the "Unverified" badge) and
+ * who can receive email — the recipients of "Resend login links" on the Volunteers page.
+ * Offline volunteers and accounts without a usable address are left out.
+ *
+ * @return WP_User[] Sorted by display name.
+ */
+function eventadmin_get_unverified_volunteers(): array
+{
+    $users = get_users([
+        'role'       => 'eventadmin_volunteer',
+        'orderby'    => 'display_name',
+        'meta_query' => [
+            'relation' => 'AND',
+            ['key' => 'magic_login_token', 'compare' => 'EXISTS'],
+            ['key' => 'eventadmin_verified', 'compare' => 'NOT EXISTS'],
+            ['key' => 'eventadmin_offline_volunteer', 'compare' => 'NOT EXISTS'],
+        ],
+    ]);
+
+    return array_values(array_filter(
+        $users,
+        static fn(WP_User $user) => eventadmin_user_is_unverified($user->ID) && eventadmin_user_can_receive_email($user->ID)
+    ));
+}
+
+/**
+ * Tooltip for the "Unverified" badge. Accounts an organizer added are never auto-deleted,
+ * so they get a text without the auto-delete warning.
+ *
+ * @param bool $is_manual Whether the volunteer was added by an organizer.
+ * @return string Escaped for an HTML attribute.
+ */
+function eventadmin_unverified_badge_tip(bool $is_manual): string
+{
+    return $is_manual
+        ? esc_attr__('Has not used their login link yet. Added by an organizer, so the account is never auto-deleted. The badge disappears as soon as the link is clicked. You can send a new link from the Volunteers page.', 'eventadmin-volunteer-management')
+        : esc_attr__('Registered via the public form but has not yet clicked the magic login link. The account is auto-deleted once the link expires (~24 h). The badge disappears as soon as the link is clicked.', 'eventadmin-volunteer-management');
+}
+
 // Any successful login (password, social login, ...) also counts as verified.
 add_action('wp_login', static function (string $user_login, WP_User $user): void {
     eventadmin_mark_user_verified($user->ID);

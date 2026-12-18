@@ -403,7 +403,7 @@ function eventadmin_approve_volunteer(int $user_id): bool
 
     if (eventadmin_user_can_receive_email($user_id)) {
         $page      = (string) get_user_meta($user_id, 'eventadmin_registered_from', true);
-        $login_url = eventadmin_create_login_url($user_id, $page ?: home_url('/'));
+        $login_url = eventadmin_create_login_url($user_id, $page ?: home_url('/'), EVENTADMIN_INVITE_LINK_LIFETIME);
         $mail      = eventadmin_build_volunteer_email('approved', eventadmin_approved_email_defaults(), $user, $login_url);
         eventadmin_send_HTML_e_mail($user->user_email, $mail['subject'], $mail['body']);
     }
@@ -906,15 +906,18 @@ function eventadmin_handle_registration(): void
  *
  * @param WP_Error|int $user_id
  * @param string $referer_url Optional. The URL to redirect to after login.
+ * @param int    $lifetime    Seconds the link stays valid: a day for links the volunteer asked
+ *                            for themselves, EVENTADMIN_INVITE_LINK_LIFETIME for links an
+ *                            organizer sends (invitations are often opened days later).
  * @return string
  * @throws \Random\RandomException
  */
-function eventadmin_create_login_url(WP_Error|int $user_id, string $referer_url): string
+function eventadmin_create_login_url(WP_Error|int $user_id, string $referer_url, int $lifetime = DAY_IN_SECONDS): string
 {
-    // Generate magic login token
+    // Generate magic login token (replaces any earlier one, so only the newest link works)
     $token = bin2hex(random_bytes(16));
     update_user_meta($user_id, 'magic_login_token', $token);
-    update_user_meta($user_id, 'magic_login_expire', time() + DAY_IN_SECONDS);
+    update_user_meta($user_id, 'magic_login_expire', time() + max(HOUR_IN_SECONDS, $lifetime));
 
     // No WordPress nonce here: a nonce is bound to the session of whoever triggered the
     // email (a logged-out visitor, or an admin), so it failed as soon as the recipient's
@@ -948,9 +951,10 @@ function eventadmin_login_link_html(string $login_url): string
  * @param int    $user_id
  * @param string $redirect_to Where the link lands after logging in; defaults to the page
  *                            carrying the plugin's shortcode (or the home page if none).
+ * @param int    $lifetime    Seconds the link stays valid (see eventadmin_create_login_url()).
  * @return bool Whether the email was handed to wp_mail() successfully.
  */
-function eventadmin_send_login_link(int $user_id, string $redirect_to = ''): bool
+function eventadmin_send_login_link(int $user_id, string $redirect_to = '', int $lifetime = DAY_IN_SECONDS): bool
 {
     $user = get_userdata($user_id);
     if (!$user || !eventadmin_user_can_receive_email($user_id)) {
@@ -962,7 +966,7 @@ function eventadmin_send_login_link(int $user_id, string $redirect_to = ''): boo
         $redirect_to = $page_id ? (string) get_permalink($page_id) : home_url('/');
     }
 
-    $login_url = eventadmin_create_login_url($user_id, $redirect_to);
+    $login_url = eventadmin_create_login_url($user_id, $redirect_to, $lifetime);
 
     $mail = eventadmin_build_volunteer_email('login', eventadmin_login_email_defaults(), $user, $login_url);
     return eventadmin_send_HTML_e_mail($user->user_email, $mail['subject'], $mail['body'] . eventadmin_password_tip_html($user_id));

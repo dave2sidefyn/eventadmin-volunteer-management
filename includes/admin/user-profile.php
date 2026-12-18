@@ -155,7 +155,7 @@ function eventadmin_render_volunteer_badges(WP_User $user): string
         $badges[] = '<span class="eventadmin-badge" tabindex="0" data-tooltip="' . $tip . '" aria-label="' . $tip . '" style="background:#777;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:normal;">' . esc_html__('Offline', 'eventadmin-volunteer-management') . '</span>';
     }
     if ($is_unverified) {
-        $tip = esc_attr__('Registered via the public form but has not yet clicked the magic login link. The account is auto-deleted once the link expires (~24 h). The badge disappears as soon as the link is clicked.', 'eventadmin-volunteer-management');
+        $tip = eventadmin_unverified_badge_tip($is_manual);
         $badges[] = '<span class="eventadmin-badge" tabindex="0" data-tooltip="' . $tip . '" aria-label="' . $tip . '" style="background:#dba617;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:normal;">' . esc_html__('Unverified', 'eventadmin-volunteer-management') . '</span>';
     }
     if ($is_social) {
@@ -521,7 +521,7 @@ function eventadmin_ajax_send_login_link(): void
         wp_send_json_error(['message' => esc_html__('This volunteer has no email address.', 'eventadmin-volunteer-management')]);
     }
 
-    if (!eventadmin_send_login_link($user_id)) {
+    if (!eventadmin_send_login_link($user_id, '', EVENTADMIN_INVITE_LINK_LIFETIME)) {
         wp_send_json_error(['message' => esc_html__('The email could not be sent. Please check your email settings.', 'eventadmin-volunteer-management')]);
     }
 

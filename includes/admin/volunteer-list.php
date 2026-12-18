@@ -122,6 +122,15 @@ function eventadmin_volunteer_list_page(): void
         $volunteers = array_filter($volunteers, fn($u) => eventadmin_volunteer_is_pending($u->ID));
     }
 
+    // Volunteers who never used their login link ("Unverified"), for the notice, the
+    // "Show only these" filter and "Resend login links". Only narrows the list, no nonce.
+    $unverified         = eventadmin_get_unverified_volunteers();
+    $unverified_ids     = array_map(static fn(WP_User $u) => (int) $u->ID, $unverified);
+    $only_unverified    = isset($_GET['unverified']) && $_GET['unverified'] === '1';
+    if ($only_unverified) {
+        $volunteers = array_filter($volunteers, fn($u) => in_array((int) $u->ID, $unverified_ids, true));
+    }
+
     $blocked_log = get_option('eventadmin_blocked_log', []);
     $cleanup_log = get_option('eventadmin_cleanup_log', []);
 
@@ -406,6 +415,57 @@ function eventadmin_volunteer_list_page(): void
         echo '</p></div>';
     }
 
+    // "Unverified" volunteers: they were sent a login link but never used it. A manager can
+    // send everyone (or a chosen few) a fresh link in one go — see
+    // eventadmin_resend_login_links_handler() and the batch loop in volunteer-list.js.
+    if ($unverified || $only_unverified) {
+        $base = admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-volunteers');
+        echo '<div class="notice notice-info inline eventadmin-unverified-notice" style="margin:12px 0;"><p>';
+        echo esc_html(sprintf(
+            /* translators: %d: number of volunteers who have not used their login link yet */
+            _n('%d volunteer has not used their login link yet.', '%d volunteers have not used their login link yet.', count($unverified), 'eventadmin-volunteer-management'),
+            count($unverified)
+        )) . ' ';
+        echo $only_unverified
+            ? '<a href="' . esc_url($base) . '">' . esc_html__('Show all volunteers', 'eventadmin-volunteer-management') . '</a>'
+            : '<a href="' . esc_url(add_query_arg('unverified', '1', $base)) . '">' . esc_html__('Show only these', 'eventadmin-volunteer-management') . '</a>';
+        if ($unverified) {
+            echo ' <button type="button" class="button button-small eventadmin-modal-open" data-target="#eventadmin-resend-links-modal" style="margin-left:8px;vertical-align:baseline;">'
+                . esc_html__('Resend login links…', 'eventadmin-volunteer-management') . '</button>';
+        }
+        echo '</p></div>';
+    }
+
+    if ($unverified) {
+        eventadmin_render_modal_open('eventadmin-resend-links-modal', 560);
+        eventadmin_render_modal_close_button();
+        echo '<h2 style="margin-top:0;">' . esc_html__('Resend login links', 'eventadmin-volunteer-management') . '</h2>';
+        echo '<p>' . esc_html(sprintf(
+            /* translators: %d: number of days a login link sent by an organizer stays valid */
+            _n(
+                'Each selected volunteer gets the login link email again, with a new personal link that is valid for %d day. Links sent to them before stop working.',
+                'Each selected volunteer gets the login link email again, with a new personal link that is valid for %d days. Links sent to them before stop working.',
+                (int) round(EVENTADMIN_INVITE_LINK_LIFETIME / DAY_IN_SECONDS),
+                'eventadmin-volunteer-management'
+            ),
+            (int) round(EVENTADMIN_INVITE_LINK_LIFETIME / DAY_IN_SECONDS)
+        )) . '</p>';
+        echo '<form id="eventadmin-resend-links-form">';
+        echo '<p><label><input type="checkbox" id="eventadmin-resend-links-all" checked> <strong>' . esc_html__('Select all', 'eventadmin-volunteer-management') . '</strong></label></p>';
+        echo '<ul id="eventadmin-resend-links-list" style="max-height:280px;overflow-y:auto;border:1px solid #dcdcde;border-radius:4px;padding:8px 12px;margin:0 0 12px;">';
+        foreach ($unverified as $u) {
+            $name = trim($u->first_name . ' ' . $u->last_name) ?: $u->user_login;
+            echo '<li style="margin:4px 0;"><label><input type="checkbox" name="user_ids[]" value="' . esc_attr($u->ID) . '" checked> '
+                . esc_html($name) . ' <span style="color:#646970;">(' . esc_html($u->user_email) . ')</span></label></li>';
+        }
+        echo '</ul>';
+        echo '<p><button type="submit" class="button button-primary" id="eventadmin-resend-links-submit">' . esc_html__('Send login links', 'eventadmin-volunteer-management') . '</button>';
+        echo ' <span id="eventadmin-resend-links-progress" role="status" style="margin-left:8px;"></span></p>';
+        echo '<div id="eventadmin-resend-links-result" role="status" hidden></div>';
+        echo '</form>';
+        eventadmin_render_modal_close();
+    }
+
     // Volunteer table
     $sortable_cols = [
         'name'          => esc_html__('Name', 'eventadmin-volunteer-management'),
@@ -499,7 +559,7 @@ function eventadmin_volunteer_list_page(): void
             $display_name .= ' <span class="eventadmin-badge" tabindex="0" data-tooltip="' . $tip . '" aria-label="' . $tip . '" style="background:#d63638;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:normal;">' . esc_html__('Awaiting approval', 'eventadmin-volunteer-management') . '</span>';
         }
         if ($is_unverified) {
-            $tip = esc_attr__('Registered via the public form but has not yet clicked the magic login link. The account is auto-deleted once the link expires (~24 h). The badge disappears as soon as the link is clicked.', 'eventadmin-volunteer-management');
+            $tip = eventadmin_unverified_badge_tip($is_manual);
             $display_name .= ' <span class="eventadmin-badge" tabindex="0" data-tooltip="' . $tip . '" aria-label="' . $tip . '" style="background:#dba617;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:normal;">' . esc_html__('Unverified', 'eventadmin-volunteer-management') . '</span>';
         }
         if ($is_social) {
@@ -619,6 +679,11 @@ function eventadmin_volunteer_list_page(): void
                 . ($is_unverified ? ' disabled title="' . esc_attr__('Waiting until they confirm their email address with the login link.', 'eventadmin-volunteer-management') . '"' : '')
                 . '>' . esc_html__('Approve', 'eventadmin-volunteer-management') . '</button> ';
         }
+        if ($is_unverified && in_array((int) $volunteer->ID, $unverified_ids, true)) {
+            $resend_label = esc_attr__('Resend login link', 'eventadmin-volunteer-management');
+            echo '<button type="button" class="button button-small eventadmin-resend-login-link" data-user-id="' . esc_attr($volunteer->ID) . '" title="' . $resend_label . '" aria-label="' . $resend_label . '">'
+                . '<span class="dashicons dashicons-admin-links" style="vertical-align:text-bottom;"></span></button> ';
+        }
         if (!$is_offline) {
             $email_label = esc_attr__('Send this volunteer an email', 'eventadmin-volunteer-management');
             echo '<a href="' . esc_url(admin_url('edit.php?post_type=eventadmin_shift&page=eventadmin-bulk-email&recipient_user_id=' . $volunteer->ID)) . '" class="button button-small" title="' . $email_label . '" aria-label="' . $email_label . '">'
@@ -657,6 +722,25 @@ function eventadmin_volunteer_list_page(): void
         ],
         'nonce_remove'  => wp_create_nonce('eventadmin_remove_volunteer_role'),
         'nonce_approve' => wp_create_nonce('eventadmin_approve_volunteer'),
+        'nonce_resend_links' => wp_create_nonce('eventadmin_resend_login_links'),
+        'i18n_resend'   => [
+            /* translators: 1: number of emails handled so far, 2: total number */
+            'progress'    => __('Sending… %1$d of %2$d', 'eventadmin-volunteer-management'),
+            /* translators: %d: number of login link emails handed to the mail server */
+            'sent'        => __('Login link emails handed to your mail server: %d', 'eventadmin-volunteer-management'),
+            /* translators: %d: number of volunteers skipped */
+            'skipped'     => __('Skipped (already confirmed, or no longer a volunteer or no email address): %d', 'eventadmin-volunteer-management'),
+            /* translators: %d: number of emails that could not be sent */
+            'failed'      => __('Could not be sent: %d. Please check your email settings.', 'eventadmin-volunteer-management'),
+            'delivery'    => __('This does not confirm that the emails reached the inboxes. The "Unverified" badge disappears once a volunteer uses their link.', 'eventadmin-volunteer-management'),
+            'none'        => __('Select at least one volunteer.', 'eventadmin-volunteer-management'),
+            'close'       => __('Close', 'eventadmin-volunteer-management'),
+            'row_sent'    => __('Login link sent', 'eventadmin-volunteer-management'),
+            /* translators: short label shown on the row button after a login link was sent */
+            'row_sent_short' => _x('Sent', 'login link', 'eventadmin-volunteer-management'),
+            'row_skipped' => __('Already confirmed, nothing sent', 'eventadmin-volunteer-management'),
+            'row_failed'  => __('The email could not be sent. Please check your email settings.', 'eventadmin-volunteer-management'),
+        ],
         'i18n'          => [
             'volunteers'              => esc_html__('volunteers', 'eventadmin-volunteer-management'),
             'error'                   => esc_html__('An error occurred. Please try again.', 'eventadmin-volunteer-management'),
@@ -758,6 +842,50 @@ function eventadmin_approve_volunteer_handler(): void
 add_action('wp_ajax_eventadmin_approve_volunteer', 'eventadmin_approve_volunteer_handler');
 
 /**
+ * AJAX: emails a fresh login link (valid EVENTADMIN_INVITE_LINK_LIFETIME) to a batch of
+ * volunteers who have not used theirs yet — "Resend login links" on the Volunteers page and
+ * the per-row resend button. The JS sends small batches so a large list neither times out nor
+ * floods the mail server. Everyone is checked again here: a volunteer who confirmed in the
+ * meantime, lost the role or has no usable address is skipped, never mailed.
+ */
+function eventadmin_resend_login_links_handler(): void
+{
+    if (
+        !isset($_POST['_ajax_nonce']) ||
+        !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_resend_login_links')
+    ) {
+        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+    }
+
+    if (!current_user_can('eventadmin_manage_volunteers')) {
+        wp_send_json_error(['message' => esc_html__('Insufficient permissions.', 'eventadmin-volunteer-management')]);
+    }
+
+    $ids = isset($_POST['user_ids']) && is_array($_POST['user_ids'])
+        ? array_slice(array_unique(array_filter(array_map('absint', wp_unslash($_POST['user_ids'])))), 0, 20)
+        : [];
+
+    $result = ['sent' => [], 'skipped' => [], 'failed' => []];
+    foreach ($ids as $user_id) {
+        $user = get_userdata($user_id);
+        if (
+            !$user
+            || !in_array('eventadmin_volunteer', (array) $user->roles, true)
+            || !eventadmin_user_is_unverified($user_id)
+            || !eventadmin_user_can_receive_email($user_id)
+        ) {
+            $result['skipped'][] = $user_id;
+            continue;
+        }
+        $result[eventadmin_send_login_link($user_id, '', EVENTADMIN_INVITE_LINK_LIFETIME) ? 'sent' : 'failed'][] = $user_id;
+    }
+
+    wp_send_json_success($result);
+}
+
+add_action('wp_ajax_eventadmin_resend_login_links', 'eventadmin_resend_login_links_handler');
+
+/**
  * AJAX: create a brand-new volunteer user (online or offline).
  */
 function eventadmin_create_volunteer_handler(): void
@@ -842,7 +970,7 @@ function eventadmin_create_volunteer_request(): void
     // going through the registration form (see eventadmin_send_login_link()).
     if (!$is_offline && !empty($_POST['send_login_link'])) {
         eventadmin_creation_diagnostic_update(['stage' => 'login_email']);
-        if (!eventadmin_send_login_link((int) $user_id)) {
+        if (!eventadmin_send_login_link((int) $user_id, '', EVENTADMIN_INVITE_LINK_LIFETIME)) {
             eventadmin_creation_respond(true, [
                 'message'     => esc_html__('Volunteer created, but the login link email could not be sent. Please check your email settings.', 'eventadmin-volunteer-management'),
                 'mail_failed' => true,
