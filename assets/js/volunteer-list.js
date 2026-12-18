@@ -317,4 +317,120 @@ jQuery(function ($) {
         });
     });
 
+    // Resend login links to volunteers who never used theirs ("Unverified"): the whole list
+    // from the notice's window, or one volunteer from the row button. Small sequential
+    // batches, so a long list neither times out nor floods the mail server.
+    function format(str) {
+        const args = Array.prototype.slice.call(arguments, 1);
+        let i = 0;
+        return String(str).replace(/%(\d)\$d|%d/g, function (m, pos) {
+            return String(pos ? args[Number(pos) - 1] : args[i++]);
+        });
+    }
+
+    function resendLoginLinks(ids, onProgress) {
+        const batchSize = 5;
+        const totals = {sent: [], skipped: [], failed: []};
+        let index = 0;
+        return new Promise(function (resolve) {
+            function next() {
+                if (index >= ids.length) { resolve(totals); return; }
+                const batch = ids.slice(index, index + batchSize);
+                $.post(cfg.ajax_url, {
+                    action:      'eventadmin_resend_login_links',
+                    _ajax_nonce: cfg.nonce_resend_links,
+                    user_ids:    batch,
+                }, null, 'json')
+                .done(function (res) {
+                    if (res && res.success && res.data) {
+                        ['sent', 'skipped', 'failed'].forEach(function (key) {
+                            totals[key] = totals[key].concat((res.data[key] || []).map(Number));
+                        });
+                    } else {
+                        totals.failed = totals.failed.concat(batch.map(Number));
+                    }
+                })
+                .fail(function () {
+                    totals.failed = totals.failed.concat(batch.map(Number));
+                })
+                .always(function () {
+                    index += batch.length;
+                    if (onProgress) onProgress(Math.min(index, ids.length), ids.length);
+                    next();
+                });
+            }
+            next();
+        });
+    }
+
+    function updateResendButton() {
+        const n = $('#eventadmin-resend-links-list input:checked').length;
+        $('#eventadmin-resend-links-submit').prop('disabled', n === 0);
+        const total = $('#eventadmin-resend-links-list input').length;
+        $('#eventadmin-resend-links-all').prop('checked', n === total).prop('indeterminate', n > 0 && n < total);
+    }
+    $('#eventadmin-resend-links-all').on('change', function () {
+        $('#eventadmin-resend-links-list input').prop('checked', this.checked);
+        updateResendButton();
+    });
+    $(document).on('change', '#eventadmin-resend-links-list input', updateResendButton);
+
+    let reloadOnResendClose = false;
+    $(document).on('click', '#eventadmin-resend-links-modal', function (e) {
+        if (reloadOnResendClose && (e.target === this || $(e.target).closest('.eventadmin-modal-close, .eventadmin-resend-links-done').length)) {
+            location.reload();
+        }
+    });
+
+    $('#eventadmin-resend-links-form').on('submit', function (e) {
+        e.preventDefault();
+        const ids = $('#eventadmin-resend-links-list input:checked').map(function () { return Number(this.value); }).get();
+        const $progress = $('#eventadmin-resend-links-progress');
+        if (!ids.length) { $progress.text(cfg.i18n_resend.none); return; }
+
+        const $form = $(this);
+        $form.find('input, button[type="submit"]').prop('disabled', true);
+        reloadOnResendClose = true;
+        $progress.text(format(cfg.i18n_resend.progress, 0, ids.length));
+
+        resendLoginLinks(ids, function (done, total) {
+            $progress.text(format(cfg.i18n_resend.progress, done, total));
+        }).then(function (totals) {
+            $progress.text('');
+            const $result = $('#eventadmin-resend-links-result').empty().prop('hidden', false);
+            const $list = $('<ul>').css({margin: '0 0 8px', listStyle: 'disc', paddingLeft: '20px'}).appendTo($result);
+            $('<li>').text(format(cfg.i18n_resend.sent, totals.sent.length)).appendTo($list);
+            if (totals.skipped.length) $('<li>').text(format(cfg.i18n_resend.skipped, totals.skipped.length)).appendTo($list);
+            if (totals.failed.length) $('<li>').css('color', '#d63638').text(format(cfg.i18n_resend.failed, totals.failed.length)).appendTo($list);
+            $('<p>').css('color', '#646970').text(cfg.i18n_resend.delivery).appendTo($result);
+            $('<p>').append($('<button type="button" class="button button-primary eventadmin-resend-links-done">').text(cfg.i18n_resend.close)).appendTo($result);
+            $('#eventadmin-resend-links-submit').closest('p').hide();
+        });
+    });
+
+    $(document).on('click', '.eventadmin-resend-login-link', function () {
+        const $btn = $(this);
+        const id = Number($btn.data('user-id'));
+        const $icon = $btn.find('.dashicons');
+        $btn.prop('disabled', true);
+        resendLoginLinks([id]).then(function (totals) {
+            let key = 'row_failed';
+            let icon = 'dashicons-warning';
+            if (totals.sent.indexOf(id) > -1) { key = 'row_sent'; icon = 'dashicons-yes'; }
+            else if (totals.skipped.indexOf(id) > -1) { key = 'row_skipped'; icon = 'dashicons-minus'; }
+            $icon.removeClass('dashicons-admin-links').addClass(icon);
+            $btn.attr({title: cfg.i18n_resend[key], 'aria-label': cfg.i18n_resend[key]});
+            if (key === 'row_sent') {
+                // Visible confirmation, not just a changed icon.
+                $icon.css('color', '#00a32a');
+                $btn.append(document.createTextNode(' ' + cfg.i18n_resend.row_sent_short));
+            }
+            if (key === 'row_failed') {
+                $btn.prop('disabled', false);
+                $icon.css('color', '#d63638');
+                alert(cfg.i18n_resend.row_failed);
+            }
+        });
+    });
+
 });

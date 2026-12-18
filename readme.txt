@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.15.1
+Stable tag: 3.16.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -129,6 +129,12 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 9. Registration page — one-click sign-in via Google, Facebook, or X through the free Nextend Social Login plugin, or a password-free magic email link for everyone else
 
 == Changelog ==
+
+= Version 3.16.0 =
+* New: "Resend login links…" on the Volunteers page. When volunteers haven't used their login link yet ("Unverified"), a notice shows how many; you can list only them, pick who gets a new link, and send them all at once. The result shows how many emails were sent, skipped (for example because someone confirmed in the meantime) or failed
+* New: A button in each "Unverified" volunteer's row sends that volunteer a new login link right away
+* Improvement: Login links you send as an organizer (when creating a volunteer, "Send login link", approval, "Resend login links") now stay valid for 7 days instead of 24 hours. Links volunteers request themselves still expire after 24 hours
+* Improvement: The "Unverified" badge of volunteers you added yourself no longer warns about auto-deletion, since those accounts are never auto-deleted
 
 = Version 3.15.1 =
 * Fix: With "anyone, but only after an organizer approves them", a logged-in account without the Volunteer role (for example someone whose role you removed) could still sign up for shifts on a page with [eventadmin_cockpit] or [eventadmin_shiftselector]. Only volunteers and shift/volunteer managers can now do that; anyone else goes back through the volunteer page and waits for your approval
@@ -300,6 +306,9 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 3.16.0 =
+Resend login links to all volunteers who haven't used theirs, in one go or one by one. Links sent by organizers stay valid for 7 days. No breaking changes.
 
 = 3.15.1 =
 Fix for sites that approve new volunteers: accounts without the Volunteer role can no longer sign up for shifts. No breaking changes.

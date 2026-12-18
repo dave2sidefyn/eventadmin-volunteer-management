@@ -4625,7 +4625,7 @@ msgstr ""
 msgid "New volunteer waiting for approval: %s"
 msgstr ""
 
-msgid "New: volunteers choose their emails on their own \"Notifications\" tab, reminders go out at a time you choose (Settings → Communication → Reminders), and new volunteers can need your approval first (Settings → General → Registration)."
+msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
 msgstr ""
 
 msgid "News from the organizers"
@@ -4753,4 +4753,66 @@ msgstr ""
 
 #. translators: keep the placeholders in curly braces unchanged
 msgid "Hello {first},\n\nYour login link:\n{link}"
+msgstr ""
+
+msgid "%d volunteer has not used their login link yet."
+msgid_plural "%d volunteers have not used their login link yet."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Each selected volunteer gets the login link email again, with a new personal link that is valid for %d day. Links sent to them before stop working."
+msgid_plural "Each selected volunteer gets the login link email again, with a new personal link that is valid for %d days. Links sent to them before stop working."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Resend login links…"
+msgstr ""
+
+msgid "Resend login links"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Send login links"
+msgstr ""
+
+msgid "Resend login link"
+msgstr ""
+
+msgid "Sending… %1$d of %2$d"
+msgstr ""
+
+msgid "Login link emails handed to your mail server: %d"
+msgstr ""
+
+msgid "Skipped (already confirmed, or no longer a volunteer or no email address): %d"
+msgstr ""
+
+msgid "Could not be sent: %d. Please check your email settings."
+msgstr ""
+
+msgid "This does not confirm that the emails reached the inboxes. The \"Unverified\" badge disappears once a volunteer uses their link."
+msgstr ""
+
+msgid "Select at least one volunteer."
+msgstr ""
+
+msgid "Login link sent"
+msgstr ""
+
+msgid "Already confirmed, nothing sent"
+msgstr ""
+
+msgid "Has not used their login link yet. Added by an organizer, so the account is never auto-deleted. The badge disappears as soon as the link is clicked. You can send a new link from the Volunteers page."
+msgstr ""
+
+msgid "Volunteers you added yourself keep the badge until they use their link and are never auto-deleted. To remind them, use \"Resend login links…\" above the volunteer list or the link button in their row: each gets a new link by email."
+msgstr ""
+
+msgid "Links you send as an organizer (when creating a volunteer, \"Send login link\", approval, \"Resend login links…\") stay valid for 7 days, because invitations are often opened days later. Each new link replaces the previous one."
+msgstr ""
+
+msgctxt "login link"
+msgid "Sent"
 msgstr ""
