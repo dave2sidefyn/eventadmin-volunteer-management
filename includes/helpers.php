@@ -575,6 +575,54 @@ function eventadmin_magic_login_check(): void
 
 add_action('init', 'eventadmin_magic_login_check');
 
+const EVENTADMIN_DEFAULT_LOGIN_DAYS = 14; // What WordPress uses for "Remember me".
+const EVENTADMIN_LOGIN_DAYS_CHOICES = [14, 30, 90, 180, 365];
+
+/**
+ * @param mixed $value
+ * @return int One of EVENTADMIN_LOGIN_DAYS_CHOICES.
+ */
+function eventadmin_sanitize_login_duration($value): int
+{
+    $days = absint($value);
+
+    return in_array($days, EVENTADMIN_LOGIN_DAYS_CHOICES, true) ? $days : EVENTADMIN_DEFAULT_LOGIN_DAYS;
+}
+
+/**
+ * Keeps volunteers logged in for the time set under Settings → General → Registration, so
+ * regulars don't need a login link every two weeks. Only accounts that are nothing but
+ * volunteers: anyone with more rights keeps the normal, shorter session. Only ever extends,
+ * and only logins that are remembered (all of the plugin's own logins are).
+ *
+ * @param int  $length   Seconds.
+ * @param int  $user_id
+ * @param bool $remember
+ * @return int
+ */
+function eventadmin_volunteer_login_duration($length, $user_id, $remember): int
+{
+    $length = (int) $length;
+    $days   = eventadmin_sanitize_login_duration(get_option('eventadmin_login_duration_days', EVENTADMIN_DEFAULT_LOGIN_DAYS));
+    if (!$remember || $days === EVENTADMIN_DEFAULT_LOGIN_DAYS) {
+        return $length;
+    }
+
+    $user = get_userdata((int) $user_id);
+    if (!$user || !in_array('eventadmin_volunteer', (array) $user->roles, true)) {
+        return $length;
+    }
+    foreach (['edit_posts', 'manage_options', 'eventadmin_manage_shifts', 'eventadmin_manage_volunteers', 'eventadmin_manage_departments'] as $capability) {
+        if (user_can($user, $capability)) {
+            return $length;
+        }
+    }
+
+    return max($length, $days * DAY_IN_SECONDS);
+}
+
+add_filter('auth_cookie_expiration', 'eventadmin_volunteer_login_duration', 10, 3);
+
 /**
  * Schedules the daily cleanup of unverified volunteer accounts.
  */

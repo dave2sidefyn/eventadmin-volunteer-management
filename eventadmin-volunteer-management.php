@@ -74,6 +74,7 @@ function eventadmin_get_option_defaults(): array
         // General
         'eventadmin_suppress_wp_password_email' => 1,
         'eventadmin_allow_password_login'       => 0,
+        'eventadmin_login_duration_days'        => 14,
         'eventadmin_allow_overlap'              => 0,
         'eventadmin_unassign_limit_hours'       => 0,
         'eventadmin_limit_per_year'             => 0,

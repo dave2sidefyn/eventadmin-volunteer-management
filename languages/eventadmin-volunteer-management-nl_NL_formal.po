@@ -6784,3 +6784,14 @@ msgstr "Na een paar minuten nog niets ontvangen? Kijk in uw spammap of probeer h
 
 msgid "Use a different email address"
 msgstr "Een ander e-mailadres gebruiken"
+
+msgid "Keep volunteers logged in for"
+msgstr "Vrijwilligers ingelogd houden gedurende"
+
+msgid "How long volunteers stay logged in on their own device before they need a new login link. A change applies from their next login. Shift managers, volunteer managers and everyone who can edit the website keep the WordPress default. Choose a short time if volunteers share a device."
+msgstr "Hoe lang vrijwilligers op hun eigen apparaat ingelogd blijven voordat ze een nieuwe inloglink nodig hebben. Een wijziging geldt vanaf hun volgende login. Voor dienstbeheerders, vrijwilligersbeheerders en iedereen die de website kan bewerken, blijft de standaard van WordPress gelden. Kies een korte tijd als vrijwilligers een apparaat delen."
+
+#. translators: %d = number of days
+#, php-format
+msgid "%d days"
+msgstr "%d dagen"
