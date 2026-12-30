@@ -147,6 +147,7 @@ function eventadmin_handle_password_login(string $email, string $password, strin
     $login_view = add_query_arg('eventadmin_view', 'login', remove_query_arg(['eventadmin_login', 'eventadmin_login_error'], $redirect_to));
 
     if (eventadmin_too_many_failed_logins($email)) {
+        $login_view = add_query_arg('eventadmin_login_ref', eventadmin_remember_login_email($email), $login_view);
         wp_safe_redirect(add_query_arg('eventadmin_login_error', 'locked', $login_view));
         exit;
     }
@@ -159,6 +160,7 @@ function eventadmin_handle_password_login(string $email, string $password, strin
 
     if (is_wp_error($user)) {
         eventadmin_record_failed_login($email);
+        $login_view = add_query_arg('eventadmin_login_ref', eventadmin_remember_login_email($email), $login_view);
         wp_safe_redirect(add_query_arg('eventadmin_login_error', 'invalid', $login_view));
         exit;
     }

@@ -560,12 +560,13 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
     $login_error           = isset($_GET['eventadmin_login_error']) ? sanitize_key(wp_unslash($_GET['eventadmin_login_error'])) : '';
     $show_login_view       = $login_link_expired || $login_error !== ''
         || (isset($_GET['eventadmin_view']) && $_GET['eventadmin_view'] === 'login');
+    $login_email           = eventadmin_recall_login_email();
     $password_enabled      = eventadmin_password_login_enabled();
     $self_registration     = eventadmin_self_registration_enabled();
     if (!$self_registration) {
         $show_login_view = true;
     }
-    $signup_url            = remove_query_arg(['eventadmin_view', 'eventadmin_login', 'eventadmin_login_error']);
+    $signup_url            = remove_query_arg(['eventadmin_view', 'eventadmin_login', 'eventadmin_login_error', 'eventadmin_login_ref', 'registration', 'eventadmin_register_nonce']);
     $login_url             = add_query_arg('eventadmin_view', 'login', $signup_url);
 
     // Logged in, but not a volunteer, while only organizers add volunteers: nothing to log
@@ -590,7 +591,19 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
             </div>
         <?php elseif ($link_requested) : ?>
             <div class="eventadmin-info">
-                <?php esc_html_e('If this email address is registered, we have sent you a new login link.', 'eventadmin-volunteer-management'); ?>
+                <?php if ($login_email !== '') : ?>
+                    <?php echo wp_kses(sprintf(
+                    /* translators: %s = the email address the visitor entered */
+                        __('If %s is registered, we have sent a login link to it.', 'eventadmin-volunteer-management'),
+                        '<strong>' . esc_html($login_email) . '</strong>'
+                    ), ['strong' => []]); ?>
+                <?php else : ?>
+                    <?php esc_html_e('If this email address is registered, we have sent you a new login link.', 'eventadmin-volunteer-management'); ?>
+                <?php endif; ?>
+                <br>
+                <?php esc_html_e('Nothing there after a few minutes? Check your spam folder or try again with a different address.', 'eventadmin-volunteer-management'); ?>
+                <br>
+                <a href="<?php echo esc_url($login_url); ?>"><?php esc_html_e('Use a different email address', 'eventadmin-volunteer-management'); ?></a>
             </div>
         <?php else : ?>
             <?php
@@ -618,6 +631,10 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                     <div class="eventadmin-error">
                         <?php esc_html_e('Email or password is incorrect. If you usually log in with a link, we can email you one.', 'eventadmin-volunteer-management'); ?>
                     </div>
+                <?php elseif ($login_error === 'email') : ?>
+                    <div class="eventadmin-error">
+                        <?php esc_html_e('Please enter a valid email address.', 'eventadmin-volunteer-management'); ?>
+                    </div>
                 <?php elseif ($login_error === 'locked') : ?>
                     <div class="eventadmin-error">
                         <?php esc_html_e('Too many failed attempts. Please wait 15 minutes, or log in with a link sent by email.', 'eventadmin-volunteer-management'); ?>
@@ -629,7 +646,7 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                 <form method="post" class="eventadmin-form">
                     <?php wp_nonce_field('eventadmin_request_login_link', 'eventadmin_request_link_nonce'); ?>
                     <label><?php esc_html_e('E-Mail', 'eventadmin-volunteer-management'); ?>
-                        <input type="email" name="eventadmin_email" autocomplete="email" required/>
+                        <input type="email" name="eventadmin_email" autocomplete="email" value="<?php echo esc_attr($login_email); ?>" required/>
                     </label>
                     <?php if ($password_enabled) : ?>
                         <label><?php esc_html_e('Password', 'eventadmin-volunteer-management'); ?>
@@ -643,10 +660,11 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                         <button type="submit" name="eventadmin_login_action" value="password"><?php esc_html_e('Log in', 'eventadmin-volunteer-management'); ?></button>
                         <p class="eventadmin-login-alt">
                             <?php esc_html_e('Forgot your password, or don\'t have one?', 'eventadmin-volunteer-management'); ?>
-                            <?php // Clearing the password makes "send a link" unambiguous even when the
+                            <?php // formnovalidate skips the required password, so the email is checked here.
+                            // Clearing the password makes "send a link" unambiguous even when the
                             // submit goes through form.submit() (reCAPTCHA v3), which drops the button's value. ?>
                             <button type="submit" name="eventadmin_login_action" value="link" class="eventadmin-link-button" formnovalidate
-                                    onclick="this.form.eventadmin_password.value='';"><?php esc_html_e('Email me a login link', 'eventadmin-volunteer-management'); ?></button>
+                                    onclick="if (!this.form.eventadmin_email.reportValidity()) { return false; } this.form.eventadmin_password.value='';"><?php esc_html_e('Email me a login link', 'eventadmin-volunteer-management'); ?></button>
                         </p>
                     <?php else : ?>
                         <button type="submit" name="eventadmin_login_action" value="link"><?php esc_html_e('Email me a login link', 'eventadmin-volunteer-management'); ?></button>
@@ -975,6 +993,35 @@ function eventadmin_send_login_link(int $user_id, string $redirect_to = '', int 
 add_action('init', 'eventadmin_handle_registration');
 
 /**
+ * Remembers the address typed into the login form across the redirect, so the page can name
+ * it in the confirmation and refill the field after a failed login. Only a random reference
+ * goes into the URL: an address there would end up in browser history and server logs.
+ *
+ * @param string $email
+ * @return string Reference for the eventadmin_login_ref query argument.
+ */
+function eventadmin_remember_login_email(string $email): string
+{
+    $ref = strtolower(wp_generate_password(20, false));
+    set_transient('eventadmin_login_ref_' . $ref, $email, 15 * MINUTE_IN_SECONDS);
+
+    return $ref;
+}
+
+/**
+ * The address behind the current request's eventadmin_login_ref. It is what the visitor typed,
+ * not a sign that it is registered.
+ *
+ * @return string Empty when there is none or it has expired.
+ */
+function eventadmin_recall_login_email(): string
+{
+    $ref = isset($_GET['eventadmin_login_ref']) ? sanitize_key(wp_unslash($_GET['eventadmin_login_ref'])) : '';
+
+    return $ref !== '' ? (string) get_transient('eventadmin_login_ref_' . $ref) : '';
+}
+
+/**
  * Handles the "I already have an account" form on the volunteer page (also shown after an
  * expired or already-used login link): emails a new login link, so a returning volunteer
  * doesn't have to fill in the whole registration form again — or, if password login is
@@ -1009,6 +1056,15 @@ function eventadmin_handle_login_link_request(): void
         $redirect_to = home_url('/');
     }
 
+    // Without an address nothing can be sent, so don't claim that a link is on its way.
+    if (!is_email($email)) {
+        wp_safe_redirect(add_query_arg([
+            'eventadmin_view'        => 'login',
+            'eventadmin_login_error' => 'email',
+        ], remove_query_arg(['eventadmin_login', 'eventadmin_login_ref'], $redirect_to)));
+        exit;
+    }
+
     // "Log in" with a password (only when that's enabled); anything else sends a login link.
     // Passwords are taken verbatim — sanitizing would change what the user typed.
     // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -1021,7 +1077,7 @@ function eventadmin_handle_login_link_request(): void
         eventadmin_handle_password_login($email, $password, $redirect_to);
     }
 
-    $user = is_email($email) ? get_user_by('email', $email) : false;
+    $user = get_user_by('email', $email);
     if ($user) {
         $throttle_key = 'eventadmin_link_request_' . md5(strtolower($email));
         if (!get_transient($throttle_key)) {
@@ -1032,6 +1088,7 @@ function eventadmin_handle_login_link_request(): void
 
     wp_safe_redirect(add_query_arg([
         'registration'              => 'link_requested',
+        'eventadmin_login_ref'      => eventadmin_remember_login_email($email),
         'eventadmin_register_nonce' => wp_create_nonce('eventadmin_register_action'),
     ], remove_query_arg(['eventadmin_login', 'eventadmin_view', 'eventadmin_login_error'], $redirect_to)));
     exit;

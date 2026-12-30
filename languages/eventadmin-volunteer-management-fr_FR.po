@@ -378,8 +378,8 @@ msgstr "Aucun créneau à venir."
 #: includes/admin/volunteer-list.php:693 includes/admin/volunteer-list.php:774
 #: includes/admin/volunteer-list.php:990 includes/admin/volunteer-list.php:1029
 #: includes/shiftselector.php:429 includes/shiftselector.php:484
-msgid "Security check failed."
-msgstr "Vérification de sécurité échouée."
+msgid "Security check failed. Please reload the page and try again."
+msgstr "Vérification de sécurité échouée. Veuillez recharger la page et réessayer."
 
 #: includes/admin/bulk-email.php:623 includes/admin/bulk-email.php:659
 #: includes/admin/bulk-email.php:767 includes/admin/user-profile.php:433
@@ -6854,3 +6854,17 @@ msgstr "Les liens que vous envoyez en tant qu'organisateur (création d'un bén�
 msgctxt "login link"
 msgid "Sent"
 msgstr "Envoyé"
+
+msgid "Security check failed. Copy your message first, then reload the page and try again."
+msgstr "Vérification de sécurité échouée. Copiez d’abord votre message, puis rechargez la page et réessayez."
+
+#. translators: %s = the email address the visitor entered
+#, php-format
+msgid "If %s is registered, we have sent a login link to it."
+msgstr "Si %s est enregistrée, nous avons envoyé un lien de connexion à cette adresse."
+
+msgid "Nothing there after a few minutes? Check your spam folder or try again with a different address."
+msgstr "Toujours rien après quelques minutes ? Vérifiez votre dossier de courrier indésirable ou réessayez avec une autre adresse."
+
+msgid "Use a different email address"
+msgstr "Utiliser une autre adresse e-mail"

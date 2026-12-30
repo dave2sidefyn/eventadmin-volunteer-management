@@ -433,7 +433,7 @@ function eventadmin_assign_ajax(): void
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_assign_shift')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     $user_id = get_current_user_id();
@@ -490,7 +490,7 @@ function eventadmin_unassign_ajax(): void
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_assign_shift')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     $user_id = get_current_user_id();

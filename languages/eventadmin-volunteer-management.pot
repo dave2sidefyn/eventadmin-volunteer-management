@@ -396,7 +396,7 @@ msgstr ""
 #: includes/admin/volunteer-list.php:1029
 #: includes/shiftselector.php:429
 #: includes/shiftselector.php:484
-msgid "Security check failed."
+msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 
 #: includes/admin/bulk-email.php:623
@@ -4815,4 +4815,18 @@ msgstr ""
 
 msgctxt "login link"
 msgid "Sent"
+msgstr ""
+
+msgid "Security check failed. Copy your message first, then reload the page and try again."
+msgstr ""
+
+#. translators: %s = the email address the visitor entered
+#, php-format
+msgid "If %s is registered, we have sent a login link to it."
+msgstr ""
+
+msgid "Nothing there after a few minutes? Check your spam folder or try again with a different address."
+msgstr ""
+
+msgid "Use a different email address"
 msgstr ""

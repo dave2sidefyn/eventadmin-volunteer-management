@@ -323,7 +323,7 @@ function eventadmin_ajax_verify_timeline_nonce(?int $shift_id = null, string $ca
         !isset($_POST['nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventadmin_update_shift')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     if ($shift_id === null) {

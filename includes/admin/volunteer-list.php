@@ -765,7 +765,7 @@ function eventadmin_grant_volunteer_role_handler(): void
         !isset($_POST['eventadmin_grant_role_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_grant_role_nonce'])), 'eventadmin_grant_volunteer_role')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
@@ -795,7 +795,7 @@ function eventadmin_remove_volunteer_role_handler(): void
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_remove_volunteer_role')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
@@ -825,7 +825,7 @@ function eventadmin_approve_volunteer_handler(): void
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_approve_volunteer')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
@@ -854,7 +854,7 @@ function eventadmin_resend_login_links_handler(): void
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_resend_login_links')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
@@ -910,7 +910,7 @@ function eventadmin_create_volunteer_request(): void
         !isset($_POST['eventadmin_create_volunteer_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_create_volunteer_nonce'])), 'eventadmin_create_volunteer')
     ) {
-        eventadmin_creation_respond(false, ['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')], 'security_check_failed');
+        eventadmin_creation_respond(false, ['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')], 'security_check_failed');
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
@@ -994,7 +994,7 @@ function eventadmin_clear_cleanup_log_handler(): void
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_clear_cleanup_log')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
@@ -1210,7 +1210,7 @@ function eventadmin_ajax_get_volunteer_departments(): void
         !isset($_POST['nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventadmin_edit_volunteer_departments')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
@@ -1249,7 +1249,7 @@ function eventadmin_ajax_save_volunteer_departments(): void
         !isset($_POST['nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventadmin_edit_volunteer_departments')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     if (!current_user_can('eventadmin_manage_volunteers')) {
