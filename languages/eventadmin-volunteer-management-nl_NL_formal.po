@@ -6571,8 +6571,8 @@ msgstr "E-mails over de diensten waarvoor u zich aanmeldt."
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nieuwe vrijwilliger wacht op goedkeuring: %s"
 
-msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
-msgstr "Nieuw: herinner met één klik alle vrijwilligers die hun inloglink nog niet hebben gebruikt (pagina Volunteers), of één voor één vanuit hun rij. Inloglinks die u verstuurt, blijven nu 7 dagen geldig."
+msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
+msgstr "Nieuw: vaste vrijwilligers kunnen inloggen met vingerafdruk, gezicht of schermvergrendeling (Instellingen → Algemeen → \"Inloggen zonder e-mail\") en tot een jaar ingelogd blijven. \"Mijn diensten\" begint met de volgende dienst en kan aan hun eigen agenda worden toegevoegd."
 
 msgid "News from the organizers"
 msgstr "Nieuws van de organisatoren"

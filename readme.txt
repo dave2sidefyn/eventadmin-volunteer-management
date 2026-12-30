@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.16.0
+Stable tag: 3.17.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -52,6 +52,8 @@ Built for clubs, street festivals, and community events. Everything runs in your
 * Volunteers can opt out of announcements on their profile page
 * Send history log with subject, message preview, recipient count, and failure count
 * Integration with Nextend Social Login
+* Optional login with fingerprint, face or screen lock (passkeys) for regular volunteers
+* Volunteers can subscribe to their own shifts in their phone or computer calendar
 * Fully translatable; ships with German (informal & formal), French, Dutch, and Norwegian translations
 
 == Installation ==
@@ -106,11 +108,13 @@ The plugin does not send your data anywhere on its own. Two optional features re
 * **Social login.** If the separate Nextend Social Login plugin is installed and configured, volunteers can sign in through the provider you set up there (e.g. Google, Facebook). That exchange is handled by Nextend Social Login and the provider, under their terms.
 * **Optional feedback when deactivating.** Clicking "Deactivate" on the Plugins screen opens a short survey asking why. It can always be skipped and never blocks deactivation. Only if you press "Send & deactivate" does your site send one email, through your own site's mail setup, to the plugin developer (dave@sidefyn.ch, sidefyn GmbH, Switzerland): the reason you picked, any text you typed, the plugin version and the site language. Your website address and email address are only included if you tick "may contact me". Nothing is stored on the site or sent to anyone else. Developers can turn the survey off with `add_filter( 'eventadmin_deactivation_feedback_enabled', '__return_false' );`.
 
+* **Calendar subscription.** "Add to my calendar" contacts no one by itself. If a volunteer chooses to subscribe, their calendar provider (for example Google or Apple) regularly fetches that volunteer's own shifts from your site.
+
 The optional "Volunteer scheduling with EventAdmin" note (Settings → Display, off by default) is a plain link to the plugin page on WordPress.org and loads nothing from there. With none of these used, the plugin makes no external requests.
 
 == Privacy ==
 
-EventAdmin stores volunteer data in your own WordPress database: name, email address, and phone number on the user account, plus which shifts each person signed up for. Passwordless login uses a short-lived token in user meta. When CAPTCHA spam protection is enabled, blocked or suspicious registration attempts are logged with a timestamp, the submitted email, and the IP address.
+EventAdmin stores volunteer data in your own WordPress database: name, email address, and phone number on the user account, plus which shifts each person signed up for. Passwordless login uses a short-lived token in user meta. If you allow login with fingerprint, face or screen lock, the public key of each passkey, the type of device and the dates it was set up and last used are stored; fingerprints and faces never leave the volunteer's device, and a cookie is set for a few minutes while logging in or setting it up. Each volunteer has a personal calendar address; anyone who knows it can see that volunteer's shifts (title, time and description, no other names). When CAPTCHA spam protection is enabled, blocked or suspicious registration attempts are logged with a timestamp, the submitted email, and the IP address.
 
 The plugin does not yet integrate with WordPress's personal-data export and erase tools, and it does not remove its data on uninstall (see the FAQ). To delete a volunteer's data, delete their WordPress user — their shift assignments are removed automatically.
 
@@ -129,6 +133,17 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 9. Registration page — one-click sign-in via Google, Facebook, or X through the free Nextend Social Login plugin, or a password-free magic email link for everyone else
 
 == Changelog ==
+
+= Version 3.17.0 =
+* New: Login without email. Volunteers can log in with their fingerprint, face or screen lock (a passkey) on their own device. Turn it on under Settings → General → "Login without email" (off by default, needs https). It is optional for each volunteer, the login link by email always keeps working, and it is only available to accounts that are nothing but volunteers
+* New: "Keep volunteers logged in for" (Settings → General → Registration): 14, 30, 90, 180 or 365 days. The default stays 14 days; managers and everyone who can edit the website keep the WordPress default
+* New: "Add to my calendar". Volunteers can subscribe to their own shifts in Apple, Google and other calendars; new, moved and cancelled shifts follow by themselves
+* New: "My shifts" starts with the next shift, shows the following ones by month and keeps the rest behind "Show all"
+* New: Wider layout for the volunteer page: one compact row per shift, with "My shifts" beside the list if there is room. It follows the width your theme gives the page; phones keep the cards
+* Improvement: The volunteer page and the open positions list load much faster on sites with many past shifts
+* Improvement: After requesting a login link, the page says which email address was used
+* Improvement: "Security check failed" now says what to do (reload the page), and Send Announcement reminds you to copy your message first
+* Fix: After a wrong password the email field was empty, so "Email me a login link" sent nothing although the page said it had. The address now stays filled in and is required
 
 = Version 3.16.0 =
 * New: "Resend login links…" on the Volunteers page. When volunteers haven't used their login link yet ("Unverified"), a notice shows how many; you can list only them, pick who gets a new link, and send them all at once. The result shows how many emails were sent, skipped (for example because someone confirmed in the meantime) or failed
@@ -306,6 +321,9 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 3.17.0 =
+Optional login with fingerprint, face or screen lock, longer logins for volunteers, shifts in their own calendar, a wider volunteer page, and a fix for login links requested after a wrong password. No breaking changes.
 
 = 3.16.0 =
 Resend login links to all volunteers who haven't used theirs, in one go or one by one. Links sent by organizers stay valid for 7 days. No breaking changes.

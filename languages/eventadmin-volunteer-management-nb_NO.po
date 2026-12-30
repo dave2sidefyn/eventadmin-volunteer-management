@@ -6278,8 +6278,8 @@ msgstr "E-poster om vaktene du melder deg på."
 msgid "New volunteer waiting for approval: %s"
 msgstr "Ny frivillig venter på godkjenning: %s"
 
-msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
-msgstr "Nytt: påminn alle frivillige som ikke har brukt innloggingslenken sin ennå med ett klikk (siden Frivillige), eller én og én fra raden deres. Innloggingslenker dere sender, er nå gyldige i 7 dager."
+msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
+msgstr "Nytt: faste frivillige kan logge inn med fingeravtrykk, ansikt eller skjermlås (Innstillinger → Generelt → «Innlogging uten e-post») og forbli innlogget i opptil ett år. «Mine vakter» starter med neste vakt og kan legges til i deres egen kalender."
 
 msgid "News from the organizers"
 msgstr "Nytt fra arrangørene"

@@ -4625,7 +4625,7 @@ msgstr ""
 msgid "New volunteer waiting for approval: %s"
 msgstr ""
 
-msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
+msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
 msgstr ""
 
 msgid "News from the organizers"

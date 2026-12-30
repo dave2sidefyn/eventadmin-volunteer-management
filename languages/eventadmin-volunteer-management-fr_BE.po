@@ -6655,8 +6655,8 @@ msgstr "E-mails concernant les créneaux auxquels vous vous inscrivez."
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nouveau bénévole en attente de validation : %s"
 
-msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
-msgstr "Nouveau : relancez en un clic tous les bénévoles qui n'ont pas encore utilisé leur lien de connexion (page Bénévoles), ou un par un depuis leur ligne. Les liens de connexion que vous envoyez restent désormais valables 7 jours."
+msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
+msgstr "Nouveau : les bénévoles réguliers peuvent se connecter avec leur empreinte, leur visage ou le verrouillage de l’écran (Réglages → Général → « Connexion sans e-mail ») et rester connectés jusqu’à un an. « Mes créneaux » commence par le prochain créneau et peut être ajouté à leur propre agenda."
 
 msgid "News from the organizers"
 msgstr "Actualités des organisateurs"

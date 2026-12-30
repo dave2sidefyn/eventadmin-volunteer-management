@@ -6631,8 +6631,8 @@ msgstr "E-Mails zu den Schichten, für die du dich anmeldest."
 msgid "New volunteer waiting for approval: %s"
 msgstr "Neuer Volunteer wartet auf Freigabe: %s"
 
-msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
-msgstr "Neu: Erinnere alle Volunteers, die ihren Anmeldelink noch nicht benutzt haben, mit einem Klick (Seite Volunteers) oder einzeln in ihrer Zeile. Anmeldelinks, die du verschickst, sind jetzt 7 Tage gültig."
+msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
+msgstr "Neu: Regelmässige Volunteers können sich mit Fingerabdruck, Gesicht oder Displaysperre anmelden (Einstellungen → Allgemein → «Anmeldung ohne E-Mail») und bis zu einem Jahr angemeldet bleiben. «Meine Schichten» beginnt mit der nächsten Schicht und lässt sich in den eigenen Kalender übernehmen."
 
 msgid "News from the organizers"
 msgstr "Neuigkeiten der Organisatoren"
