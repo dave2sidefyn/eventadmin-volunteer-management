@@ -85,7 +85,7 @@ function eventadmin_order_categories_hierarchically(array $categories, int $pare
  */
 function eventadmin_shift_is_hidden_from_volunteers(int $shift_id): bool
 {
-    $term_ids = wp_get_post_terms($shift_id, 'eventadmin_shift_category', ['fields' => 'ids']);
+    $term_ids = eventadmin_get_shift_department_ids($shift_id);
     if (empty($term_ids)) {
         return false;
     }
@@ -159,8 +159,7 @@ function eventadmin_shiftselector_page_department_ids($atts): ?array
  */
 function eventadmin_shift_in_departments(int $shift_id, array $department_ids): bool
 {
-    $shift_terms = wp_get_post_terms($shift_id, 'eventadmin_shift_category', ['fields' => 'ids']);
-    return !is_wp_error($shift_terms) && (bool) array_intersect(array_map('absint', $shift_terms), $department_ids);
+    return (bool) array_intersect(eventadmin_get_shift_department_ids($shift_id), $department_ids);
 }
 
 /**
@@ -179,7 +178,7 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
     if (!eventadmin_current_user_may_volunteer()) return eventadmin_volunteer_access_notice();
 
     $current_user_id = get_current_user_id();
-    $shifts = get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1]);
+    $shifts = eventadmin_get_current_shifts();
 
     $page_department_ids    = eventadmin_shiftselector_page_department_ids($atts);
     $allowed_department_ids = eventadmin_get_volunteer_allowed_department_ids($current_user_id);
@@ -222,6 +221,10 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
 
     ob_start();
 
+    // Wrappers for the wider layouts in cockpit.css, which follow the width the theme gives
+    // the plugin (container queries), not the screen width.
+    echo '<div class="eventadmin-shifts"><div class="eventadmin-shifts-layout">';
+    echo '<div class="eventadmin-my-shifts">';
     echo '<h2>' . esc_html__('My shifts', 'eventadmin-volunteer-management') . '</h2>';
     echo '<div id="section-my-shifts" class="shift-section">';
     if (empty($my_shifts)) {
@@ -232,10 +235,16 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         }
     }
     echo '</div>';
+    // Only the next few are shown at first (assets/js/cockpit.js); without JavaScript all are.
+    echo '<button type="button" class="eventadmin-toggle-my-shifts" aria-controls="section-my-shifts" hidden></button>';
+    echo eventadmin_calendar_feed_html($current_user_id, !empty($my_shifts)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     if (empty($my_shifts) && !empty($available_shifts)) {
         echo '<p><a class="eventadmin-find-shift" href="#section-open-shifts">' . esc_html__('Find a shift', 'eventadmin-volunteer-management') . '</a></p>';
     }
 
+    echo '</div>'; // .eventadmin-my-shifts
+
+    echo '<div class="eventadmin-offered-shifts">';
     echo '<div class="shift-section-header">';
     echo '<h2>' . esc_html__('Available shifts', 'eventadmin-volunteer-management') . '</h2>';
     if (!empty($available_shifts)) {
@@ -255,7 +264,7 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         if (!empty($categories) && in_array('category_filter', $enabled_filters, true)) {
             $shift_term_ids = [];
             foreach (array_merge($available_shifts, $full_shifts) as $shift) {
-                $shift_term_ids[$shift->ID] = wp_get_post_terms($shift->ID, 'eventadmin_shift_category', ['fields' => 'ids']);
+                $shift_term_ids[$shift->ID] = eventadmin_get_shift_department_ids($shift->ID);
             }
 
             echo '<select id="shift-category-filter" aria-label="' . esc_attr__('Department', 'eventadmin-volunteer-management') . '">';
@@ -318,6 +327,8 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         }
     }
     echo '</div>';
+    // Long lists are shown in steps (assets/js/cockpit.js); without JavaScript all are.
+    echo '<button type="button" class="eventadmin-more-shifts" aria-controls="section-open-shifts" hidden></button>';
 
     if (get_option('eventadmin_show_full_shifts', 0)) {
         echo '<h2>' . esc_html__('Full shifts', 'eventadmin-volunteer-management') . '</h2>';
@@ -331,6 +342,8 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         }
         echo '</div>';
     }
+
+    echo '</div></div></div>'; // .eventadmin-offered-shifts, .eventadmin-shifts-layout, .eventadmin-shifts
 
     echo eventadmin_credit_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts
 
@@ -346,7 +359,7 @@ function eventadmin_render_shift($shift, $user_id, $is_full = false): void
     $max = (int)get_post_meta($shift->ID, 'max_volunteers', true);
     $current = eventadmin_count_assignments($shift->ID);
     $is_assigned = get_post_meta($shift->ID, 'assigned_user_' . $user_id, true);
-    $terms = wp_get_post_terms($shift->ID, 'eventadmin_shift_category');
+    $terms = eventadmin_get_shift_departments($shift->ID);
     $cat_classes = [];
     foreach ($terms as $term) {
         if (!eventadmin_is_shift_category_hidden($term->term_id)) {
@@ -368,7 +381,7 @@ function eventadmin_render_shift($shift, $user_id, $is_full = false): void
 
     $hours_left = (strtotime($start) - time()) / 3600;
     $date_label = date_i18n(get_option('date_format'), strtotime($start));
-    echo '<div class="shift-box" data-category="' . esc_attr($data_attr) . '" data-shift-date="' . esc_attr(substr($start, 0, 10)) . '" data-date-label="' . esc_attr($date_label) . '" data-shift-id="' . esc_attr($shift->ID) . '" data-hours-left="' . esc_attr(floor($hours_left)) . '">';
+    echo '<div class="shift-box" data-category="' . esc_attr($data_attr) . '" data-shift-date="' . esc_attr(substr($start, 0, 10)) . '" data-date-label="' . esc_attr($date_label) . '" data-month-label="' . esc_attr(date_i18n('F Y', strtotime($start))) . '" data-shift-id="' . esc_attr($shift->ID) . '" data-hours-left="' . esc_attr(floor($hours_left)) . '">';
 
     echo '<div class="shift-card-header">';
     echo '<div class="shift-datetime" data-start="' . esc_attr($start) . '">' . esc_html(eventadmin_get_formatted_zeitraum($start, $end)) . '</div>';
@@ -433,7 +446,7 @@ function eventadmin_assign_ajax(): void
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_assign_shift')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     $user_id = get_current_user_id();
@@ -490,7 +503,7 @@ function eventadmin_unassign_ajax(): void
         !isset($_POST['_ajax_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'eventadmin_assign_shift')
     ) {
-        wp_send_json_error(['message' => esc_html__('Security check failed.', 'eventadmin-volunteer-management')]);
+        wp_send_json_error(['message' => esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management')]);
     }
 
     $user_id = get_current_user_id();

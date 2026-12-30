@@ -130,6 +130,8 @@ jQuery(document).ready(function ($) {
                                 .addClass('button');
                         }
 
+                        const added = data.includes('eventadmin_assign_ajax');
+                        shiftBox.toggleClass('is-just-added', added).toggleClass('is-just-cancelled', !added);
                         sortShiftsByStart($target);
                         applyShiftFilters();
                         labelActions();
@@ -150,10 +152,58 @@ jQuery(document).ready(function ($) {
             button.attr('aria-label', button.val() + ' — ' + $(this).data('context'));
         });
     }
+    // "My shifts": the next one on its own, the others by month (every card shows its own date).
+    function groupMyShifts(section) {
+        let previous = null;
+        section.find('.shift-box').each(function (index) {
+            if (this.hidden) return;
+            const label = index === 0 ? eventadmin_ajax.i18n.next_shift : this.dataset.monthLabel;
+            if (label !== previous) $('<h3 class="shift-day-heading">').text(label).insertBefore(this);
+            previous = label;
+        });
+    }
+
+    // Regulars can have dozens of shifts ahead: show the next few, the rest on request.
+    const MY_SHIFTS_SHOWN = 3;
+    let showAllMyShifts = false;
+    function collapseMyShifts() {
+        const boxes = $('#section-my-shifts .shift-box');
+        const rest = boxes.slice(MY_SHIFTS_SHOWN);
+        const collapsible = rest.length > 1; // not worth a click for a single one
+        boxes.prop('hidden', false);
+        if (collapsible && !showAllMyShifts) {
+            // A shift signed up for just now stays visible, so it doesn't seem to vanish.
+            rest.not('.is-just-added').prop('hidden', true);
+        }
+        $('.shift-box').removeClass('is-next');
+        boxes.first().addClass('is-next');
+        $('.eventadmin-toggle-my-shifts').prop('hidden', !collapsible)
+            .attr('aria-expanded', String(showAllMyShifts))
+            .text(showAllMyShifts ? eventadmin_ajax.i18n.show_fewer : eventadmin_ajax.i18n.show_all_shifts.replace('%d', boxes.length));
+        $('.eventadmin-calendar-feed').prop('hidden', !boxes.length);
+    }
+    $('.eventadmin-toggle-my-shifts').on('click', function () {
+        showAllMyShifts = !showAllMyShifts;
+        applyShiftFilters();
+    });
+    $('.eventadmin-calendar-copy').on('click', function () {
+        const button = $(this);
+        const input = button.closest('details').find('input')[0];
+        input.focus();
+        input.select();
+        const done = () => button.text(eventadmin_ajax.i18n.copied);
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(input.value).then(done).catch(() => {});
+        } else if (document.execCommand('copy')) {
+            done();
+        }
+    });
+
     function groupDays() {
         $('.shift-section').each(function () {
             const section = $(this);
             section.find('.shift-day-heading').remove();
+            if (this.id === 'section-my-shifts') return groupMyShifts(section);
             let previous = '';
             section.find('.shift-box').each(function () {
                 if (this.hidden) return;
@@ -167,6 +217,30 @@ jQuery(document).ready(function ($) {
 
     // Unified shift filter (applies to available-shifts section only)
     const activeFilters = { category: 'all', text: '', date: '' };
+
+    // Available shifts appear in steps, so hundreds of them don't make an endless page. Filters
+    // and the search always look through all of them.
+    const OPEN_SHIFTS_FIRST = 10;
+    const OPEN_SHIFTS_STEP = 20;
+    let openShiftsShown = OPEN_SHIFTS_FIRST;
+    function limitOpenShifts() {
+        const matching = $('#section-open-shifts .shift-box').filter(function () { return !this.hidden; });
+        let rest = matching.slice(openShiftsShown).not('.is-just-cancelled');
+        if (rest.length < 3) rest = $(); // not worth a click
+        rest.prop('hidden', true);
+        $('.eventadmin-more-shifts').prop('hidden', !rest.length)
+            .text(eventadmin_ajax.i18n.show_more_shifts.replace('%d', rest.length));
+    }
+    $('.eventadmin-more-shifts').on('click', function () {
+        const firstNew = $('#section-open-shifts .shift-box[hidden]').first();
+        openShiftsShown += OPEN_SHIFTS_STEP;
+        applyShiftFilters();
+        // The button may be gone now; continue at the first new shift for keyboard users.
+        firstNew.attr('tabindex', '-1')[0]?.focus({ preventScroll: true });
+    });
+    $('#shift-category-filter, #shift-text-filter, #shift-date-filter').on('input change', function () {
+        openShiftsShown = OPEN_SHIFTS_FIRST;
+    });
 
     function applyShiftFilters() {
         $('#section-open-shifts .shift-box').each(function () {
@@ -190,6 +264,8 @@ jQuery(document).ready(function ($) {
         const anyVisible = open.find('.shift-box').toArray().some(box => !box.hidden);
         $('#eventadmin-filter-empty').prop('hidden', anyVisible || !open.find('.shift-box').length);
         $('.eventadmin-clear-shift-filters').prop('hidden', !activeFilters.text && !activeFilters.date && activeFilters.category === 'all');
+        limitOpenShifts();
+        collapseMyShifts();
         groupDays();
     }
 

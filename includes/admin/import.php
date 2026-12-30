@@ -245,7 +245,7 @@ function eventadmin_import_admin_init(): void
     if (!empty($_POST['eventadmin_import_action'])) {
 
         if (!isset($_POST['eventadmin_import_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_import_nonce'])), 'eventadmin_import_shift_cats')) {
-            wp_die(esc_html__('Security check failed.', 'eventadmin-volunteer-management'));
+            wp_die(esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management'));
         }
 
         eventadmin_import_shift_categories();
@@ -265,7 +265,7 @@ function eventadmin_import_admin_init(): void
             !isset($_POST['eventadmin_import_volunteers_nonce']) ||
             !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_import_volunteers_nonce'])), 'eventadmin_import_volunteers')
         ) {
-            wp_die(esc_html__('Security check failed.', 'eventadmin-volunteer-management'));
+            wp_die(esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management'));
         }
 
         $result = eventadmin_import_volunteers_from_upload();
@@ -283,7 +283,7 @@ function eventadmin_import_admin_init(): void
             !isset($_POST['eventadmin_import_shifts_nonce']) ||
             !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_import_shifts_nonce'])), 'eventadmin_import_shifts')
         ) {
-            wp_die(esc_html__('Security check failed.', 'eventadmin-volunteer-management'));
+            wp_die(esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management'));
         }
 
         $result = eventadmin_import_shifts_from_upload();
@@ -299,7 +299,7 @@ function eventadmin_import_admin_init(): void
     // Handle admin notice import question
     if (isset($_GET['eventadmin_import_demo'])) {
         if (!isset($_GET['eventadmin_import_demo_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['eventadmin_import_demo_nonce'])), 'eventadmin_import_demo')) {
-            wp_die(esc_html__('Security check failed.', 'eventadmin-volunteer-management'));
+            wp_die(esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management'));
         }
 
         if ($_GET['eventadmin_import_demo'] === 'yes') {
@@ -316,7 +316,7 @@ function eventadmin_import_admin_init(): void
 
     if (!empty($_POST['eventadmin_delete_action'])) {
         if (!isset($_POST['eventadmin_delete_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_delete_nonce'])), 'eventadmin_delete_shift_cats')) {
-            wp_die(esc_html__('Security check failed.', 'eventadmin-volunteer-management'));
+            wp_die(esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management'));
         }
 
         eventadmin_delete_all_shifts_and_categories();
@@ -327,7 +327,7 @@ function eventadmin_import_admin_init(): void
 
     if (!empty($_POST['eventadmin_cleanup_action'])) {
         if (!isset($_POST['eventadmin_cleanup_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_cleanup_nonce'])), 'eventadmin_cleanup_orphans')) {
-            wp_die(esc_html__('Security check failed.', 'eventadmin-volunteer-management'));
+            wp_die(esc_html__('Security check failed. Please reload the page and try again.', 'eventadmin-volunteer-management'));
         }
 
         $removed = eventadmin_cleanup_orphaned_assignments();

@@ -377,8 +377,8 @@ msgstr "Geen aankomende diensten."
 #: includes/admin/volunteer-list.php:693 includes/admin/volunteer-list.php:774
 #: includes/admin/volunteer-list.php:990 includes/admin/volunteer-list.php:1029
 #: includes/shiftselector.php:429 includes/shiftselector.php:484
-msgid "Security check failed."
-msgstr "Beveiligingscontrole mislukt."
+msgid "Security check failed. Please reload the page and try again."
+msgstr "Beveiligingscontrole mislukt. Laad de pagina opnieuw en probeer het nog eens."
 
 #: includes/admin/bulk-email.php:623 includes/admin/bulk-email.php:659
 #: includes/admin/bulk-email.php:767 includes/admin/user-profile.php:433
@@ -1946,16 +1946,8 @@ msgstr ""
 "zodat u in één oogopslag ziet hoe elke vrijwilliger zich heeft geregistreerd."
 
 #: includes/admin/documentation.php:299
-msgid ""
-"The [eventadmin] page as a logged-in volunteer sees it: shifts they've "
-"already joined at the top (\"My shifts\"), then everything still open to "
-"sign up for below — department, time, spots left, and who else is already on "
-"it."
-msgstr ""
-"De pagina [eventadmin] zoals een ingelogde vrijwilliger die ziet: bovenaan "
-"de diensten waarvoor die zich al heeft aangemeld (\"Mijn diensten\"), "
-"daaronder alles waarvoor nog aangemeld kan worden — afdeling, tijd, "
-"resterende plekken en wie er al bij staat."
+msgid "The [eventadmin] page as a logged-in volunteer sees it on a wide page: everything still open to sign up for — department, time, spots left, and who else is already on it — with the shifts they've already joined (\"My shifts\") beside it. Where the page is narrower, e.g. on a phone, \"My shifts\" comes first."
+msgstr "De pagina [eventadmin] zoals een ingelogde vrijwilliger die op een brede pagina ziet: alles waarvoor nog aangemeld kan worden — afdeling, tijd, resterende plekken en wie er al bij staat — met daarnaast de diensten waarvoor die zich al heeft aangemeld (\"Mijn diensten\"). Is de pagina smaller, bijvoorbeeld op een telefoon, dan staat \"Mijn diensten\" bovenaan."
 
 #: includes/admin/documentation.php:301
 msgid "Open your volunteer page"
@@ -6572,15 +6564,15 @@ msgstr "Wacht op goedkeuring"
 msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
 msgstr "Bijv. als u referenties controleert. Tot u hen goedkeurt op de pagina Volunteers, zien ze geen diensten. U krijgt een e-mail bij elke nieuwe registratie."
 
-msgid "Emails about the shifts you sign up for."
-msgstr "E-mails over de diensten waarvoor u zich aanmeldt."
+msgid "Emails about my shifts"
+msgstr "E-mails over mijn diensten"
 
 #, php-format
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nieuwe vrijwilliger wacht op goedkeuring: %s"
 
-msgid "New: remind every volunteer who hasn't used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days."
-msgstr "Nieuw: herinner met één klik alle vrijwilligers die hun inloglink nog niet hebben gebruikt (pagina Volunteers), of één voor één vanuit hun rij. Inloglinks die u verstuurt, blijven nu 7 dagen geldig."
+msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
+msgstr "Nieuw: vaste vrijwilligers kunnen inloggen met vingerafdruk, gezicht of schermvergrendeling (Instellingen → Algemeen → \"Inloggen zonder e-mail\") en tot een jaar ingelogd blijven. \"Mijn diensten\" begint met de volgende dienst en kan aan hun eigen agenda worden toegevoegd."
 
 msgid "News from the organizers"
 msgstr "Nieuws van de organisatoren"
@@ -6588,8 +6580,8 @@ msgstr "Nieuws van de organisatoren"
 msgid "Notifications"
 msgstr "Meldingen"
 
-msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
-msgstr "Op het tabblad 'Meldingen' van de vrijwilligerspagina kiezen vrijwilligers welke e-mails ze krijgen: bevestigingen van aan- en afmeldingen die ze zelf doen, dienstherinneringen, aankondigingen en updates van afdelingen. Alles staat standaard aan, behalve afdelingen. E-mails die u verstuurt bij het toevoegen of verwijderen van iemand gaan nog steeds uit, net als de e-mails aan de organisatoren."
+msgid "In their profile on the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "In hun profiel op de vrijwilligerspagina kiezen vrijwilligers welke e-mails ze krijgen: bevestigingen van aan- en afmeldingen die ze zelf doen, dienstherinneringen, aankondigingen en updates van afdelingen. Alles staat standaard aan, behalve afdelingen. E-mails die u verstuurt bij het toevoegen of verwijderen van iemand gaan nog steeds uit, net als de e-mails aan de organisatoren."
 
 msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
 msgstr "Wordt alleen gebruikt zolang nieuwe vrijwilligers goedkeuring nodig hebben. Scheid meerdere adressen met komma's. Laat leeg om het beheerdersadres van de site te gebruiken."
@@ -6622,8 +6614,8 @@ msgstr "Alle vrijwilligers tonen"
 msgid "Show only these"
 msgstr "Alleen deze tonen"
 
-msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
-msgstr "Toont de meldingsinstellingen voor ingelogde vrijwilligers (tabblad 'Meldingen' in de cockpit). Een losse [eventadmin_profile] toont ze onder het profiel."
+msgid "Shows only the notification settings, for a page of their own. The cockpit and [eventadmin_profile] already include them in the profile."
+msgstr "Toont alleen de meldingsinstellingen, voor een eigen pagina. De cockpit en [eventadmin_profile] bevatten ze al in het profiel."
 
 msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
 msgstr "Bedankt voor uw registratie! De organisatoren controleren die nu. We mailen u zodra u zich voor diensten kunt aanmelden."
@@ -6770,3 +6762,162 @@ msgstr "Links die u als organisator verstuurt (bij het aanmaken van een vrijwill
 msgctxt "login link"
 msgid "Sent"
 msgstr "Verstuurd"
+
+msgid "Security check failed. Copy your message first, then reload the page and try again."
+msgstr "Beveiligingscontrole mislukt. Kopieer eerst uw bericht, laad daarna de pagina opnieuw en probeer het nog eens."
+
+#. translators: %s = the email address the visitor entered
+#, php-format
+msgid "If %s is registered, we have sent a login link to it."
+msgstr "Als %s geregistreerd is, hebben we een inloglink naar dit adres gestuurd."
+
+msgid "Nothing there after a few minutes? Check your spam folder or try again with a different address."
+msgstr "Na een paar minuten nog niets ontvangen? Kijk in uw spammap of probeer het met een ander adres."
+
+msgid "Use a different email address"
+msgstr "Een ander e-mailadres gebruiken"
+
+msgid "Keep volunteers logged in for"
+msgstr "Vrijwilligers ingelogd houden gedurende"
+
+msgid "How long volunteers stay logged in on their own device before they need a new login link. A change applies from their next login. Shift managers, volunteer managers and everyone who can edit the website keep the WordPress default. Choose a short time if volunteers share a device."
+msgstr "Hoe lang vrijwilligers op hun eigen apparaat ingelogd blijven voordat ze een nieuwe inloglink nodig hebben. Een wijziging geldt vanaf hun volgende login. Voor dienstbeheerders, vrijwilligersbeheerders en iedereen die de website kan bewerken, blijft de standaard van WordPress gelden. Kies een korte tijd als vrijwilligers een apparaat delen."
+
+#. translators: %d = number of days
+#, php-format
+msgid "%d days"
+msgstr "%d dagen"
+
+msgid "This isn't available for your account."
+msgstr "Dit is niet beschikbaar voor uw account."
+
+msgid "You have reached the maximum number of passkeys. Please remove one first."
+msgstr "U hebt het maximale aantal passkeys bereikt. Verwijder er eerst een."
+
+msgid "That didn't work. You can still log in with a link sent by email."
+msgstr "Dat is niet gelukt. U kunt nog steeds inloggen met een link per e-mail."
+
+msgid "That didn't work. Please use the login link by email instead."
+msgstr "Dat is niet gelukt. Gebruik in plaats daarvan de inloglink per e-mail."
+
+msgid "You are not logged in yet. If you haven't set this up on this device, use the login link by email."
+msgstr "U bent nog niet ingelogd. Hebt u dit niet ingesteld op dit apparaat, gebruik dan de inloglink per e-mail."
+
+msgid "Nothing was set up. You can do this any time in your profile."
+msgstr "Er is niets ingesteld. U kunt dit altijd nog doen in uw profiel."
+
+msgid "This device is already set up."
+msgstr "Dit apparaat is al ingesteld."
+
+msgid "this device"
+msgstr "dit apparaat"
+
+msgid "Done! Next time you can log in here with your fingerprint, face or screen lock."
+msgstr "Klaar! De volgende keer kunt u hier inloggen met uw vingerafdruk, gezicht of schermvergrendeling."
+
+msgid "Removed. You can also delete the passkey in your device's password settings."
+msgstr "Verwijderd. U kunt de passkey ook verwijderen in de wachtwoordinstellingen van uw apparaat."
+
+msgid "Already set up login without email?"
+msgstr "Inloggen zonder e-mail al ingesteld?"
+
+msgid "Log in with fingerprint, face or screen lock"
+msgstr "Inloggen met vingerafdruk, gezicht of schermvergrendeling"
+
+msgid "or"
+msgstr "of"
+
+msgid "Log in with fingerprint, face or screen lock next time?"
+msgstr "Volgende keer inloggen met vingerafdruk, gezicht of schermvergrendeling?"
+
+msgid "Set up"
+msgstr "Instellen"
+
+msgid "Device"
+msgstr "Apparaat"
+
+#. translators: %s = date
+#, php-format
+msgid "Set up on %s"
+msgstr "Ingesteld op %s"
+
+msgid "Log in without email"
+msgstr "Inloggen zonder e-mail"
+
+msgid "Log in with your fingerprint, face or screen lock. Your device calls this a \"passkey\". We never see your fingerprint or face. Only set this up on your own device. The login link by email always keeps working."
+msgstr "Log in met uw vingerafdruk, gezicht of schermvergrendeling. Uw apparaat noemt dit een \"passkey\" of \"toegangssleutel\". Wij zien uw vingerafdruk of gezicht nooit. Stel dit alleen in op uw eigen apparaat. De inloglink per e-mail blijft altijd werken."
+
+msgid "Your devices"
+msgstr "Uw apparaten"
+
+msgid "Set up on this device"
+msgstr "Instellen op dit apparaat"
+
+msgid "Login without email"
+msgstr "Inloggen zonder e-mail"
+
+msgid "Allow volunteers to also log in with fingerprint, face or screen lock (passkeys)"
+msgstr "Vrijwilligers ook laten inloggen met vingerafdruk, gezicht of schermvergrendeling (passkeys)"
+
+msgid "Good for regulars: after logging in, volunteers are asked once whether they want to set this up on their phone or computer. It is optional, and the login link by email always keeps working. Only for volunteers: with an administrator or manager account you won't see it, so use a volunteer account to try it."
+msgstr "Handig voor vaste vrijwilligers: na het inloggen wordt één keer gevraagd of ze dit op hun telefoon of computer willen instellen. Het is optioneel en de inloglink per e-mail blijft altijd werken. Alleen voor vrijwilligers: met een beheerdersaccount ziet u dit niet, dus probeer het met een vrijwilligersaccount."
+
+msgid "Not available on this website yet: passkeys need a secure address (https://) with a domain name."
+msgstr "Nog niet beschikbaar op deze website: passkeys vereisen een beveiligd adres (https://) met een domeinnaam."
+
+msgid "Regular volunteers can skip the email altogether: turn on Settings → General → \"Login without email\", and they can log in with fingerprint, face or screen lock (a passkey) on their own device. \"Keep volunteers logged in for\" on the same page sets how long they stay logged in."
+msgstr "Vaste vrijwilligers kunnen de e-mail helemaal overslaan: zet Instellingen → Algemeen → \"Inloggen zonder e-mail\" aan, dan kunnen ze op hun eigen apparaat inloggen met vingerafdruk, gezicht of schermvergrendeling (passkey). \"Vrijwilligers ingelogd houden gedurende\" op dezelfde pagina bepaalt hoe lang ze ingelogd blijven."
+
+msgid "Next shift"
+msgstr "Volgende dienst"
+
+#. translators: %d = number of shifts
+#, php-format
+msgid "Show all %d shifts"
+msgstr "Alle %d diensten tonen"
+
+msgid "Show fewer"
+msgstr "Minder tonen"
+
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#. translators: %s = name of the website
+#, php-format
+msgid "My shifts – %s"
+msgstr "Mijn diensten – %s"
+
+msgid "Add to my calendar"
+msgstr "Aan mijn agenda toevoegen"
+
+msgid "Your shifts appear in your own calendar. Changes follow by themselves, depending on the calendar app within a few hours or a day."
+msgstr "Uw diensten verschijnen in uw eigen agenda. Wijzigingen volgen vanzelf, afhankelijk van de agenda-app binnen enkele uren of een dag."
+
+msgid "iPhone, iPad or Mac"
+msgstr "iPhone, iPad of Mac"
+
+msgid "Google Calendar (on a computer)"
+msgstr "Google Agenda (op een computer)"
+
+msgid "Other calendars: add this address as a calendar subscription"
+msgstr "Andere agenda's: voeg dit adres toe als agenda-abonnement"
+
+msgid "Copy address"
+msgstr "Adres kopiëren"
+
+msgid "This address is personal. Anyone who has it can see your shifts."
+msgstr "Dit adres is persoonlijk. Iedereen die het heeft, kan uw diensten zien."
+
+msgid "How do volunteers keep track of many shifts?"
+msgstr "Hoe houden vrijwilligers het overzicht bij veel diensten?"
+
+msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
+msgstr "Op de vrijwilligerspagina begint \"Mijn diensten\" met de volgende dienst, toont de daaropvolgende per maand en bewaart de rest achter \"Alle diensten tonen\". Met \"Aan mijn agenda toevoegen\" kunnen vrijwilligers zich ook op hun telefoon of computer op hun diensten abonneren: nieuwe, verplaatste en geannuleerde diensten worden dan vanzelf bijgewerkt. Elke vrijwilliger krijgt een persoonlijk adres met alleen de eigen diensten."
+
+#. translators: %d = number of shifts that are not shown yet
+#, php-format
+msgid "Show more shifts (%d)"
+msgstr "Meer diensten tonen (%d)"
+
+msgid "My details"
+msgstr "Mijn gegevens"

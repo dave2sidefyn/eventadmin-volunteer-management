@@ -98,7 +98,9 @@ function eventadmin_open_positions_shortcode($atts): string
 
     wp_enqueue_style('eventadmin-open-positions');
 
-    $shifts = get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1]);
+    $shifts = $hide_past
+        ? eventadmin_get_current_shifts()
+        : get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1]);
     $now    = time();
 
     // department term_id => ['open' => int, 'total' => int, 'shifts' => WP_Post[]]
@@ -130,7 +132,7 @@ function eventadmin_open_positions_shortcode($atts): string
             continue;
         }
 
-        $term_ids = wp_get_post_terms($shift->ID, 'eventadmin_shift_category', ['fields' => 'ids']);
+        $term_ids = eventadmin_get_shift_department_ids($shift->ID);
         $visible_term_ids = array_filter(
             (array) $term_ids,
             fn($id) => !eventadmin_is_shift_category_hidden($id)
@@ -253,6 +255,9 @@ function eventadmin_open_positions_render_summary(array $categories, array $grou
     return true;
 }
 
+/** Up to this many shifts, the departments of the detailed list start unfolded. */
+const EVENTADMIN_OPEN_POSITIONS_UNFOLDED = 10;
+
 /**
  * Renders the detailed list: every open shift, grouped under its department.
  *
@@ -266,6 +271,14 @@ function eventadmin_open_positions_render_list(array $categories, array $groups,
 {
     $rendered_any = false;
 
+    // Departments fold open and closed (native <details>, no script). A short list starts open;
+    // a long one starts closed, so the page first shows where help is needed.
+    $shift_count = $show_other ? count($ungrouped['shifts']) : 0;
+    foreach ($categories as $cat) {
+        $shift_count += count($groups[$cat->term_id]['shifts'] ?? []);
+    }
+    $open_attr = $shift_count <= EVENTADMIN_OPEN_POSITIONS_UNFOLDED ? ' open' : '';
+
     foreach ($categories as $cat) {
         if (empty($groups[$cat->term_id]['shifts'])) {
             continue;
@@ -275,18 +288,23 @@ function eventadmin_open_positions_render_list(array $categories, array $groups,
         usort($group['shifts'], 'eventadmin_sort_shifts_by_start');
 
         $color = eventadmin_open_positions_term_color($cat->term_id);
-        $depth = (int) ($cat->eventadmin_depth ?? 0);
+        // Indent only below parents that are listed themselves; otherwise the section would
+        // look like part of whatever department happens to be above it.
+        $depth = count(array_filter(
+            get_ancestors($cat->term_id, 'eventadmin_shift_category', 'taxonomy'),
+            static fn(int $parent_id): bool => !empty($groups[$parent_id]['shifts'])
+        ));
 
         echo '<section class="eaop-ressort' . ($depth > 0 ? ' eaop-ressort--nested' : '') . '"'
             . ' style="--eaop-color:' . esc_attr($color) . ';--eaop-depth:' . esc_attr((string) $depth) . ';">';
-        echo '<h3 class="eaop-ressort-title">';
+        echo '<details' . $open_attr . '><summary><h3 class="eaop-ressort-title">';
         echo '<span class="eaop-ressort-badge" aria-hidden="true"></span>';
         echo '<span class="eaop-ressort-name">' . esc_html($cat->name) . '</span>';
         echo '<span class="eaop-ressort-open">'
             . esc_html(eventadmin_format_slots_open($group['open'], $group['total'])) . '</span>';
-        echo '</h3>';
+        echo '</h3></summary>';
         eventadmin_open_positions_render_shifts($group['shifts']);
-        echo '</section>';
+        echo '</details></section>';
     }
 
     if ($show_other) {
@@ -294,14 +312,14 @@ function eventadmin_open_positions_render_list(array $categories, array $groups,
         usort($ungrouped['shifts'], 'eventadmin_sort_shifts_by_start');
 
         echo '<section class="eaop-ressort eaop-ressort--other" style="--eaop-color:#9a9a9a;--eaop-depth:0;">';
-        echo '<h3 class="eaop-ressort-title">';
+        echo '<details' . $open_attr . '><summary><h3 class="eaop-ressort-title">';
         echo '<span class="eaop-ressort-badge" aria-hidden="true"></span>';
         echo '<span class="eaop-ressort-name">' . esc_html__('Other', 'eventadmin-volunteer-management') . '</span>';
         echo '<span class="eaop-ressort-open">'
             . esc_html(eventadmin_format_slots_open($ungrouped['open'], $ungrouped['total'])) . '</span>';
-        echo '</h3>';
+        echo '</h3></summary>';
         eventadmin_open_positions_render_shifts($ungrouped['shifts']);
-        echo '</section>';
+        echo '</details></section>';
     }
 
     return $rendered_any;

@@ -7,6 +7,7 @@
 
 .eventadmin-open-positions {
     margin: 1rem 0;
+    font-size: 1rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -67,19 +68,52 @@
  * ------------------------------------------------------------------------- */
 
 .eventadmin-open-positions .eaop-ressort {
-    margin-bottom: 2rem;
+    margin-bottom: 0.9rem;
     margin-inline-start: calc(var(--eaop-depth, 0) * 1.5rem);
 }
 
 .eventadmin-open-positions .eaop-ressort-title {
     display: flex;
     align-items: baseline;
-    flex-wrap: wrap;
     gap: 0.5rem;
     margin: 0 0 0.75rem;
     padding-bottom: 0.4rem;
-    border-bottom: 2px solid var(--eaop-color, #9a9a9a);
+    border-bottom: 1px solid #ddd;
     font-size: 1.15rem;
+}
+
+.eventadmin-open-positions summary {
+    display: block; /* no default triangle: the chevron is at the end of the row */
+    cursor: pointer;
+}
+
+.eventadmin-open-positions summary::-webkit-details-marker {
+    display: none;
+}
+
+.eventadmin-open-positions .eaop-ressort-title::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: 0 0 auto;
+    align-self: center;
+    margin: -0.25rem 0.25rem 0 0.35rem;
+    border: solid #555;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.eventadmin-open-positions details[open] .eaop-ressort-title::after {
+    margin-top: 0.2rem;
+    transform: rotate(225deg);
+}
+
+.eventadmin-open-positions details:not([open]) .eaop-ressort-title {
+    margin-bottom: 0;
+}
+
+.eventadmin-open-positions summary:hover .eaop-ressort-name {
+    text-decoration: underline;
 }
 
 .eventadmin-open-positions .eaop-ressort-badge {
@@ -110,9 +144,12 @@
 }
 
 .eventadmin-open-positions .eaop-shift {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    align-items: center;
     background: #fff;
     border: 1px solid #ddd;
-    border-inline-start: 4px solid var(--eaop-color, #9a9a9a);
     border-radius: 6px;
     padding: 0.75rem 1rem;
     margin-bottom: 0.75rem;
@@ -120,22 +157,26 @@
 }
 
 .eventadmin-open-positions .eaop-shift-when {
+    grid-area: 1 / 1;
     font-size: 0.85rem;
     color: #555;
 }
 
 .eventadmin-open-positions .eaop-shift-title {
+    grid-area: 2 / 1;
     font-weight: 700;
     margin: 0.15rem 0;
 }
 
 .eventadmin-open-positions .eaop-shift-open {
-    font-size: 0.85rem;
-    color: #0073aa;
-    font-weight: 600;
+    grid-area: 1 / 2 / 3 / 3;
+    font-size: 0.9rem;
+    color: #333;
+    white-space: nowrap;
 }
 
 .eventadmin-open-positions .eaop-shift-desc {
+    grid-area: 3 / 1 / 4 / 3;
     margin-top: 0.4rem;
     font-size: 0.9rem;
     color: #444;

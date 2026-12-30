@@ -147,6 +147,7 @@ function eventadmin_handle_password_login(string $email, string $password, strin
     $login_view = add_query_arg('eventadmin_view', 'login', remove_query_arg(['eventadmin_login', 'eventadmin_login_error'], $redirect_to));
 
     if (eventadmin_too_many_failed_logins($email)) {
+        $login_view = add_query_arg('eventadmin_login_ref', eventadmin_remember_login_email($email), $login_view);
         wp_safe_redirect(add_query_arg('eventadmin_login_error', 'locked', $login_view));
         exit;
     }
@@ -159,6 +160,7 @@ function eventadmin_handle_password_login(string $email, string $password, strin
 
     if (is_wp_error($user)) {
         eventadmin_record_failed_login($email);
+        $login_view = add_query_arg('eventadmin_login_ref', eventadmin_remember_login_email($email), $login_view);
         wp_safe_redirect(add_query_arg('eventadmin_login_error', 'invalid', $login_view));
         exit;
     }
@@ -194,6 +196,8 @@ function eventadmin_render_password_prompt(): string
         || !eventadmin_password_login_enabled()
         || eventadmin_user_has_own_password($user_id)
         || get_user_meta($user_id, 'eventadmin_password_prompt_dismissed', true)
+        // With passkeys on, both offers follow the same rule (see includes/passkeys.php).
+        || ($status === '' && eventadmin_user_may_use_passkeys($user_id) && !eventadmin_passkey_offered_now())
     ) {
         return '';
     }

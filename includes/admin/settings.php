@@ -329,6 +329,14 @@ function eventadmin_plugin_register_settings(): void
         'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
     ]);
 
+    register_setting('eventadmin_plugin_settings_general', 'eventadmin_allow_passkeys', [
+        'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
+    ]);
+
+    register_setting('eventadmin_plugin_settings_general', 'eventadmin_login_duration_days', [
+        'sanitize_callback' => 'eventadmin_sanitize_login_duration',
+    ]);
+
     register_setting('eventadmin_plugin_settings_general', 'eventadmin_allow_overlap', [
         'sanitize_callback' => 'eventadmin_sanitize_checkbox_setting',
     ]);
@@ -542,6 +550,39 @@ function eventadmin_plugin_register_settings(): void
             echo '<input type="checkbox" name="eventadmin_allow_password_login" value="1" ' . checked(1, get_option('eventadmin_allow_password_login', 0), false) . '>';
             echo ' ' . esc_html__('Allow volunteers to also log in with email and password', 'eventadmin-volunteer-management');
             echo '<p class="description">' . esc_html__('Volunteers can set a password in their profile and log in with it on the volunteer page. The login link stays available to everyone — it is still used for signing up and invitations, and whenever someone forgets their password.', 'eventadmin-volunteer-management') . '</p>';
+        },
+        'eventadmin-settings-general',
+        'eventadmin_general_registration'
+    );
+
+    add_settings_field(
+        'eventadmin_allow_passkeys',
+        esc_html__('Login without email', 'eventadmin-volunteer-management'),
+        static function () {
+            echo '<input type="checkbox" name="eventadmin_allow_passkeys" value="1" ' . checked(1, get_option('eventadmin_allow_passkeys', 0), false) . '>';
+            echo ' ' . esc_html__('Allow volunteers to also log in with fingerprint, face or screen lock (passkeys)', 'eventadmin-volunteer-management');
+            echo '<p class="description">' . esc_html__('Good for regulars: after logging in, volunteers are asked once whether they want to set this up on their phone or computer. It is optional, and the login link by email always keeps working. Only for volunteers: with an administrator or manager account you won\'t see it, so use a volunteer account to try it.', 'eventadmin-volunteer-management') . '</p>';
+            if (!eventadmin_passkeys_supported()) {
+                echo '<p class="description"><strong>' . esc_html__('Not available on this website yet: passkeys need a secure address (https://) with a domain name.', 'eventadmin-volunteer-management') . '</strong></p>';
+            }
+        },
+        'eventadmin-settings-general',
+        'eventadmin_general_registration'
+    );
+
+    add_settings_field(
+        'eventadmin_login_duration_days',
+        esc_html__('Keep volunteers logged in for', 'eventadmin-volunteer-management'),
+        static function () {
+            $current = eventadmin_sanitize_login_duration(get_option('eventadmin_login_duration_days', EVENTADMIN_DEFAULT_LOGIN_DAYS));
+            echo '<select name="eventadmin_login_duration_days">';
+            foreach (EVENTADMIN_LOGIN_DAYS_CHOICES as $days) {
+                /* translators: %d = number of days */
+                $label = sprintf(__('%d days', 'eventadmin-volunteer-management'), $days);
+                echo '<option value="' . esc_attr($days) . '" ' . selected($days, $current, false) . '>' . esc_html($label) . '</option>';
+            }
+            echo '</select>';
+            echo '<p class="description">' . esc_html__('How long volunteers stay logged in on their own device before they need a new login link. A change applies from their next login. Shift managers, volunteer managers and everyone who can edit the website keep the WordPress default. Choose a short time if volunteers share a device.', 'eventadmin-volunteer-management') . '</p>';
         },
         'eventadmin-settings-general',
         'eventadmin_general_registration'

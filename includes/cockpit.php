@@ -29,24 +29,28 @@ function eventadmin_cockpit_shortcode($atts = []): bool|string
 
     ob_start(); ?>
     <?php
+    // Passkey offer right after logging in with an emailed link (includes/passkeys.php), and
     // "Log in with a password next time?" — only when password login is enabled and the
     // volunteer hasn't set one or declined (see includes/password-login.php).
+    echo eventadmin_render_passkey_prompt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     echo eventadmin_render_password_prompt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     ?>
     <?php
     $tabs_id = wp_unique_id('eventadmin-tabs-');
     $tabs    = [
-        'shifts'        => [esc_html__('Shifts', 'eventadmin-volunteer-management'), do_shortcode('[eventadmin_shiftselector' . eventadmin_department_shortcode_passthrough($atts) . ']')],
-        'notifications' => [esc_html__('Notifications', 'eventadmin-volunteer-management'), do_shortcode('[eventadmin_notifications]')],
-        'profile'       => [
+        'shifts'  => [esc_html__('Shifts', 'eventadmin-volunteer-management'), do_shortcode('[eventadmin_shiftselector' . eventadmin_department_shortcode_passthrough($atts) . ']')],
+        'profile' => [
             esc_html__('Profile', 'eventadmin-volunteer-management')
                 . (empty($has_phone) ? ' <span class="eventadmin-profile-warning">' . esc_html__('Phone number missing', 'eventadmin-volunteer-management') . '</span>' : ''),
-            do_shortcode('[eventadmin_profile notifications="no"]'),
+            do_shortcode('[eventadmin_profile]'),
         ],
     ];
-    // After saving the profile or the notification settings, reopen that tab (set by the
-    // save handlers in includes/profile.php; only switches the visible tab).
+    // After saving, reopen the profile tab (set by the save handlers in includes/profile.php;
+    // only switches the visible tab). "notifications" was a tab of its own until 3.17.0.
     $active = isset($_GET['eventadmin_tab']) ? sanitize_key(wp_unslash($_GET['eventadmin_tab'])) : 'shifts';
+    if ($active === 'notifications') {
+        $active = 'profile';
+    }
     if (!isset($tabs[$active])) {
         $active = 'shifts';
     }
@@ -99,6 +103,13 @@ function eventadmin_enqueue_cockpit_scripts(): void
         'i18n' => [
             'assign' => esc_html__('Sign up for this shift', 'eventadmin-volunteer-management'),
             'unassign' => esc_html__('Cancel my sign-up', 'eventadmin-volunteer-management'),
+            'next_shift' => __('Next shift', 'eventadmin-volunteer-management'),
+            /* translators: %d = number of shifts */
+            'show_all_shifts' => __('Show all %d shifts', 'eventadmin-volunteer-management'),
+            /* translators: %d = number of shifts that are not shown yet */
+            'show_more_shifts' => __('Show more shifts (%d)', 'eventadmin-volunteer-management'),
+            'show_fewer' => __('Show fewer', 'eventadmin-volunteer-management'),
+            'copied' => __('Copied', 'eventadmin-volunteer-management'),
             'unknown_error' => esc_html__('Unknown error', 'eventadmin-volunteer-management'),
             'unassign_disabled' => sprintf(
                 /* translators: %d = hours before shift start */

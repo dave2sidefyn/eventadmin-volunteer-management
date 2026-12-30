@@ -5,7 +5,20 @@
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    font-family: sans-serif;
+    font-family: inherit;
+}
+
+/* Browsers give form controls their own font; use the website's instead. 1rem also keeps
+   iPhones from zooming in when a field is tapped. */
+.eventadmin-form-wrapper :is(input, select, textarea, button),
+.eventadmin-form :is(input, select, textarea, button),
+.eventadmin-shifts :is(input, select, textarea, button) {
+    font-family: inherit;
+}
+
+.eventadmin-form-wrapper :is(input, select, textarea),
+.eventadmin-shifts .shift-filter :is(input, select) {
+    font-size: 1rem;
 }
 
 .eventadmin-form label {
@@ -40,11 +53,10 @@
 /* Notification settings ([eventadmin_notifications], cockpit "Notifications" tab): one
    card per group, every option the same checkbox row. */
 .eventadmin-pref-group {
-    margin: 0 0 1.25rem;
-    padding: 1rem 1.1rem 0.6rem;
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+    background: #f6f7f7;
+    border-radius: 8px;
+    box-sizing: border-box;
 }
 
 .eventadmin-form-wrapper .eventadmin-pref-heading {
@@ -221,7 +233,7 @@
     background: none;
     color: #0073aa;
     text-decoration: underline;
-    font-size: inherit;
+    font-size: 0.9rem;
 }
 
 .eventadmin-form button.eventadmin-link-button:hover {
@@ -273,4 +285,179 @@
 
 .eventadmin-credit a {
     color: inherit;
+}
+
+/* Passkeys (includes/passkeys.php): login button, profile section, banner messages */
+.eventadmin-form button.eventadmin-button-secondary {
+    background: #fff;
+    color: #0073aa;
+    border: 1px solid #0073aa;
+}
+
+.eventadmin-form button.eventadmin-button-secondary:hover {
+    background: #e8f4fa;
+    color: #005d88;
+}
+
+.eventadmin-form button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.eventadmin-passkey-login {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.eventadmin-passkey-login .eventadmin-passkey-intro {
+    margin: 0;
+}
+
+/* On a device that has used a passkey here before: first and main button */
+.eventadmin-passkey-login.is-main {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.eventadmin-passkey-login:not(.is-main) .eventadmin-passkey-or,
+.eventadmin-passkey-login.is-main .eventadmin-passkey-intro {
+    display: none;
+}
+
+.eventadmin-passkey-or {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+    color: #50575e;
+}
+
+.eventadmin-passkey-or::before,
+.eventadmin-passkey-or::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #ddd;
+}
+
+.eventadmin-passkey-list {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.eventadmin-passkey-list:empty {
+    display: none;
+}
+
+.eventadmin-passkey-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.eventadmin-passkey-message {
+    margin: 1rem 0 0 !important;
+}
+
+/* One quiet line above the shifts, never a box or a filled button */
+.eventadmin-passkey-hint {
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+    color: #50575e;
+}
+
+.eventadmin-passkey-hint-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+}
+
+.eventadmin-passkey-hint button,
+.eventadmin-passkey-hint button:hover {
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    color: #0073aa;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.eventadmin-passkey-hint .eventadmin-passkey-message {
+    margin: 0.4rem 0 0 !important;
+}
+
+[data-eventadmin-passkey][hidden],
+[data-eventadmin-passkey] button[hidden],
+.eventadmin-password-prompt[hidden],
+.eventadmin-passkey-message[hidden] {
+    display: none;
+}
+
+/* Profile and notifications: cards like "My shifts", side by side as soon as they fit. Follows
+   the width the theme gives the plugin, not the screen. */
+.eventadmin-form-wrapper.eventadmin-settings {
+    container: eventadmin-settings / inline-size;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 1rem;
+}
+
+.eventadmin-settings-cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.eventadmin-settings-cards > * {
+    flex: 1 1 20rem;
+    min-width: 0;
+    max-width: 44rem;
+}
+
+.eventadmin-settings-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.eventadmin-field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, 40%)), 1fr));
+    column-gap: 1rem;
+    margin-top: 0.8rem;
+}
+
+.eventadmin-settings .eventadmin-form label:not(.eventadmin-pref) {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.tab-panel > .eventadmin-settings {
+    margin-bottom: 0;
+}
+
+@container eventadmin-settings (min-width: 480px) {
+    .eventadmin-settings .eventadmin-form button:not(.eventadmin-link-button) {
+        width: auto;
+        min-width: 11rem;
+        padding-inline: 1.5rem;
+    }
 }

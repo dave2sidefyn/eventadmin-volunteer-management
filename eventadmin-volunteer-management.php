@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       EventAdmin – Volunteer Management
  * Description:       Manage volunteers for events directly in WordPress. Create and schedule shifts, allow volunteers to sign up and cancel independently, and configure individual rules – e.g., maximum shifts per person per year.
- * Version:           3.16.0
+ * Version:           3.17.0
  * Author:            David Wiedmer, sidefyn GmbH
  * Author URI:        https://profiles.wordpress.org/davesidefyn/
  * Requires at least: 5.8
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') or die('No script kiddies please!');
 
-define('EVENTADMIN_VERSION', '3.16.0');
+define('EVENTADMIN_VERSION', '3.17.0');
 define('EVENTADMIN_REVIEW_URL', 'https://wordpress.org/plugins/eventadmin-volunteer-management/#reviews');
 define('EVENTADMIN_DONATE_URL', 'https://revolut.me/davidwiedmer');
 // How long a login link sent by an organizer (invitation, "Send login link", approval,
@@ -39,7 +39,9 @@ require_once plugin_dir_path(__FILE__) . 'includes/post-types.php';
 require_once plugin_dir_path(__FILE__) . 'includes/profile.php';
 require_once plugin_dir_path(__FILE__) . 'includes/registration.php';
 require_once plugin_dir_path(__FILE__) . 'includes/password-login.php';
+require_once plugin_dir_path(__FILE__) . 'includes/passkeys.php';
 require_once plugin_dir_path(__FILE__) . 'includes/shiftselector.php';
+require_once plugin_dir_path(__FILE__) . 'includes/calendar-feed.php';
 require_once plugin_dir_path(__FILE__) . 'includes/open-positions.php';
 require_once plugin_dir_path(__FILE__) . 'includes/helpers.php';
 require_once plugin_dir_path(__FILE__) . 'includes/notifications.php';
@@ -74,6 +76,8 @@ function eventadmin_get_option_defaults(): array
         // General
         'eventadmin_suppress_wp_password_email' => 1,
         'eventadmin_allow_password_login'       => 0,
+        'eventadmin_allow_passkeys'             => 0,
+        'eventadmin_login_duration_days'        => 14,
         'eventadmin_allow_overlap'              => 0,
         'eventadmin_unassign_limit_hours'       => 0,
         'eventadmin_limit_per_year'             => 0,
@@ -308,7 +312,7 @@ function eventadmin_update_notice(): void
             $notice_title = sprintf(__('EventAdmin %s is here!', 'eventadmin-volunteer-management'), EVENTADMIN_VERSION);
             ?>
             <strong><?php echo esc_html($notice_title); ?></strong><br>
-            <?php echo esc_html__('New: remind every volunteer who hasn\'t used their login link yet with one click (Volunteers page), or one by one from their row. Login links you send now stay valid for 7 days.', 'eventadmin-volunteer-management'); ?>
+            <?php echo esc_html__('New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → "Login without email") and stay logged in for up to a year. "My shifts" starts with the next shift and can be added to their own calendar.', 'eventadmin-volunteer-management'); ?>
             <div style="margin-top:10px;">
                 <a href="<?php echo esc_url(EVENTADMIN_REVIEW_URL); ?>" target="_blank" class="button button-primary" style="margin-right:8px;">⭐ <?php echo esc_html__('Rate 5 stars', 'eventadmin-volunteer-management'); ?></a>
                 <a href="<?php echo esc_url(eventadmin_tell_us_mailto()); ?>" class="button" style="margin-right:8px;">💬 <?php echo esc_html__('Tell us how you use EventAdmin', 'eventadmin-volunteer-management'); ?></a>

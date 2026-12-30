@@ -20,15 +20,14 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
 {
     if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
 
-    // On its own, [eventadmin_profile] also shows the notification settings below the
-    // personal data, so a page that only uses it keeps the email opt-outs. The cockpit
-    // passes notifications="no" and shows them on their own tab instead.
+    // Personal data and email settings are one form with one save button. notifications="no"
+    // leaves the email settings out, for sites that show [eventadmin_notifications] elsewhere.
     $atts = shortcode_atts(['notifications' => 'yes'], is_array($atts) ? $atts : [], 'eventadmin_profile');
 
     $user         = wp_get_current_user();
     $phone        = get_user_meta($user->ID, 'eventadmin_phone', true);
     ob_start(); ?>
-    <div class="eventadmin-form-wrapper">
+    <div class="eventadmin-form-wrapper eventadmin-settings">
 
         <?php if (
             isset($_GET['update'], $_GET['_wpnonce']) &&
@@ -58,6 +57,11 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
         <?php endif; ?>
 
         <form method="post" class="eventadmin-form">
+        <div class="eventadmin-settings-cards">
+        <div class="eventadmin-settings-column">
+        <section class="eventadmin-pref-group">
+            <h3 class="eventadmin-pref-heading"><?php esc_html_e('My details', 'eventadmin-volunteer-management'); ?></h3>
+            <div class="eventadmin-field-grid">
             <label><?php esc_html_e('First name', 'eventadmin-volunteer-management'); ?>
                 <input type="text" name="eventadmin_first_name" value="<?php echo esc_attr($user->first_name); ?>"
                        required>
@@ -68,12 +72,13 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
                        required>
             </label>
             <label><?php esc_html_e('Phone number', 'eventadmin-volunteer-management'); ?>
-                <input type="text" name="eventadmin_phone" value="<?php echo esc_attr($phone); ?>" required>
+                <input type="text" name="eventadmin_phone" value="<?php echo esc_attr($phone); ?>">
             </label>
             <label><?php esc_html_e('E-Mail', 'eventadmin-volunteer-management'); ?>
                 <input type="text" name="eventadmin_email" value="<?php echo esc_attr($user->user_email); ?>" readonly
                        style="background: #eee;">
             </label>
+            </div>
 
             <?php if (eventadmin_password_login_enabled()) : ?>
                 <label><?php echo eventadmin_user_has_own_password($user->ID)
@@ -85,6 +90,17 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
                 <p class="eventadmin-field-hint"><?php esc_html_e('You can always log in with a link sent by email instead.', 'eventadmin-volunteer-management'); ?></p>
             <?php endif; ?>
 
+        </section>
+        <?php echo eventadmin_passkey_profile_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
+        </div>
+        <?php if ($atts['notifications'] !== 'no') : ?>
+            <div class="eventadmin-settings-column">
+                <?php eventadmin_render_notification_fields($user->ID); ?>
+                <input type="hidden" name="eventadmin_with_notifications" value="1">
+            </div>
+        <?php endif; ?>
+        </div>
+
             <?php wp_nonce_field('eventadmin_profile_update', 'eventadmin_profile_nonce'); ?>
 
             <button type="submit"
@@ -92,28 +108,17 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
         </form>
     </div>
     <?php
-    if ($atts['notifications'] !== 'no') {
-        echo eventadmin_notification_settings_shortcode(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
-    }
     return ob_get_clean();
 }
 
 add_shortcode('eventadmin_profile', 'eventadmin_profile_shortcode');
 
 /**
- * Shortcode [eventadmin_notifications]: which emails a volunteer gets — the "Notifications"
- * tab of the cockpit (also below a standalone [eventadmin_profile]). Two groups in one
- * style: "My shifts" (confirmations for their own sign-ups/cancellations, reminders) and
- * "News from the organizers" (general announcements, department updates). Saved by
- * eventadmin_handle_notification_settings_update(), separately from the profile form.
- *
- * @return string
+ * The two groups of email settings, without form or save button: part of the profile form and
+ * of a standalone [eventadmin_notifications]. Saved by eventadmin_save_notification_settings().
  */
-function eventadmin_notification_settings_shortcode(): string
+function eventadmin_render_notification_fields(int $user_id): void
 {
-    if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
-
-    $user_id           = get_current_user_id();
     $announcements     = get_user_meta($user_id, 'eventadmin_announcements', true) !== '0';
     $email_on_assign   = eventadmin_volunteer_wants_email($user_id, 'assign');
     $email_on_unassign = eventadmin_volunteer_wants_email($user_id, 'unassign');
@@ -128,9 +133,6 @@ function eventadmin_notification_settings_shortcode(): string
     ));
     $linked_departments = eventadmin_get_volunteer_department_ids($user_id);
 
-    $saved = isset($_GET['notifications'], $_GET['_wpnonce']) && $_GET['notifications'] === 'saved'
-        && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'eventadmin_notifications_saved');
-
     $option = static function (string $name, bool $checked, string $label, array $extra = []): void {
         $style = isset($extra['depth']) && $extra['depth'] > 0 ? ' style="padding-left:' . esc_attr((string) ($extra['depth'] * 1.5)) . 'rem;"' : '';
         echo '<label class="eventadmin-pref"' . $style . '>';
@@ -141,19 +143,9 @@ function eventadmin_notification_settings_shortcode(): string
         echo '<span>' . esc_html($label) . '</span>';
         echo '</label>';
     };
-
-    ob_start(); ?>
-    <div class="eventadmin-form-wrapper eventadmin-notification-settings">
-        <?php if ($saved) : ?>
-            <div class="hinweis-box hinweis-box-success">
-                <?php esc_html_e('✅ Your notification settings were saved.', 'eventadmin-volunteer-management'); ?>
-            </div>
-        <?php endif; ?>
-
-        <form method="post" class="eventadmin-form">
+    ?>
             <section class="eventadmin-pref-group">
-                <h3 class="eventadmin-pref-heading"><?php esc_html_e('My shifts', 'eventadmin-volunteer-management'); ?></h3>
-                <p class="eventadmin-pref-intro"><?php esc_html_e('Emails about the shifts you sign up for.', 'eventadmin-volunteer-management'); ?></p>
+                <h3 class="eventadmin-pref-heading"><?php esc_html_e('Emails about my shifts', 'eventadmin-volunteer-management'); ?></h3>
                 <?php
                 $option('eventadmin_email_on_assign', $email_on_assign, __('Confirmation when I sign up for a shift', 'eventadmin-volunteer-management'));
                 $option('eventadmin_email_on_unassign', $email_on_unassign, __('Confirmation when I cancel a shift', 'eventadmin-volunteer-management'));
@@ -191,6 +183,36 @@ function eventadmin_notification_settings_shortcode(): string
                     </div>
                 <?php endif; ?>
             </section>
+    <?php
+}
+
+/**
+ * Shortcode [eventadmin_notifications]: which emails a volunteer gets, on a page of its own
+ * (the profile already contains the same settings). Two groups in one style: "My shifts" (confirmations for their own sign-ups/cancellations, reminders) and
+ * "News from the organizers" (general announcements, department updates). Saved by
+ * eventadmin_handle_notification_settings_update(), separately from the profile form.
+ *
+ * @return string
+ */
+function eventadmin_notification_settings_shortcode(): string
+{
+    if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
+
+    $saved = isset($_GET['notifications'], $_GET['_wpnonce']) && $_GET['notifications'] === 'saved'
+        && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'eventadmin_notifications_saved');
+
+    ob_start(); ?>
+    <div class="eventadmin-form-wrapper eventadmin-settings eventadmin-notification-settings">
+        <?php if ($saved) : ?>
+            <div class="hinweis-box hinweis-box-success">
+                <?php esc_html_e('✅ Your notification settings were saved.', 'eventadmin-volunteer-management'); ?>
+            </div>
+        <?php endif; ?>
+
+        <form method="post" class="eventadmin-form">
+            <div class="eventadmin-settings-cards">
+            <?php eventadmin_render_notification_fields(get_current_user_id()); ?>
+            </div>
 
             <?php wp_nonce_field('eventadmin_notifications_update', 'eventadmin_notifications_nonce'); ?>
             <button type="submit" name="eventadmin_notifications_submit"><?php esc_html_e('Save', 'eventadmin-volunteer-management'); ?></button>
@@ -203,20 +225,12 @@ function eventadmin_notification_settings_shortcode(): string
 add_shortcode('eventadmin_notifications', 'eventadmin_notification_settings_shortcode');
 
 /**
- * Saves the notification settings form (see eventadmin_notification_settings_shortcode()).
+ * Saves the submitted email settings. Callers check the nonce and that the settings were part
+ * of the form: a missing checkbox means "off".
  */
-function eventadmin_handle_notification_settings_update(): void
+function eventadmin_save_notification_settings(int $user_id): void
 {
-    if (!is_user_logged_in() || !isset($_POST['eventadmin_notifications_submit'])) {
-        return;
-    }
-
-    if (!isset($_POST['eventadmin_notifications_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_notifications_nonce'])), 'eventadmin_notifications_update')) {
-        wp_die();
-    }
-
-    $user_id = get_current_user_id();
-
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- checked by the callers
     update_user_meta($user_id, 'eventadmin_announcements', isset($_POST['eventadmin_announcements']) ? 1 : 0);
 
     // Stored as '1'/'0' so an unset meta (accounts from before this setting) still means "on".
@@ -244,10 +258,29 @@ function eventadmin_handle_notification_settings_update(): void
         fn($term_id) => !eventadmin_profile_department_offered($user_id, (int) $term_id)
     );
     eventadmin_save_volunteer_department_ids($user_id, array_merge($posted_departments, $preserved_departments));
+    // phpcs:enable
+}
+
+/**
+ * Saves the notification settings form (see eventadmin_notification_settings_shortcode()).
+ */
+function eventadmin_handle_notification_settings_update(): void
+{
+    if (!is_user_logged_in() || !isset($_POST['eventadmin_notifications_submit'])) {
+        return;
+    }
+
+    if (!isset($_POST['eventadmin_notifications_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['eventadmin_notifications_nonce'])), 'eventadmin_notifications_update')) {
+        wp_die();
+    }
+
+    $user_id = get_current_user_id();
+
+    eventadmin_save_notification_settings($user_id);
 
     wp_safe_redirect(add_query_arg([
         'notifications'  => 'saved',
-        'eventadmin_tab' => 'notifications',
+        'eventadmin_tab' => 'profile',
         '_wpnonce'       => wp_create_nonce('eventadmin_notifications_saved'),
     ], remove_query_arg(['update', 'password_error'])));
     exit;
@@ -294,6 +327,10 @@ function eventadmin_handle_profile_update(): void
     ]);
 
     update_user_meta($user_id, 'eventadmin_phone', $phone);
+
+    if (isset($_POST['eventadmin_with_notifications'])) {
+        eventadmin_save_notification_settings($user_id);
+    }
 
     $redirect_args = [
         'update'         => 'success',
