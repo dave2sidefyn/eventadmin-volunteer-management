@@ -68,19 +68,52 @@
  * ------------------------------------------------------------------------- */
 
 .eventadmin-open-positions .eaop-ressort {
-    margin-bottom: 2rem;
+    margin-bottom: 0.9rem;
     margin-inline-start: calc(var(--eaop-depth, 0) * 1.5rem);
 }
 
 .eventadmin-open-positions .eaop-ressort-title {
     display: flex;
     align-items: baseline;
-    flex-wrap: wrap;
     gap: 0.5rem;
     margin: 0 0 0.75rem;
     padding-bottom: 0.4rem;
     border-bottom: 1px solid #ddd;
     font-size: 1.15rem;
+}
+
+.eventadmin-open-positions summary {
+    display: block; /* no default triangle: the chevron is at the end of the row */
+    cursor: pointer;
+}
+
+.eventadmin-open-positions summary::-webkit-details-marker {
+    display: none;
+}
+
+.eventadmin-open-positions .eaop-ressort-title::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: 0 0 auto;
+    align-self: center;
+    margin: -0.25rem 0.25rem 0 0.35rem;
+    border: solid #555;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.eventadmin-open-positions details[open] .eaop-ressort-title::after {
+    margin-top: 0.2rem;
+    transform: rotate(225deg);
+}
+
+.eventadmin-open-positions details:not([open]) .eaop-ressort-title {
+    margin-bottom: 0;
+}
+
+.eventadmin-open-positions summary:hover .eaop-ressort-name {
+    text-decoration: underline;
 }
 
 .eventadmin-open-positions .eaop-ressort-badge {
