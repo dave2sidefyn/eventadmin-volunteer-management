@@ -31,6 +31,7 @@ function eventadmin_cockpit_shortcode($atts = []): bool|string
     <?php
     // "Log in with a password next time?" — only when password login is enabled and the
     // volunteer hasn't set one or declined (see includes/password-login.php).
+    echo eventadmin_render_passkey_prompt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     echo eventadmin_render_password_prompt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     ?>
     <?php

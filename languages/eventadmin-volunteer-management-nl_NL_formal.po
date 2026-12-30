@@ -6787,3 +6787,86 @@ msgstr "Hoe lang vrijwilligers op hun eigen apparaat ingelogd blijven voordat ze
 #, php-format
 msgid "%d days"
 msgstr "%d dagen"
+
+msgid "This isn't available for your account."
+msgstr "Dit is niet beschikbaar voor uw account."
+
+msgid "You have reached the maximum number of passkeys. Please remove one first."
+msgstr "U hebt het maximale aantal passkeys bereikt. Verwijder er eerst een."
+
+msgid "That didn't work. You can still log in with a link sent by email."
+msgstr "Dat is niet gelukt. U kunt nog steeds inloggen met een link per e-mail."
+
+msgid "That didn't work. Please use the login link by email instead."
+msgstr "Dat is niet gelukt. Gebruik in plaats daarvan de inloglink per e-mail."
+
+msgid "You are not logged in yet. If you haven't set this up on this device, use the login link by email."
+msgstr "U bent nog niet ingelogd. Hebt u dit niet ingesteld op dit apparaat, gebruik dan de inloglink per e-mail."
+
+msgid "Nothing was set up. You can do this any time in your profile."
+msgstr "Er is niets ingesteld. U kunt dit altijd nog doen in uw profiel."
+
+msgid "This device is already set up."
+msgstr "Dit apparaat is al ingesteld."
+
+msgid "this device"
+msgstr "dit apparaat"
+
+msgid "Done! Next time you can log in here with your fingerprint, face or screen lock."
+msgstr "Klaar! De volgende keer kunt u hier inloggen met uw vingerafdruk, gezicht of schermvergrendeling."
+
+msgid "Removed. You can also delete the passkey in your device's password settings."
+msgstr "Verwijderd. U kunt de passkey ook verwijderen in de wachtwoordinstellingen van uw apparaat."
+
+msgid "Already set up login without email?"
+msgstr "Inloggen zonder e-mail al ingesteld?"
+
+msgid "Log in with fingerprint, face or screen lock"
+msgstr "Inloggen met vingerafdruk, gezicht of schermvergrendeling"
+
+msgid "or"
+msgstr "of"
+
+msgid "Log in faster next time?"
+msgstr "Volgende keer sneller inloggen?"
+
+msgid "Use your fingerprint, face or screen lock on this device instead of waiting for an email. Your device calls this a \"passkey\". The login link by email always keeps working."
+msgstr "Gebruik op dit apparaat uw vingerafdruk, gezicht of schermvergrendeling in plaats van op een e-mail te wachten. Uw apparaat noemt dit een \"passkey\" of \"toegangssleutel\". De inloglink per e-mail blijft altijd werken."
+
+msgid "Set up"
+msgstr "Instellen"
+
+msgid "Device"
+msgstr "Apparaat"
+
+#. translators: %s = date
+#, php-format
+msgid "Set up on %s"
+msgstr "Ingesteld op %s"
+
+msgid "Log in without email"
+msgstr "Inloggen zonder e-mail"
+
+msgid "Log in with your fingerprint, face or screen lock. Your device calls this a \"passkey\". We never see your fingerprint or face. Only set this up on your own device. The login link by email always keeps working."
+msgstr "Log in met uw vingerafdruk, gezicht of schermvergrendeling. Uw apparaat noemt dit een \"passkey\" of \"toegangssleutel\". Wij zien uw vingerafdruk of gezicht nooit. Stel dit alleen in op uw eigen apparaat. De inloglink per e-mail blijft altijd werken."
+
+msgid "Your devices"
+msgstr "Uw apparaten"
+
+msgid "Set up on this device"
+msgstr "Instellen op dit apparaat"
+
+msgid "Login without email"
+msgstr "Inloggen zonder e-mail"
+
+msgid "Allow volunteers to also log in with fingerprint, face or screen lock (passkeys)"
+msgstr "Vrijwilligers ook laten inloggen met vingerafdruk, gezicht of schermvergrendeling (passkeys)"
+
+msgid "Good for regulars: after logging in, volunteers are asked once whether they want to set this up on their phone or computer. It is optional, and the login link by email always keeps working. Only for volunteers: with an administrator or manager account you won't see it, so use a volunteer account to try it."
+msgstr "Handig voor vaste vrijwilligers: na het inloggen wordt één keer gevraagd of ze dit op hun telefoon of computer willen instellen. Het is optioneel en de inloglink per e-mail blijft altijd werken. Alleen voor vrijwilligers: met een beheerdersaccount ziet u dit niet, dus probeer het met een vrijwilligersaccount."
+
+msgid "Not available on this website yet: passkeys need a secure address (https://) with a domain name."
+msgstr "Nog niet beschikbaar op deze website: passkeys vereisen een beveiligd adres (https://) met een domeinnaam."
+
+msgid "Regular volunteers can skip the email altogether: turn on Settings → General → \"Login without email\", and they can log in with fingerprint, face or screen lock (a passkey) on their own device. \"Keep volunteers logged in for\" on the same page sets how long they stay logged in."
+msgstr "Vaste vrijwilligers kunnen de e-mail helemaal overslaan: zet Instellingen → Algemeen → \"Inloggen zonder e-mail\" aan, dan kunnen ze op hun eigen apparaat inloggen met vingerafdruk, gezicht of schermvergrendeling (passkey). \"Vrijwilligers ingelogd houden gedurende\" op dezelfde pagina bepaalt hoe lang ze ingelogd blijven."

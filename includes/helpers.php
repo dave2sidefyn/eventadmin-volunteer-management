@@ -590,6 +590,27 @@ function eventadmin_sanitize_login_duration($value): int
 }
 
 /**
+ * Whether the account is nothing but a volunteer. Conveniences that loosen the login (longer
+ * sessions, passkeys) are limited to these: anyone with more rights keeps WordPress's defaults.
+ *
+ * @param WP_User $user
+ * @return bool
+ */
+function eventadmin_user_is_only_volunteer(WP_User $user): bool
+{
+    if (!in_array('eventadmin_volunteer', (array) $user->roles, true)) {
+        return false;
+    }
+    foreach (['edit_posts', 'manage_options', 'eventadmin_manage_shifts', 'eventadmin_manage_volunteers', 'eventadmin_manage_departments'] as $capability) {
+        if (user_can($user, $capability)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/**
  * Keeps volunteers logged in for the time set under Settings → General → Registration, so
  * regulars don't need a login link every two weeks. Only accounts that are nothing but
  * volunteers: anyone with more rights keeps the normal, shorter session. Only ever extends,
@@ -609,16 +630,8 @@ function eventadmin_volunteer_login_duration($length, $user_id, $remember): int
     }
 
     $user = get_userdata((int) $user_id);
-    if (!$user || !in_array('eventadmin_volunteer', (array) $user->roles, true)) {
-        return $length;
-    }
-    foreach (['edit_posts', 'manage_options', 'eventadmin_manage_shifts', 'eventadmin_manage_volunteers', 'eventadmin_manage_departments'] as $capability) {
-        if (user_can($user, $capability)) {
-            return $length;
-        }
-    }
 
-    return max($length, $days * DAY_IN_SECONDS);
+    return $user && eventadmin_user_is_only_volunteer($user) ? max($length, $days * DAY_IN_SECONDS) : $length;
 }
 
 add_filter('auth_cookie_expiration', 'eventadmin_volunteer_login_duration', 10, 3);

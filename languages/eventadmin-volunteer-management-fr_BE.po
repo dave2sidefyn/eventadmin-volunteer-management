@@ -6871,3 +6871,86 @@ msgstr "Durée pendant laquelle les bénévoles restent connectés sur leur prop
 #, php-format
 msgid "%d days"
 msgstr "%d jours"
+
+msgid "This isn't available for your account."
+msgstr "Cette fonction n’est pas disponible pour votre compte."
+
+msgid "You have reached the maximum number of passkeys. Please remove one first."
+msgstr "Vous avez atteint le nombre maximal de clés d’accès. Veuillez d’abord en retirer une."
+
+msgid "That didn't work. You can still log in with a link sent by email."
+msgstr "Cela n’a pas fonctionné. Vous pouvez toujours vous connecter avec un lien envoyé par e-mail."
+
+msgid "That didn't work. Please use the login link by email instead."
+msgstr "Cela n’a pas fonctionné. Veuillez utiliser le lien de connexion par e-mail."
+
+msgid "You are not logged in yet. If you haven't set this up on this device, use the login link by email."
+msgstr "Vous n’êtes pas encore connecté. Si vous n’avez pas configuré cette option sur cet appareil, utilisez le lien de connexion par e-mail."
+
+msgid "Nothing was set up. You can do this any time in your profile."
+msgstr "Rien n’a été configuré. Vous pouvez le faire à tout moment dans votre profil."
+
+msgid "This device is already set up."
+msgstr "Cet appareil est déjà configuré."
+
+msgid "this device"
+msgstr "cet appareil"
+
+msgid "Done! Next time you can log in here with your fingerprint, face or screen lock."
+msgstr "C’est fait ! La prochaine fois, vous pourrez vous connecter ici avec votre empreinte, votre visage ou le verrouillage de l’écran."
+
+msgid "Removed. You can also delete the passkey in your device's password settings."
+msgstr "Retiré. Vous pouvez aussi supprimer la clé d’accès dans les réglages de mots de passe de votre appareil."
+
+msgid "Already set up login without email?"
+msgstr "Connexion sans e-mail déjà configurée ?"
+
+msgid "Log in with fingerprint, face or screen lock"
+msgstr "Se connecter avec l’empreinte, le visage ou le verrouillage de l’écran"
+
+msgid "or"
+msgstr "ou"
+
+msgid "Log in faster next time?"
+msgstr "Se connecter plus vite la prochaine fois ?"
+
+msgid "Use your fingerprint, face or screen lock on this device instead of waiting for an email. Your device calls this a \"passkey\". The login link by email always keeps working."
+msgstr "Utilisez votre empreinte, votre visage ou le verrouillage de l’écran sur cet appareil au lieu d’attendre un e-mail. Votre appareil appelle cela une « clé d’accès » (passkey). Le lien de connexion par e-mail fonctionne toujours."
+
+msgid "Set up"
+msgstr "Configurer"
+
+msgid "Device"
+msgstr "Appareil"
+
+#. translators: %s = date
+#, php-format
+msgid "Set up on %s"
+msgstr "Configuré le %s"
+
+msgid "Log in without email"
+msgstr "Se connecter sans e-mail"
+
+msgid "Log in with your fingerprint, face or screen lock. Your device calls this a \"passkey\". We never see your fingerprint or face. Only set this up on your own device. The login link by email always keeps working."
+msgstr "Connectez-vous avec votre empreinte, votre visage ou le verrouillage de l’écran. Votre appareil appelle cela une « clé d’accès » (passkey). Nous ne voyons jamais votre empreinte ni votre visage. Ne configurez cela que sur votre propre appareil. Le lien de connexion par e-mail fonctionne toujours."
+
+msgid "Your devices"
+msgstr "Vos appareils"
+
+msgid "Set up on this device"
+msgstr "Configurer sur cet appareil"
+
+msgid "Login without email"
+msgstr "Connexion sans e-mail"
+
+msgid "Allow volunteers to also log in with fingerprint, face or screen lock (passkeys)"
+msgstr "Permettre aussi aux bénévoles de se connecter avec leur empreinte, leur visage ou le verrouillage de l’écran (clés d’accès)"
+
+msgid "Good for regulars: after logging in, volunteers are asked once whether they want to set this up on their phone or computer. It is optional, and the login link by email always keeps working. Only for volunteers: with an administrator or manager account you won't see it, so use a volunteer account to try it."
+msgstr "Pratique pour les habitués : après la connexion, les bénévoles se voient demander une fois s’ils souhaitent configurer cela sur leur téléphone ou leur ordinateur. C’est facultatif, et le lien de connexion par e-mail fonctionne toujours. Uniquement pour les bénévoles : avec un compte administrateur ou gestionnaire, vous ne le verrez pas ; utilisez un compte bénévole pour l’essayer."
+
+msgid "Not available on this website yet: passkeys need a secure address (https://) with a domain name."
+msgstr "Pas encore disponible sur ce site : les clés d’accès nécessitent une adresse sécurisée (https://) avec un nom de domaine."
+
+msgid "Regular volunteers can skip the email altogether: turn on Settings → General → \"Login without email\", and they can log in with fingerprint, face or screen lock (a passkey) on their own device. \"Keep volunteers logged in for\" on the same page sets how long they stay logged in."
+msgstr "Les bénévoles réguliers peuvent se passer complètement de l’e-mail : activez Réglages → Général → « Connexion sans e-mail », et ils pourront se connecter sur leur propre appareil avec leur empreinte, leur visage ou le verrouillage de l’écran (clé d’accès). « Garder les bénévoles connectés pendant », sur la même page, définit combien de temps ils restent connectés."

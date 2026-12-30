@@ -670,6 +670,7 @@ function eventadmin_registration_form_shortcode($atts = []): bool|string
                         <button type="submit" name="eventadmin_login_action" value="link"><?php esc_html_e('Email me a login link', 'eventadmin-volunteer-management'); ?></button>
                     <?php endif; ?>
                 </form>
+                <?php echo eventadmin_passkey_login_button_html($signup_url); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
             </div>
             <?php if ($self_registration) : ?>
             <div class="eventadmin-view" data-eventadmin-view="signup"<?php echo $show_login_view ? ' hidden' : ''; ?>>
