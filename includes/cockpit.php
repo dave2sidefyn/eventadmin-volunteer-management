@@ -31,6 +31,7 @@ function eventadmin_cockpit_shortcode($atts = []): bool|string
     <?php
     // "Log in with a password next time?" — only when password login is enabled and the
     // volunteer hasn't set one or declined (see includes/password-login.php).
+    echo eventadmin_render_passkey_prompt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     echo eventadmin_render_password_prompt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     ?>
     <?php
@@ -99,6 +100,11 @@ function eventadmin_enqueue_cockpit_scripts(): void
         'i18n' => [
             'assign' => esc_html__('Sign up for this shift', 'eventadmin-volunteer-management'),
             'unassign' => esc_html__('Cancel my sign-up', 'eventadmin-volunteer-management'),
+            'next_shift' => __('Next shift', 'eventadmin-volunteer-management'),
+            /* translators: %d = number of shifts */
+            'show_all_shifts' => __('Show all %d shifts', 'eventadmin-volunteer-management'),
+            'show_fewer' => __('Show fewer', 'eventadmin-volunteer-management'),
+            'copied' => __('Copied', 'eventadmin-volunteer-management'),
             'unknown_error' => esc_html__('Unknown error', 'eventadmin-volunteer-management'),
             'unassign_disabled' => sprintf(
                 /* translators: %d = hours before shift start */

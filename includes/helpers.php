@@ -590,6 +590,27 @@ function eventadmin_sanitize_login_duration($value): int
 }
 
 /**
+ * Whether the account is nothing but a volunteer. Conveniences that loosen the login (longer
+ * sessions, passkeys) are limited to these: anyone with more rights keeps WordPress's defaults.
+ *
+ * @param WP_User $user
+ * @return bool
+ */
+function eventadmin_user_is_only_volunteer(WP_User $user): bool
+{
+    if (!in_array('eventadmin_volunteer', (array) $user->roles, true)) {
+        return false;
+    }
+    foreach (['edit_posts', 'manage_options', 'eventadmin_manage_shifts', 'eventadmin_manage_volunteers', 'eventadmin_manage_departments'] as $capability) {
+        if (user_can($user, $capability)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/**
  * Keeps volunteers logged in for the time set under Settings → General → Registration, so
  * regulars don't need a login link every two weeks. Only accounts that are nothing but
  * volunteers: anyone with more rights keeps the normal, shorter session. Only ever extends,
@@ -609,16 +630,8 @@ function eventadmin_volunteer_login_duration($length, $user_id, $remember): int
     }
 
     $user = get_userdata((int) $user_id);
-    if (!$user || !in_array('eventadmin_volunteer', (array) $user->roles, true)) {
-        return $length;
-    }
-    foreach (['edit_posts', 'manage_options', 'eventadmin_manage_shifts', 'eventadmin_manage_volunteers', 'eventadmin_manage_departments'] as $capability) {
-        if (user_can($user, $capability)) {
-            return $length;
-        }
-    }
 
-    return max($length, $days * DAY_IN_SECONDS);
+    return $user && eventadmin_user_is_only_volunteer($user) ? max($length, $days * DAY_IN_SECONDS) : $length;
 }
 
 add_filter('auth_cookie_expiration', 'eventadmin_volunteer_login_duration', 10, 3);
@@ -961,6 +974,66 @@ function eventadmin_profile_department_offered(int $user_id, int $term_id): bool
 }
 
 /**
+ * A shift's departments. Unlike wp_get_post_terms() this uses WordPress's cache, which matters
+ * on pages that go through hundreds of shifts.
+ *
+ * @param int $shift_id
+ * @return WP_Term[]
+ */
+function eventadmin_get_shift_departments(int $shift_id): array
+{
+    $terms = get_the_terms($shift_id, 'eventadmin_shift_category');
+
+    return is_array($terms) ? array_values($terms) : [];
+}
+
+/**
+ * @param int $shift_id
+ * @return int[]
+ */
+function eventadmin_get_shift_department_ids(int $shift_id): array
+{
+    return array_map(static fn($term) => (int) $term->term_id, eventadmin_get_shift_departments($shift_id));
+}
+
+/**
+ * All published shifts except those that ended before yesterday, with everything the volunteer
+ * pages need already loaded (details, departments, assigned people) instead of one query per
+ * shift. Deliberately a day generous: whether a shift is over right now is up to the caller
+ * (eventadmin_shift_has_ended()). Shifts without a date are included.
+ *
+ * @return WP_Post[]
+ */
+function eventadmin_get_current_shifts(): array
+{
+    global $wpdb;
+
+    // Dates are stored as "Y-m-d H:i:s" or "Y-m-dTH:i"; both compare correctly with a plain date.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WP_Query can't express "end, or else start"
+    $ids = $wpdb->get_col($wpdb->prepare(
+        "SELECT DISTINCT p.ID FROM {$wpdb->posts} p
+         LEFT JOIN {$wpdb->postmeta} s ON s.post_id = p.ID AND s.meta_key = 'shift_start'
+         LEFT JOIN {$wpdb->postmeta} e ON e.post_id = p.ID AND e.meta_key = 'shift_end'
+         WHERE p.post_type = 'eventadmin_shift' AND p.post_status = 'publish'
+         AND COALESCE(NULLIF(e.meta_value, ''), NULLIF(s.meta_value, ''), '9999') >= %s",
+        wp_date('Y-m-d', time() - DAY_IN_SECONDS)
+    ));
+    if (!$ids) {
+        return []; // an empty post__in would mean "all posts"
+    }
+
+    $shifts = get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1, 'post__in' => array_map('intval', $ids)]);
+
+    $user_ids = [];
+    foreach ($shifts as $shift) {
+        $user_ids = array_merge($user_ids, eventadmin_get_shift_assigned_user_ids($shift->ID));
+    }
+    cache_users(array_unique($user_ids));
+
+    return $shifts;
+}
+
+/**
  * Whether a volunteer may see (and sign up for) a shift under the "Shifts per department"
  * setting. Shifts without a department are never restricted.
  *
@@ -975,12 +1048,9 @@ function eventadmin_volunteer_can_see_shift(int $user_id, int $shift_id): bool
         return true;
     }
 
-    $shift_terms = wp_get_post_terms($shift_id, 'eventadmin_shift_category', ['fields' => 'ids']);
-    if (empty($shift_terms) || is_wp_error($shift_terms)) {
-        return true;
-    }
+    $shift_terms = eventadmin_get_shift_department_ids($shift_id);
 
-    return (bool) array_intersect(array_map('absint', $shift_terms), $allowed);
+    return $shift_terms === [] || (bool) array_intersect($shift_terms, $allowed);
 }
 
 /**

@@ -274,3 +274,98 @@
 .eventadmin-credit a {
     color: inherit;
 }
+
+/* Passkeys (includes/passkeys.php): login button, profile section, banner messages */
+.eventadmin-form button.eventadmin-button-secondary {
+    background: #fff;
+    color: #0073aa;
+    border: 1px solid #0073aa;
+}
+
+.eventadmin-form button.eventadmin-button-secondary:hover {
+    background: #e8f4fa;
+    color: #005d88;
+}
+
+.eventadmin-form button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.eventadmin-passkey-login {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.eventadmin-passkey-login .eventadmin-passkey-intro {
+    margin: 0;
+}
+
+/* On a device that has used a passkey here before: first and main button */
+.eventadmin-passkey-login.is-main {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.eventadmin-passkey-login:not(.is-main) .eventadmin-passkey-or,
+.eventadmin-passkey-login.is-main .eventadmin-passkey-intro {
+    display: none;
+}
+
+.eventadmin-passkey-or {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+    color: #50575e;
+}
+
+.eventadmin-passkey-or::before,
+.eventadmin-passkey-or::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #ddd;
+}
+
+.eventadmin-passkey-profile {
+    margin-top: 1.8rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ddd;
+}
+
+.eventadmin-passkey-list {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.eventadmin-passkey-list:empty {
+    display: none;
+}
+
+.eventadmin-passkey-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.eventadmin-passkey-message {
+    margin: 1rem 0 0 !important;
+}
+
+[data-eventadmin-passkey][hidden],
+[data-eventadmin-passkey] button[hidden],
+.eventadmin-password-prompt[hidden],
+.eventadmin-passkey-message[hidden] {
+    display: none;
+}

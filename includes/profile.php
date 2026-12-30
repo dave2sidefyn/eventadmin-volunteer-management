@@ -90,6 +90,7 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
             <button type="submit"
                     name="eventadmin_profile_submit"><?php esc_html_e('Save', 'eventadmin-volunteer-management'); ?></button>
         </form>
+        <?php echo eventadmin_passkey_profile_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
     </div>
     <?php
     if ($atts['notifications'] !== 'no') {

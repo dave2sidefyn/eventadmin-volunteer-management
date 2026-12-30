@@ -85,7 +85,7 @@ function eventadmin_order_categories_hierarchically(array $categories, int $pare
  */
 function eventadmin_shift_is_hidden_from_volunteers(int $shift_id): bool
 {
-    $term_ids = wp_get_post_terms($shift_id, 'eventadmin_shift_category', ['fields' => 'ids']);
+    $term_ids = eventadmin_get_shift_department_ids($shift_id);
     if (empty($term_ids)) {
         return false;
     }
@@ -159,8 +159,7 @@ function eventadmin_shiftselector_page_department_ids($atts): ?array
  */
 function eventadmin_shift_in_departments(int $shift_id, array $department_ids): bool
 {
-    $shift_terms = wp_get_post_terms($shift_id, 'eventadmin_shift_category', ['fields' => 'ids']);
-    return !is_wp_error($shift_terms) && (bool) array_intersect(array_map('absint', $shift_terms), $department_ids);
+    return (bool) array_intersect(eventadmin_get_shift_department_ids($shift_id), $department_ids);
 }
 
 /**
@@ -179,7 +178,7 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
     if (!eventadmin_current_user_may_volunteer()) return eventadmin_volunteer_access_notice();
 
     $current_user_id = get_current_user_id();
-    $shifts = get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1]);
+    $shifts = eventadmin_get_current_shifts();
 
     $page_department_ids    = eventadmin_shiftselector_page_department_ids($atts);
     $allowed_department_ids = eventadmin_get_volunteer_allowed_department_ids($current_user_id);
@@ -236,6 +235,9 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         }
     }
     echo '</div>';
+    // Only the next few are shown at first (assets/js/cockpit.js); without JavaScript all are.
+    echo '<button type="button" class="eventadmin-toggle-my-shifts" aria-controls="section-my-shifts" hidden></button>';
+    echo eventadmin_calendar_feed_html($current_user_id, !empty($my_shifts)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     if (empty($my_shifts) && !empty($available_shifts)) {
         echo '<p><a class="eventadmin-find-shift" href="#section-open-shifts">' . esc_html__('Find a shift', 'eventadmin-volunteer-management') . '</a></p>';
     }
@@ -262,7 +264,7 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         if (!empty($categories) && in_array('category_filter', $enabled_filters, true)) {
             $shift_term_ids = [];
             foreach (array_merge($available_shifts, $full_shifts) as $shift) {
-                $shift_term_ids[$shift->ID] = wp_get_post_terms($shift->ID, 'eventadmin_shift_category', ['fields' => 'ids']);
+                $shift_term_ids[$shift->ID] = eventadmin_get_shift_department_ids($shift->ID);
             }
 
             echo '<select id="shift-category-filter" aria-label="' . esc_attr__('Department', 'eventadmin-volunteer-management') . '">';
@@ -355,7 +357,7 @@ function eventadmin_render_shift($shift, $user_id, $is_full = false): void
     $max = (int)get_post_meta($shift->ID, 'max_volunteers', true);
     $current = eventadmin_count_assignments($shift->ID);
     $is_assigned = get_post_meta($shift->ID, 'assigned_user_' . $user_id, true);
-    $terms = wp_get_post_terms($shift->ID, 'eventadmin_shift_category');
+    $terms = eventadmin_get_shift_departments($shift->ID);
     $cat_classes = [];
     foreach ($terms as $term) {
         if (!eventadmin_is_shift_category_hidden($term->term_id)) {
@@ -377,7 +379,7 @@ function eventadmin_render_shift($shift, $user_id, $is_full = false): void
 
     $hours_left = (strtotime($start) - time()) / 3600;
     $date_label = date_i18n(get_option('date_format'), strtotime($start));
-    echo '<div class="shift-box" data-category="' . esc_attr($data_attr) . '" data-shift-date="' . esc_attr(substr($start, 0, 10)) . '" data-date-label="' . esc_attr($date_label) . '" data-shift-id="' . esc_attr($shift->ID) . '" data-hours-left="' . esc_attr(floor($hours_left)) . '">';
+    echo '<div class="shift-box" data-category="' . esc_attr($data_attr) . '" data-shift-date="' . esc_attr(substr($start, 0, 10)) . '" data-date-label="' . esc_attr($date_label) . '" data-month-label="' . esc_attr(date_i18n('F Y', strtotime($start))) . '" data-shift-id="' . esc_attr($shift->ID) . '" data-hours-left="' . esc_attr(floor($hours_left)) . '">';
 
     echo '<div class="shift-card-header">';
     echo '<div class="shift-datetime" data-start="' . esc_attr($start) . '">' . esc_html(eventadmin_get_formatted_zeitraum($start, $end)) . '</div>';
