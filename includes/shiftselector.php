@@ -222,6 +222,10 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
 
     ob_start();
 
+    // Wrappers for the wider layouts in cockpit.css, which follow the width the theme gives
+    // the plugin (container queries), not the screen width.
+    echo '<div class="eventadmin-shifts"><div class="eventadmin-shifts-layout">';
+    echo '<div class="eventadmin-my-shifts">';
     echo '<h2>' . esc_html__('My shifts', 'eventadmin-volunteer-management') . '</h2>';
     echo '<div id="section-my-shifts" class="shift-section">';
     if (empty($my_shifts)) {
@@ -236,6 +240,9 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         echo '<p><a class="eventadmin-find-shift" href="#section-open-shifts">' . esc_html__('Find a shift', 'eventadmin-volunteer-management') . '</a></p>';
     }
 
+    echo '</div>'; // .eventadmin-my-shifts
+
+    echo '<div class="eventadmin-offered-shifts">';
     echo '<div class="shift-section-header">';
     echo '<h2>' . esc_html__('Available shifts', 'eventadmin-volunteer-management') . '</h2>';
     if (!empty($available_shifts)) {
@@ -331,6 +338,8 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         }
         echo '</div>';
     }
+
+    echo '</div></div></div>'; // .eventadmin-offered-shifts, .eventadmin-shifts-layout, .eventadmin-shifts
 
     echo eventadmin_credit_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts
 

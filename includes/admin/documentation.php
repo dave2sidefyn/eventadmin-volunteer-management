@@ -298,7 +298,7 @@ function eventadmin_plugin_documentation_page()
         <?php
         eventadmin_doc_screenshot(
             'volunteer-available-shifts.webp',
-            __('The [eventadmin] page as a logged-in volunteer sees it: shifts they\'ve already joined at the top ("My shifts"), then everything still open to sign up for below — department, time, spots left, and who else is already on it.', 'eventadmin-volunteer-management'),
+            __('The [eventadmin] page as a logged-in volunteer sees it on a wide page: everything still open to sign up for — department, time, spots left, and who else is already on it — with the shifts they\'ve already joined ("My shifts") beside it. Where the page is narrower, e.g. on a phone, "My shifts" comes first.', 'eventadmin-volunteer-management'),
             $eventadmin_doc_public_page_url,
             $eventadmin_doc_public_page_url ? __('Open your volunteer page', 'eventadmin-volunteer-management') : null,
             true

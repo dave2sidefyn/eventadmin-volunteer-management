@@ -1957,16 +1957,8 @@ msgstr ""
 "inscrit."
 
 #: includes/admin/documentation.php:299
-msgid ""
-"The [eventadmin] page as a logged-in volunteer sees it: shifts they've "
-"already joined at the top (\"My shifts\"), then everything still open to "
-"sign up for below — department, time, spots left, and who else is already on "
-"it."
-msgstr ""
-"La page [eventadmin] telle qu'un bénévole connecté la voit : en haut les "
-"créneaux auxquels il s'est déjà inscrit (« Mes créneaux »), puis en dessous "
-"tout ce qui reste ouvert — département, horaire, places restantes et qui "
-"d'autre y participe déjà."
+msgid "The [eventadmin] page as a logged-in volunteer sees it on a wide page: everything still open to sign up for — department, time, spots left, and who else is already on it — with the shifts they've already joined (\"My shifts\") beside it. Where the page is narrower, e.g. on a phone, \"My shifts\" comes first."
+msgstr "La page [eventadmin] telle qu'un bénévole connecté la voit sur une page large : tout ce qui reste ouvert — département, horaire, places restantes et qui d'autre y participe déjà — avec, à côté, les créneaux auxquels il s'est déjà inscrit (« Mes créneaux »). Si la page est plus étroite, par exemple sur un téléphone, « Mes créneaux » s'affiche en premier."
 
 #: includes/admin/documentation.php:301
 msgid "Open your volunteer page"

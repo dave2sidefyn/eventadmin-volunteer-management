@@ -1937,16 +1937,8 @@ msgstr ""
 "ser hvordan hver frivillig registrerte seg."
 
 #: includes/admin/documentation.php:299
-msgid ""
-"The [eventadmin] page as a logged-in volunteer sees it: shifts they've "
-"already joined at the top (\"My shifts\"), then everything still open to "
-"sign up for below — department, time, spots left, and who else is already on "
-"it."
-msgstr ""
-"[eventadmin]-siden slik en innlogget frivillig ser den: øverst vaktene de "
-"allerede har meldt seg på («Mine vakter»), under det alt som fortsatt er "
-"åpent for påmelding — avdeling, tidspunkt, ledige plasser og hvem andre som "
-"allerede er med."
+msgid "The [eventadmin] page as a logged-in volunteer sees it on a wide page: everything still open to sign up for — department, time, spots left, and who else is already on it — with the shifts they've already joined (\"My shifts\") beside it. Where the page is narrower, e.g. on a phone, \"My shifts\" comes first."
+msgstr "[eventadmin]-siden slik en innlogget frivillig ser den på en bred side: alt som fortsatt er åpent for påmelding — avdeling, tidspunkt, ledige plasser og hvem andre som allerede er med — med vaktene de allerede har meldt seg på («Mine vakter») ved siden av. Er siden smalere, for eksempel på mobil, kommer «Mine vakter» først."
 
 #: includes/admin/documentation.php:301
 msgid "Open your volunteer page"
