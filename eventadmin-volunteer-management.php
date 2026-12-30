@@ -41,6 +41,7 @@ require_once plugin_dir_path(__FILE__) . 'includes/registration.php';
 require_once plugin_dir_path(__FILE__) . 'includes/password-login.php';
 require_once plugin_dir_path(__FILE__) . 'includes/passkeys.php';
 require_once plugin_dir_path(__FILE__) . 'includes/shiftselector.php';
+require_once plugin_dir_path(__FILE__) . 'includes/calendar-feed.php';
 require_once plugin_dir_path(__FILE__) . 'includes/open-positions.php';
 require_once plugin_dir_path(__FILE__) . 'includes/helpers.php';
 require_once plugin_dir_path(__FILE__) . 'includes/notifications.php';

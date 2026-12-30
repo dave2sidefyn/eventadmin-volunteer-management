@@ -6577,3 +6577,49 @@ msgstr "Ikke tilgjengelig på dette nettstedet ennå: passnøkler krever en sikk
 
 msgid "Regular volunteers can skip the email altogether: turn on Settings → General → \"Login without email\", and they can log in with fingerprint, face or screen lock (a passkey) on their own device. \"Keep volunteers logged in for\" on the same page sets how long they stay logged in."
 msgstr "Faste frivillige kan hoppe over e-posten helt: slå på Innstillinger → Generelt → «Innlogging uten e-post», så kan de logge inn på sin egen enhet med fingeravtrykk, ansikt eller skjermlås (passnøkkel). «Hold frivillige innlogget i» på samme side bestemmer hvor lenge de forblir innlogget."
+
+msgid "Next shift"
+msgstr "Neste vakt"
+
+#. translators: %d = number of shifts
+#, php-format
+msgid "Show all %d shifts"
+msgstr "Vis alle %d vakter"
+
+msgid "Show fewer"
+msgstr "Vis færre"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+#. translators: %s = name of the website
+#, php-format
+msgid "My shifts – %s"
+msgstr "Mine vakter – %s"
+
+msgid "Add to my calendar"
+msgstr "Legg til i kalenderen min"
+
+msgid "Your shifts appear in your own calendar. Changes follow by themselves, depending on the calendar app within a few hours or a day."
+msgstr "Vaktene dine vises i din egen kalender. Endringer følger av seg selv, innen noen timer eller en dag avhengig av kalenderappen."
+
+msgid "iPhone, iPad or Mac"
+msgstr "iPhone, iPad eller Mac"
+
+msgid "Google Calendar (on a computer)"
+msgstr "Google Kalender (på en datamaskin)"
+
+msgid "Other calendars: add this address as a calendar subscription"
+msgstr "Andre kalendere: legg til denne adressen som kalenderabonnement"
+
+msgid "Copy address"
+msgstr "Kopier adressen"
+
+msgid "This address is personal. Anyone who has it can see your shifts."
+msgstr "Denne adressen er personlig. Alle som har den, kan se vaktene dine."
+
+msgid "How do volunteers keep track of many shifts?"
+msgstr "Hvordan holder frivillige oversikt over mange vakter?"
+
+msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
+msgstr "På frivilligsiden starter «Mine vakter» med neste vakt, viser de følgende per måned og resten bak «Vis alle». Med «Legg til i kalenderen min» kan frivillige også abonnere på vaktene sine på telefonen eller datamaskinen: nye, flyttede og avlyste vakter oppdateres da av seg selv. Hver frivillig får en personlig adresse som bare inneholder egne vakter."

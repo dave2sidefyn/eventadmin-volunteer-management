@@ -6872,3 +6872,49 @@ msgstr "Nog niet beschikbaar op deze website: passkeys vereisen een beveiligd ad
 
 msgid "Regular volunteers can skip the email altogether: turn on Settings → General → \"Login without email\", and they can log in with fingerprint, face or screen lock (a passkey) on their own device. \"Keep volunteers logged in for\" on the same page sets how long they stay logged in."
 msgstr "Vaste vrijwilligers kunnen de e-mail helemaal overslaan: zet Instellingen → Algemeen → \"Inloggen zonder e-mail\" aan, dan kunnen ze op hun eigen apparaat inloggen met vingerafdruk, gezicht of schermvergrendeling (passkey). \"Vrijwilligers ingelogd houden gedurende\" op dezelfde pagina bepaalt hoe lang ze ingelogd blijven."
+
+msgid "Next shift"
+msgstr "Volgende dienst"
+
+#. translators: %d = number of shifts
+#, php-format
+msgid "Show all %d shifts"
+msgstr "Alle %d diensten tonen"
+
+msgid "Show fewer"
+msgstr "Minder tonen"
+
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#. translators: %s = name of the website
+#, php-format
+msgid "My shifts – %s"
+msgstr "Mijn diensten – %s"
+
+msgid "Add to my calendar"
+msgstr "Aan mijn agenda toevoegen"
+
+msgid "Your shifts appear in your own calendar. Changes follow by themselves, depending on the calendar app within a few hours or a day."
+msgstr "Je diensten verschijnen in je eigen agenda. Wijzigingen volgen vanzelf, afhankelijk van de agenda-app binnen enkele uren of een dag."
+
+msgid "iPhone, iPad or Mac"
+msgstr "iPhone, iPad of Mac"
+
+msgid "Google Calendar (on a computer)"
+msgstr "Google Agenda (op een computer)"
+
+msgid "Other calendars: add this address as a calendar subscription"
+msgstr "Andere agenda's: voeg dit adres toe als agenda-abonnement"
+
+msgid "Copy address"
+msgstr "Adres kopiëren"
+
+msgid "This address is personal. Anyone who has it can see your shifts."
+msgstr "Dit adres is persoonlijk. Iedereen die het heeft, kan je diensten zien."
+
+msgid "How do volunteers keep track of many shifts?"
+msgstr "Hoe houden vrijwilligers het overzicht bij veel diensten?"
+
+msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
+msgstr "Op de vrijwilligerspagina begint \"Mijn diensten\" met de volgende dienst, toont de daaropvolgende per maand en bewaart de rest achter \"Alle diensten tonen\". Met \"Aan mijn agenda toevoegen\" kunnen vrijwilligers zich ook op hun telefoon of computer op hun diensten abonneren: nieuwe, verplaatste en geannuleerde diensten worden dan vanzelf bijgewerkt. Elke vrijwilliger krijgt een persoonlijk adres met alleen de eigen diensten."

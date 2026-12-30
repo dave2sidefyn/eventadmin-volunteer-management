@@ -234,3 +234,17 @@ input.button:hover {
     .eventadmin-my-shifts .shift-section { margin-bottom: 0; }
     .eventadmin-find-shift { display: none; }
 }
+
+/* "My shifts": next shift first, the rest on request, calendar subscription */
+#section-my-shifts .shift-box.is-next { border-left: 4px solid #0073aa; }
+.eventadmin-my-shifts .shift-section > .shift-day-heading:first-child { margin-top: 0; }
+.eventadmin-toggle-my-shifts, .eventadmin-calendar-copy { padding: .55rem .9rem; border: 1px solid #0073aa; border-radius: 4px; background: #fff; color: #0073aa; font: inherit; font-size: .95rem; cursor: pointer; }
+.eventadmin-toggle-my-shifts { width: 100%; margin-bottom: 1rem; }
+.eventadmin-toggle-my-shifts:hover, .eventadmin-calendar-copy:hover { background: #e8f4fa; }
+.eventadmin-toggle-my-shifts[hidden], .eventadmin-calendar-feed[hidden] { display: none !important; }
+.eventadmin-calendar-feed { margin: 0 0 2rem; font-size: .95rem; }
+.eventadmin-calendar-feed summary { cursor: pointer; color: #0073aa; font-weight: 600; }
+.eventadmin-calendar-feed p { margin: .7rem 0; }
+.eventadmin-calendar-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.eventadmin-calendar-feed input { display: block; width: 100%; box-sizing: border-box; margin: .3rem 0 .5rem; padding: .5rem; border: 1px solid #ccc; border-radius: 4px; font-size: .85rem; }
+.eventadmin-calendar-note { font-size: .85rem; color: #50575e; }

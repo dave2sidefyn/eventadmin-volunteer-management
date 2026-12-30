@@ -6930,3 +6930,49 @@ msgstr "Auf dieser Website noch nicht verfügbar: Passkeys brauchen eine sichere
 
 msgid "Regular volunteers can skip the email altogether: turn on Settings → General → \"Login without email\", and they can log in with fingerprint, face or screen lock (a passkey) on their own device. \"Keep volunteers logged in for\" on the same page sets how long they stay logged in."
 msgstr "Regelmässige Volunteers können ganz auf die E-Mail verzichten: Schalte Einstellungen → Allgemein → «Anmeldung ohne E-Mail» ein, dann können sie sich auf ihrem eigenen Gerät mit Fingerabdruck, Gesicht oder Displaysperre (Passkey) anmelden. «Volunteers angemeldet lassen für» auf derselben Seite legt fest, wie lange sie angemeldet bleiben."
+
+msgid "Next shift"
+msgstr "Nächste Schicht"
+
+#. translators: %d = number of shifts
+#, php-format
+msgid "Show all %d shifts"
+msgstr "Alle %d Schichten anzeigen"
+
+msgid "Show fewer"
+msgstr "Weniger anzeigen"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+#. translators: %s = name of the website
+#, php-format
+msgid "My shifts – %s"
+msgstr "Meine Schichten – %s"
+
+msgid "Add to my calendar"
+msgstr "In meinen Kalender"
+
+msgid "Your shifts appear in your own calendar. Changes follow by themselves, depending on the calendar app within a few hours or a day."
+msgstr "Deine Schichten erscheinen in deinem eigenen Kalender. Änderungen kommen von selbst nach, je nach Kalender-App innert Stunden oder eines Tages."
+
+msgid "iPhone, iPad or Mac"
+msgstr "iPhone, iPad oder Mac"
+
+msgid "Google Calendar (on a computer)"
+msgstr "Google Kalender (am Computer)"
+
+msgid "Other calendars: add this address as a calendar subscription"
+msgstr "Andere Kalender: diese Adresse als Kalender-Abo hinzufügen"
+
+msgid "Copy address"
+msgstr "Adresse kopieren"
+
+msgid "This address is personal. Anyone who has it can see your shifts."
+msgstr "Diese Adresse ist persönlich. Wer sie hat, sieht deine Schichten."
+
+msgid "How do volunteers keep track of many shifts?"
+msgstr "Wie behalten Volunteers bei vielen Schichten den Überblick?"
+
+msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
+msgstr "Auf der Volunteer-Seite beginnt «Meine Schichten» mit der nächsten Schicht, zeigt die folgenden nach Monat und den Rest hinter «Alle anzeigen». Mit «In meinen Kalender» können Volunteers ihre Schichten auch auf dem Handy oder Computer abonnieren: Neue, verschobene und abgesagte Schichten aktualisieren sich dann in ihrem Kalender von selbst. Alle Volunteers erhalten eine persönliche Adresse, die nur ihre eigenen Schichten enthält."

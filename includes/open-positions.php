@@ -98,7 +98,9 @@ function eventadmin_open_positions_shortcode($atts): string
 
     wp_enqueue_style('eventadmin-open-positions');
 
-    $shifts = get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1]);
+    $shifts = $hide_past
+        ? eventadmin_get_current_shifts()
+        : get_posts(['post_type' => 'eventadmin_shift', 'numberposts' => -1]);
     $now    = time();
 
     // department term_id => ['open' => int, 'total' => int, 'shifts' => WP_Post[]]
@@ -130,7 +132,7 @@ function eventadmin_open_positions_shortcode($atts): string
             continue;
         }
 
-        $term_ids = wp_get_post_terms($shift->ID, 'eventadmin_shift_category', ['fields' => 'ids']);
+        $term_ids = eventadmin_get_shift_department_ids($shift->ID);
         $visible_term_ids = array_filter(
             (array) $term_ids,
             fn($id) => !eventadmin_is_shift_category_hidden($id)

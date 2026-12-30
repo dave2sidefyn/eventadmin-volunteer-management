@@ -484,20 +484,24 @@ function eventadmin_volunteer_access_notice(): string
  */
 function eventadmin_current_user_may_volunteer(): bool
 {
-    if (!is_user_logged_in()) {
-        return false;
-    }
+    return is_user_logged_in() && eventadmin_user_may_volunteer(get_current_user_id());
+}
+
+/**
+ * The same for any account, e.g. for a calendar app that isn't logged in.
+ */
+function eventadmin_user_may_volunteer(int $user_id): bool
+{
+    $user = get_userdata($user_id);
     // Waiting for approval: no shifts, whatever the registration mode is now.
-    if (eventadmin_volunteer_is_pending(get_current_user_id())) {
+    if (!$user || eventadmin_volunteer_is_pending($user_id)) {
         return false;
     }
-    if (eventadmin_registration_mode() === 'open') {
-        return true;
-    }
-    $user = wp_get_current_user();
-    return in_array('eventadmin_volunteer', (array) $user->roles, true)
-        || current_user_can('eventadmin_manage_shifts')
-        || current_user_can('eventadmin_manage_volunteers');
+
+    return eventadmin_registration_mode() === 'open'
+        || in_array('eventadmin_volunteer', (array) $user->roles, true)
+        || user_can($user, 'eventadmin_manage_shifts')
+        || user_can($user, 'eventadmin_manage_volunteers');
 }
 
 function eventadmin_main_shortcode($atts = []): string

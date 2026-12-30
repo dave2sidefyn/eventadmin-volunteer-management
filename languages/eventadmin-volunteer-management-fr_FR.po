@@ -6954,3 +6954,49 @@ msgstr "Pas encore disponible sur ce site : les clés d’accès nécessitent un
 
 msgid "Regular volunteers can skip the email altogether: turn on Settings → General → \"Login without email\", and they can log in with fingerprint, face or screen lock (a passkey) on their own device. \"Keep volunteers logged in for\" on the same page sets how long they stay logged in."
 msgstr "Les bénévoles réguliers peuvent se passer complètement de l’e-mail : activez Réglages → Général → « Connexion sans e-mail », et ils pourront se connecter sur leur propre appareil avec leur empreinte, leur visage ou le verrouillage de l’écran (clé d’accès). « Garder les bénévoles connectés pendant », sur la même page, définit combien de temps ils restent connectés."
+
+msgid "Next shift"
+msgstr "Prochain créneau"
+
+#. translators: %d = number of shifts
+#, php-format
+msgid "Show all %d shifts"
+msgstr "Afficher les %d créneaux"
+
+msgid "Show fewer"
+msgstr "Afficher moins"
+
+msgid "Copied"
+msgstr "Copié"
+
+#. translators: %s = name of the website
+#, php-format
+msgid "My shifts – %s"
+msgstr "Mes créneaux – %s"
+
+msgid "Add to my calendar"
+msgstr "Ajouter à mon agenda"
+
+msgid "Your shifts appear in your own calendar. Changes follow by themselves, depending on the calendar app within a few hours or a day."
+msgstr "Vos créneaux apparaissent dans votre propre agenda. Les modifications suivent automatiquement, en quelques heures ou une journée selon l’application."
+
+msgid "iPhone, iPad or Mac"
+msgstr "iPhone, iPad ou Mac"
+
+msgid "Google Calendar (on a computer)"
+msgstr "Google Agenda (sur un ordinateur)"
+
+msgid "Other calendars: add this address as a calendar subscription"
+msgstr "Autres agendas : ajoutez cette adresse comme abonnement"
+
+msgid "Copy address"
+msgstr "Copier l’adresse"
+
+msgid "This address is personal. Anyone who has it can see your shifts."
+msgstr "Cette adresse est personnelle. Toute personne qui la possède peut voir vos créneaux."
+
+msgid "How do volunteers keep track of many shifts?"
+msgstr "Comment les bénévoles gardent-ils une vue d’ensemble de leurs nombreux créneaux ?"
+
+msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
+msgstr "Sur la page des bénévoles, « Mes créneaux » commence par le prochain créneau, affiche les suivants par mois et garde le reste derrière « Afficher les créneaux ». Avec « Ajouter à mon agenda », les bénévoles peuvent aussi s’abonner à leurs créneaux sur leur téléphone ou leur ordinateur : les créneaux nouveaux, déplacés ou annulés se mettent alors à jour automatiquement. Chaque bénévole reçoit une adresse personnelle qui ne contient que ses propres créneaux."
