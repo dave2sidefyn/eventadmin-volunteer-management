@@ -237,14 +237,16 @@ input.button:hover {
 @container eventadmin-shifts (min-width: 960px) {
     .eventadmin-shifts-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 2rem; align-items: start; }
     .eventadmin-offered-shifts { grid-area: 1 / 1; }
-    .eventadmin-my-shifts { grid-area: 1 / 2; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; box-sizing: border-box; padding: 1rem; background: #f6f7f7; border-radius: 8px; }
+    .eventadmin-my-shifts { grid-area: 1 / 2; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
     .eventadmin-my-shifts h2 { margin-top: 0; }
     .eventadmin-my-shifts .shift-section { margin-bottom: 0; }
     .eventadmin-find-shift { display: none; }
 }
 
 /* "My shifts": next shift first, the rest on request, calendar subscription */
-#section-my-shifts .shift-box.is-next { border-left: 4px solid #0073aa; }
+#section-my-shifts .shift-open, #section-my-shifts .shift-open + br { display: none; } /* irrelevant once signed up */
+#section-my-shifts input.button-red { border: 1px solid #aa3700; background: #fff; color: #aa3700; }
+#section-my-shifts input.button-red:hover { background: #fdf3ee; color: #882b00; }
 .eventadmin-my-shifts .shift-section > .shift-day-heading:first-child { margin-top: 0; }
 .eventadmin-toggle-my-shifts, .eventadmin-more-shifts, .eventadmin-calendar-copy { padding: .55rem .9rem; border: 1px solid #0073aa; border-radius: 4px; background: #fff; color: #0073aa; font: inherit; font-size: .95rem; cursor: pointer; }
 .eventadmin-toggle-my-shifts, .eventadmin-more-shifts { width: 100%; margin-bottom: 1rem; }
