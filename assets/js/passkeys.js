@@ -156,10 +156,6 @@
             }).catch(function (error) {
                 show(block, error.shown || config.i18n.create_failed, 'error');
             });
-        },
-        dismiss: function (block) {
-            block.remove();
-            return post('dismiss').catch(function () { /* the banner simply comes back next time */ });
         }
     };
 

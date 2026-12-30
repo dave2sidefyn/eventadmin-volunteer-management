@@ -394,10 +394,6 @@
     cursor: pointer;
 }
 
-.eventadmin-passkey-hint button[data-eventadmin-passkey-action="dismiss"] {
-    color: inherit;
-}
-
 .eventadmin-passkey-hint .eventadmin-passkey-message {
     margin: 0.4rem 0 0 !important;
 }
@@ -436,8 +432,10 @@
     max-width: 44rem;
 }
 
-.eventadmin-settings-cards > form {
-    flex-grow: 1.6;
+.eventadmin-settings-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
 .eventadmin-field-grid {
@@ -452,8 +450,7 @@
     font-weight: 600;
 }
 
-.tab-panel > .eventadmin-settings,
-.tab-panel > .eventadmin-settings > .eventadmin-settings-cards {
+.tab-panel > .eventadmin-settings {
     margin-bottom: 0;
 }
 

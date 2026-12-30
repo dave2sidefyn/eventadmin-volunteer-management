@@ -6564,8 +6564,8 @@ msgstr "Wacht op goedkeuring"
 msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
 msgstr "Bijv. als u referenties controleert. Tot u hen goedkeurt op de pagina Volunteers, zien ze geen diensten. U krijgt een e-mail bij elke nieuwe registratie."
 
-msgid "Emails about the shifts you sign up for."
-msgstr "E-mails over de diensten waarvoor u zich aanmeldt."
+msgid "Emails about my shifts"
+msgstr "E-mails over mijn diensten"
 
 #, php-format
 msgid "New volunteer waiting for approval: %s"
@@ -6580,8 +6580,8 @@ msgstr "Nieuws van de organisatoren"
 msgid "Notifications"
 msgstr "Meldingen"
 
-msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
-msgstr "Op het tabblad 'Meldingen' van de vrijwilligerspagina kiezen vrijwilligers welke e-mails ze krijgen: bevestigingen van aan- en afmeldingen die ze zelf doen, dienstherinneringen, aankondigingen en updates van afdelingen. Alles staat standaard aan, behalve afdelingen. E-mails die u verstuurt bij het toevoegen of verwijderen van iemand gaan nog steeds uit, net als de e-mails aan de organisatoren."
+msgid "In their profile on the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "In hun profiel op de vrijwilligerspagina kiezen vrijwilligers welke e-mails ze krijgen: bevestigingen van aan- en afmeldingen die ze zelf doen, dienstherinneringen, aankondigingen en updates van afdelingen. Alles staat standaard aan, behalve afdelingen. E-mails die u verstuurt bij het toevoegen of verwijderen van iemand gaan nog steeds uit, net als de e-mails aan de organisatoren."
 
 msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
 msgstr "Wordt alleen gebruikt zolang nieuwe vrijwilligers goedkeuring nodig hebben. Scheid meerdere adressen met komma's. Laat leeg om het beheerdersadres van de site te gebruiken."
@@ -6614,8 +6614,8 @@ msgstr "Alle vrijwilligers tonen"
 msgid "Show only these"
 msgstr "Alleen deze tonen"
 
-msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
-msgstr "Toont de meldingsinstellingen voor ingelogde vrijwilligers (tabblad 'Meldingen' in de cockpit). Een losse [eventadmin_profile] toont ze onder het profiel."
+msgid "Shows only the notification settings, for a page of their own. The cockpit and [eventadmin_profile] already include them in the profile."
+msgstr "Toont alleen de meldingsinstellingen, voor een eigen pagina. De cockpit en [eventadmin_profile] bevatten ze al in het profiel."
 
 msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
 msgstr "Bedankt voor uw registratie! De organisatoren controleren die nu. We mailen u zodra u zich voor diensten kunt aanmelden."

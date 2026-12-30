@@ -196,6 +196,8 @@ function eventadmin_render_password_prompt(): string
         || !eventadmin_password_login_enabled()
         || eventadmin_user_has_own_password($user_id)
         || get_user_meta($user_id, 'eventadmin_password_prompt_dismissed', true)
+        // With passkeys on, both offers follow the same rule (see includes/passkeys.php).
+        || ($status === '' && eventadmin_user_may_use_passkeys($user_id) && !eventadmin_passkey_offered_now())
     ) {
         return '';
     }

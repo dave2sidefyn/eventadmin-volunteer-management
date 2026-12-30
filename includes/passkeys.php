@@ -331,17 +331,6 @@ function eventadmin_ajax_passkey_remove(): void
 add_action('wp_ajax_eventadmin_passkey_remove', 'eventadmin_ajax_passkey_remove');
 
 /**
- * AJAX: "No thanks" in the banner above the shifts.
- */
-function eventadmin_ajax_passkey_dismiss(): void
-{
-    update_user_meta(eventadmin_require_passkey_user(), 'eventadmin_passkey_prompt_dismissed', 1);
-    wp_send_json_success();
-}
-
-add_action('wp_ajax_eventadmin_passkey_dismiss', 'eventadmin_ajax_passkey_dismiss');
-
-/**
  * The account a passkey belongs to (0 = unknown passkey).
  */
 function eventadmin_find_passkey_owner(string $meta_key): int
@@ -491,19 +480,41 @@ function eventadmin_passkey_login_button_html(string $redirect_to): string
 }
 
 /**
- * One quiet line at the top of the cockpit offering passkey login (the shifts are what people
- * come for; the explanation is in the profile), until the volunteer sets
- * up a passkey or declines. Shown by the script, and only on devices with a fingerprint
- * reader, face recognition or screen lock; it then replaces the password banner.
+ * Remembers that someone just logged in with an emailed link: the one moment when "faster next
+ * time" makes sense. Called by eventadmin_magic_login_check().
+ */
+function eventadmin_offer_passkey_after_login(int $user_id): void
+{
+    if (eventadmin_user_may_use_passkeys($user_id) && eventadmin_get_passkeys($user_id) === []) {
+        set_transient('eventadmin_passkey_offer_' . $user_id, 1, 10 * MINUTE_IN_SECONDS);
+    }
+}
+
+/**
+ * Whether this page view is the first one after such a login. Asking uses the offer up, so the
+ * next page view has none; the answer stays the same within one request.
+ */
+function eventadmin_passkey_offered_now(): bool
+{
+    static $offered = null;
+    if ($offered === null) {
+        $key     = 'eventadmin_passkey_offer_' . get_current_user_id();
+        $offered = (bool) get_transient($key);
+        delete_transient($key);
+    }
+    return $offered;
+}
+
+/**
+ * One quiet line at the top of the cockpit offering passkey login, only on the first page view
+ * after logging in with an emailed link. Afterwards it is in the profile. Shown by the script,
+ * and only on devices with a fingerprint reader, face recognition or screen lock; it then
+ * replaces the password banner.
  */
 function eventadmin_render_passkey_prompt(): string
 {
     $user_id = get_current_user_id();
-    if (
-        !eventadmin_user_may_use_passkeys($user_id)
-        || get_user_meta($user_id, 'eventadmin_passkey_prompt_dismissed', true)
-        || eventadmin_get_passkeys($user_id) !== []
-    ) {
+    if (!eventadmin_user_may_use_passkeys($user_id) || !eventadmin_passkey_offered_now()) {
         return '';
     }
     eventadmin_enqueue_passkey_script();
@@ -513,7 +524,6 @@ function eventadmin_render_passkey_prompt(): string
         <div class="eventadmin-passkey-hint-line">
             <span><?php esc_html_e('Log in with fingerprint, face or screen lock next time?', 'eventadmin-volunteer-management'); ?></span>
             <button type="button" data-eventadmin-passkey-action="create"><?php esc_html_e('Set up', 'eventadmin-volunteer-management'); ?></button>
-            <button type="button" data-eventadmin-passkey-action="dismiss"><?php esc_html_e('No thanks', 'eventadmin-volunteer-management'); ?></button>
         </div>
         <p class="eventadmin-passkey-message" role="status" hidden></p>
     </div>

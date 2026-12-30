@@ -537,6 +537,7 @@ function eventadmin_magic_login_check(): void
         delete_user_meta($user_id, 'magic_login_token');
         delete_user_meta($user_id, 'magic_login_expire');
         eventadmin_mark_user_verified($user_id);
+        eventadmin_offer_passkey_after_login($user_id);
 
         // Login links are only sent from the volunteer registration form (or by a manager
         // to a volunteer, via "Send login link"), so whoever uses one has asked to volunteer. An existing account without the volunteer role

@@ -6623,8 +6623,8 @@ msgstr "Wartet auf Freigabe"
 msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
 msgstr "Z. B. wenn du Referenzen prüfst. Bis du sie auf der Seite Volunteers freigibst, sehen sie keine Schichten. Du bekommst zu jeder neuen Registrierung eine E-Mail."
 
-msgid "Emails about the shifts you sign up for."
-msgstr "E-Mails zu den Schichten, für die du dich anmeldest."
+msgid "Emails about my shifts"
+msgstr "E-Mails zu meinen Schichten"
 
 #, php-format
 msgid "New volunteer waiting for approval: %s"
@@ -6639,8 +6639,8 @@ msgstr "Neuigkeiten der Organisatoren"
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
-msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
-msgstr "Im Tab „Benachrichtigungen“ der Volunteer-Seite wählen Volunteers, welche E-Mails sie bekommen: Bestätigungen für selbst gemachte An- und Abmeldungen, Schicht-Erinnerungen, Ankündigungen und Neuigkeiten aus Abteilungen. Alles ist standardmäßig an, außer Abteilungen. E-Mails, die du beim Hinzufügen oder Entfernen verschickst, gehen weiterhin raus, ebenso die Mails an die Organisatoren."
+msgid "In their profile on the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "Im Profil auf der Volunteer-Seite wählen Volunteers, welche E-Mails sie bekommen: Bestätigungen für selbst gemachte An- und Abmeldungen, Schicht-Erinnerungen, Ankündigungen und Neuigkeiten aus Abteilungen. Alles ist standardmäßig an, außer Abteilungen. E-Mails, die du beim Hinzufügen oder Entfernen verschickst, gehen weiterhin raus, ebenso die Mails an die Organisatoren."
 
 msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
 msgstr "Wird nur genutzt, solange neue Volunteers eine Freigabe brauchen. Mehrere Adressen mit Komma trennen. Leer lassen für die Admin-E-Mail der Website."
@@ -6673,8 +6673,8 @@ msgstr "Alle Volunteers anzeigen"
 msgid "Show only these"
 msgstr "Nur diese anzeigen"
 
-msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
-msgstr "Zeigt eingeloggten Volunteers ihre Benachrichtigungs-Einstellungen (Tab „Benachrichtigungen“ im Cockpit). Ein einzelnes [eventadmin_profile] zeigt sie unter dem Profil."
+msgid "Shows only the notification settings, for a page of their own. The cockpit and [eventadmin_profile] already include them in the profile."
+msgstr "Zeigt nur die Benachrichtigungs-Einstellungen, für eine eigene Seite. Das Cockpit und [eventadmin_profile] enthalten sie bereits im Profil."
 
 msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
 msgstr "Danke für deine Registrierung! Die Organisatoren prüfen sie gerade. Wir schreiben dir, sobald du dich für Schichten anmelden kannst."

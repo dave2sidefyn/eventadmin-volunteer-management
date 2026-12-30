@@ -4618,7 +4618,7 @@ msgstr ""
 msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
 msgstr ""
 
-msgid "Emails about the shifts you sign up for."
+msgid "Emails about my shifts"
 msgstr ""
 
 #, php-format
@@ -4634,7 +4634,7 @@ msgstr ""
 msgid "Notifications"
 msgstr ""
 
-msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgid "In their profile on the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
 msgstr ""
 
 msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
@@ -4668,7 +4668,7 @@ msgstr ""
 msgid "Show only these"
 msgstr ""
 
-msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
+msgid "Shows only the notification settings, for a page of their own. The cockpit and [eventadmin_profile] already include them in the profile."
 msgstr ""
 
 msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."

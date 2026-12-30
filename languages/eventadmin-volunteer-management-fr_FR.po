@@ -6648,8 +6648,8 @@ msgstr "En attente de validation"
 msgid "E.g. if you check references. Until you approve them on the Volunteers page, they see no shifts. You get an email for each new registration."
 msgstr "P. ex. si vous vérifiez des références. Tant que vous ne les avez pas validés sur la page Bénévoles, ils ne voient aucun créneau. Vous recevez un e-mail pour chaque nouvelle inscription."
 
-msgid "Emails about the shifts you sign up for."
-msgstr "E-mails concernant les créneaux auxquels vous vous inscrivez."
+msgid "Emails about my shifts"
+msgstr "E-mails concernant mes créneaux"
 
 #, php-format
 msgid "New volunteer waiting for approval: %s"
@@ -6664,8 +6664,8 @@ msgstr "Actualités des organisateurs"
 msgid "Notifications"
 msgstr "Notifications"
 
-msgid "On the \"Notifications\" tab of the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
-msgstr "Dans l'onglet « Notifications » de la page bénévoles, les bénévoles choisissent les e-mails qu'ils reçoivent : confirmations des inscriptions et annulations qu'ils font eux-mêmes, rappels de créneaux, annonces et actualités des départements. Tout est activé par défaut, sauf les départements. Les e-mails que vous envoyez en ajoutant ou retirant quelqu'un partent toujours, tout comme les e-mails aux organisateurs."
+msgid "In their profile on the volunteer page, volunteers choose which emails they get: confirmations for sign-ups and cancellations they make themselves, shift reminders, announcements, and updates from departments. All are on by default except departments. Emails you send when adding or removing someone still go out, and so do the organizer emails."
+msgstr "Dans leur profil sur la page bénévoles, les bénévoles choisissent les e-mails qu'ils reçoivent : confirmations des inscriptions et annulations qu'ils font eux-mêmes, rappels de créneaux, annonces et actualités des départements. Tout est activé par défaut, sauf les départements. Les e-mails que vous envoyez en ajoutant ou retirant quelqu'un partent toujours, tout comme les e-mails aux organisateurs."
 
 msgid "Only used while new volunteers need approval. Separate several addresses with commas. Leave empty to use the site's admin email."
 msgstr "Utilisé uniquement lorsque les nouveaux bénévoles doivent être validés. Séparez plusieurs adresses par des virgules. Laissez vide pour utiliser l'e-mail d'administration du site."
@@ -6698,8 +6698,8 @@ msgstr "Afficher tous les bénévoles"
 msgid "Show only these"
 msgstr "Afficher uniquement ceux-ci"
 
-msgid "Shows the notification settings for logged-in volunteers (the cockpit's \"Notifications\" tab). A standalone [eventadmin_profile] shows them below the profile."
-msgstr "Affiche les réglages de notification aux bénévoles connectés (onglet « Notifications » du cockpit). Un [eventadmin_profile] seul les affiche sous le profil."
+msgid "Shows only the notification settings, for a page of their own. The cockpit and [eventadmin_profile] already include them in the profile."
+msgstr "Affiche uniquement les réglages de notification, pour une page à part. Le cockpit et [eventadmin_profile] les contiennent déjà dans le profil."
 
 msgid "Thank you for registering! The organizers are checking your registration. We will email you as soon as you can sign up for shifts."
 msgstr "Merci pour votre inscription ! Les organisateurs la vérifient. Nous vous écrirons dès que vous pourrez vous inscrire à des créneaux."
