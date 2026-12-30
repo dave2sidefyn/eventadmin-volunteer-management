@@ -142,6 +142,8 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 * New: Wider layout for the volunteer page: one compact row per shift, with "My shifts" beside the list if there is room. It follows the width your theme gives the page; phones keep the cards
 * Improvement: The volunteer page and the open positions list load much faster on sites with many past shifts
 * New: Available shifts appear in steps ("Show more shifts") instead of one very long list; filters and search still cover all of them
+* New: Notifications and profile use the full width too, with the settings side by side; all three tabs now share one look and text size
+* Fix: Shifts lasting 24 hours or more showed only the end time, so a three-day shift looked like a single day. The end date is now shown as well
 * Improvement: The volunteer page uses your website's own font everywhere, including fields and buttons
 * Improvement: After requesting a login link, the page says which email address was used
 * Improvement: "Security check failed" now says what to do (reload the page), and Send Announcement reminds you to copy your message first

@@ -6918,3 +6918,6 @@ msgstr "Op de vrijwilligerspagina begint \"Mijn diensten\" met de volgende diens
 #, php-format
 msgid "Show more shifts (%d)"
 msgstr "Meer diensten tonen (%d)"
+
+msgid "My details"
+msgstr "Mijn gegevens"

@@ -6625,3 +6625,6 @@ msgstr "På frivilligsiden starter «Mine vakter» med neste vakt, viser de føl
 #, php-format
 msgid "Show more shifts (%d)"
 msgstr "Vis flere vakter (%d)"
+
+msgid "My details"
+msgstr "Mine opplysninger"

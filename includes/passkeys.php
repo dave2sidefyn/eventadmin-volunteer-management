@@ -551,7 +551,7 @@ function eventadmin_passkey_profile_html(): string
     eventadmin_enqueue_passkey_script();
 
     ob_start(); ?>
-    <div class="eventadmin-form eventadmin-passkey-profile" data-eventadmin-passkey="profile" hidden>
+    <div class="eventadmin-form eventadmin-pref-group eventadmin-passkey-profile" data-eventadmin-passkey="profile" hidden>
         <h3 class="eventadmin-pref-heading"><?php esc_html_e('Log in without email', 'eventadmin-volunteer-management'); ?></h3>
         <p class="eventadmin-field-hint"><?php esc_html_e('Log in with your fingerprint, face or screen lock. Your device calls this a "passkey". We never see your fingerprint or face. Only set this up on your own device. The login link by email always keeps working.', 'eventadmin-volunteer-management'); ?></p>
         <ul class="eventadmin-passkey-list" aria-label="<?php esc_attr_e('Your devices', 'eventadmin-volunteer-management'); ?>"><?php echo eventadmin_passkey_list_html($user_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?></ul>

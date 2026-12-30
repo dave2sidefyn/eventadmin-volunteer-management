@@ -28,7 +28,7 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
     $user         = wp_get_current_user();
     $phone        = get_user_meta($user->ID, 'eventadmin_phone', true);
     ob_start(); ?>
-    <div class="eventadmin-form-wrapper">
+    <div class="eventadmin-form-wrapper eventadmin-settings">
 
         <?php if (
             isset($_GET['update'], $_GET['_wpnonce']) &&
@@ -57,7 +57,10 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
             </div>
         <?php endif; ?>
 
-        <form method="post" class="eventadmin-form">
+        <div class="eventadmin-settings-cards">
+        <form method="post" class="eventadmin-form eventadmin-pref-group">
+            <h3 class="eventadmin-pref-heading"><?php esc_html_e('My details', 'eventadmin-volunteer-management'); ?></h3>
+            <div class="eventadmin-field-grid">
             <label><?php esc_html_e('First name', 'eventadmin-volunteer-management'); ?>
                 <input type="text" name="eventadmin_first_name" value="<?php echo esc_attr($user->first_name); ?>"
                        required>
@@ -74,6 +77,7 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
                 <input type="text" name="eventadmin_email" value="<?php echo esc_attr($user->user_email); ?>" readonly
                        style="background: #eee;">
             </label>
+            </div>
 
             <?php if (eventadmin_password_login_enabled()) : ?>
                 <label><?php echo eventadmin_user_has_own_password($user->ID)
@@ -91,6 +95,7 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
                     name="eventadmin_profile_submit"><?php esc_html_e('Save', 'eventadmin-volunteer-management'); ?></button>
         </form>
         <?php echo eventadmin_passkey_profile_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
+        </div>
     </div>
     <?php
     if ($atts['notifications'] !== 'no') {
@@ -144,7 +149,7 @@ function eventadmin_notification_settings_shortcode(): string
     };
 
     ob_start(); ?>
-    <div class="eventadmin-form-wrapper eventadmin-notification-settings">
+    <div class="eventadmin-form-wrapper eventadmin-settings eventadmin-notification-settings">
         <?php if ($saved) : ?>
             <div class="hinweis-box hinweis-box-success">
                 <?php esc_html_e('✅ Your notification settings were saved.', 'eventadmin-volunteer-management'); ?>
@@ -152,6 +157,7 @@ function eventadmin_notification_settings_shortcode(): string
         <?php endif; ?>
 
         <form method="post" class="eventadmin-form">
+            <div class="eventadmin-settings-cards">
             <section class="eventadmin-pref-group">
                 <h3 class="eventadmin-pref-heading"><?php esc_html_e('My shifts', 'eventadmin-volunteer-management'); ?></h3>
                 <p class="eventadmin-pref-intro"><?php esc_html_e('Emails about the shifts you sign up for.', 'eventadmin-volunteer-management'); ?></p>
@@ -192,6 +198,7 @@ function eventadmin_notification_settings_shortcode(): string
                     </div>
                 <?php endif; ?>
             </section>
+            </div>
 
             <?php wp_nonce_field('eventadmin_notifications_update', 'eventadmin_notifications_nonce'); ?>
             <button type="submit" name="eventadmin_notifications_submit"><?php esc_html_e('Save', 'eventadmin-volunteer-management'); ?></button>

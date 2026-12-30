@@ -4972,3 +4972,6 @@ msgstr ""
 #, php-format
 msgid "Show more shifts (%d)"
 msgstr ""
+
+msgid "My details"
+msgstr ""

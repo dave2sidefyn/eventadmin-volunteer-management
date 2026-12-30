@@ -53,11 +53,10 @@
 /* Notification settings ([eventadmin_notifications], cockpit "Notifications" tab): one
    card per group, every option the same checkbox row. */
 .eventadmin-pref-group {
-    margin: 0 0 1.25rem;
-    padding: 1rem 1.1rem 0.6rem;
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+    background: #f6f7f7;
+    border-radius: 8px;
+    box-sizing: border-box;
 }
 
 .eventadmin-form-wrapper .eventadmin-pref-heading {
@@ -345,12 +344,6 @@
     border-top: 1px solid #ddd;
 }
 
-.eventadmin-passkey-profile {
-    margin-top: 1.8rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #ddd;
-}
-
 .eventadmin-passkey-list {
     margin: 0 0 1rem;
     padding: 0;
@@ -414,4 +407,60 @@
 .eventadmin-password-prompt[hidden],
 .eventadmin-passkey-message[hidden] {
     display: none;
+}
+
+/* Profile and notifications: cards like "My shifts", side by side as soon as they fit. Follows
+   the width the theme gives the plugin, not the screen. */
+.eventadmin-form-wrapper.eventadmin-settings {
+    container: eventadmin-settings / inline-size;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 1rem;
+}
+
+.eventadmin-settings-cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.eventadmin-settings-cards > * {
+    flex: 1 1 20rem;
+    min-width: 0;
+    max-width: 44rem;
+}
+
+.eventadmin-settings-cards > form {
+    flex-grow: 1.6;
+}
+
+.eventadmin-field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, 40%)), 1fr));
+    column-gap: 1rem;
+    margin-top: 0.8rem;
+}
+
+.eventadmin-settings .eventadmin-form label:not(.eventadmin-pref) {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.tab-panel > .eventadmin-settings,
+.tab-panel > .eventadmin-settings > .eventadmin-settings-cards {
+    margin-bottom: 0;
+}
+
+@container eventadmin-settings (min-width: 480px) {
+    .eventadmin-settings .eventadmin-form button:not(.eventadmin-link-button) {
+        width: auto;
+        min-width: 11rem;
+        padding-inline: 1.5rem;
+    }
 }

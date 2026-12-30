@@ -91,7 +91,8 @@ The Settings → General "hide All Shifts/Add Shift/Departments menu" options (`
 - **Shift window "Repeat"** (3.11.0): only while creating or duplicating; same options/limits as "Copy shifts" (`eventadmin_repeat_dates()`, `EVENTADMIN_MAX_REPEAT_WEEKS`), handled in `eventadmin_ajax_create_shift()`; the series reloads the page with the `shifts_copied`/`copy_days`/`copy_skipped` notice. Both use `eventadmin_copy_shift_to_date()`. Changing the start moves the end by the same duration. New shifts pre-select the filtered department (`default_category`).
 - **"Copy shifts" + Repeat + volunteers** (3.12.0): "Also copy the volunteers currently signed up" stays visible with Repeat and copies them into every date of the series (regulars), without emails — like a single copy.
 - **"Copy shifts" by department** (3.11.0): optional department (incl. sub-departments, pre-selected from the filter; shifts without a department only with "All departments"); the "from" list only shows that department's days; redirects back to the referring tab/filters.
-- **Multi-day shifts** show on every day they occupy (an end at exactly midnight doesn't occupy the next day); "Copy shifts" still copies only shifts that *start* on the source day.
+- **Volunteer page look** (3.17.0): all three cockpit tabs share one frame, grey cards (`.eventadmin-pref-group`, `.eventadmin-my-shifts`) and `1rem` text; profile and notifications sit side by side via `.eventadmin-settings-cards` when the plugin's width allows. No narrow centred box inside the tabs.
+- **Multi-day shifts** (24 h or longer show the end date in `eventadmin_get_formatted_zeitraum()`) show on every day they occupy (an end at exactly midnight doesn't occupy the next day); "Copy shifts" still copies only shifts that *start* on the source day.
 - **Modal focus trap** (`assets/js/modal-accessibility.js`) must leave TinyMCE's link toolbar / WordPress link dialog alone — they render outside the overlay.
 
 ### Frontend Shortcodes

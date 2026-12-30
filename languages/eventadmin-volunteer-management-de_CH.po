@@ -6979,3 +6979,6 @@ msgstr "Auf der Volunteer-Seite beginnt «Meine Schichten» mit der nächsten Sc
 #, php-format
 msgid "Show more shifts (%d)"
 msgstr "Mehr Schichten anzeigen (%d)"
+
+msgid "My details"
+msgstr "Meine Angaben"

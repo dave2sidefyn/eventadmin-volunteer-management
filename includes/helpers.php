@@ -744,6 +744,11 @@ function eventadmin_get_formatted_zeitraum(string $start, string $end): string
         return $start_fmt;
     }
 
+    // From 24 hours on, the end needs its date too: "7 January, 08:00 – 18:00" would hide that
+    // the shift ends two days later. Overnight shifts keep the short form.
+    if (strtotime($end) - strtotime($start) >= DAY_IN_SECONDS) {
+        $end_format = $start_format;
+    }
     $end_fmt = date_i18n($end_format, strtotime($end));
 
     return $start_fmt . ' – ' . $end_fmt;

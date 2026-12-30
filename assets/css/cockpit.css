@@ -115,14 +115,18 @@ input.button:hover {
     background-color: #005d88;
 }
 
-.eventadmin-tabs {
+.eventadmin-tabs, .eventadmin-shifts {
     font-family: inherit;
+    font-size: 1rem;
+}
+
+.eventadmin-tabs h2, .eventadmin-shifts h2 {
+    font-size: 1.5rem;
 }
 
 .tab-nav {
     display: flex;
-    border-bottom: 2px solid #ccc;
-    margin-bottom: 1em;
+    margin-bottom: 0;
 }
 
 .tab-item {
@@ -138,7 +142,7 @@ input.button:hover {
 
 .tab-item.active {
     background-color: #fff;
-    border-bottom: 2px solid white;
+    box-shadow: 0 1px 0 #fff; /* covers the panel's border: tab and panel are one piece */
     font-weight: bold;
 }
 
@@ -147,6 +151,7 @@ input.button:hover {
     padding: 15px;
     background: #fff;
     border-radius: 0 5px 5px 5px;
+    box-sizing: border-box;
 }
 
 .shift-card-header {
@@ -190,6 +195,9 @@ input.button:hover {
 .shift-filter { width: 100%; margin-top: .5rem; }
 .shift-filter input, .shift-filter select { max-width: 100%; }
 .eventadmin-clear-shift-filters { cursor: pointer; }
+@media (min-width: 601px) {
+    .eventadmin-tabs .tab-panel { padding: 1.25rem; }
+}
 @media (max-width: 600px) {
     .eventadmin-tabs .tab-panel { padding: 10px; }
     .eventadmin-tabs button.tab-item { padding: 10px 12px; }
