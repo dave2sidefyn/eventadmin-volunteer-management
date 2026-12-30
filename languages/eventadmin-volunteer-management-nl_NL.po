@@ -6829,11 +6829,8 @@ msgstr "Inloggen met vingerafdruk, gezicht of schermvergrendeling"
 msgid "or"
 msgstr "of"
 
-msgid "Log in faster next time?"
-msgstr "Volgende keer sneller inloggen?"
-
-msgid "Use your fingerprint, face or screen lock on this device instead of waiting for an email. Your device calls this a \"passkey\". The login link by email always keeps working."
-msgstr "Gebruik op dit apparaat je vingerafdruk, gezicht of schermvergrendeling in plaats van op een e-mail te wachten. Je apparaat noemt dit een \"passkey\" of \"toegangssleutel\". De inloglink per e-mail blijft altijd werken."
+msgid "Log in with fingerprint, face or screen lock next time?"
+msgstr "Volgende keer inloggen met vingerafdruk, gezicht of schermvergrendeling?"
 
 msgid "Set up"
 msgstr "Instellen"
@@ -6918,3 +6915,8 @@ msgstr "Hoe houden vrijwilligers het overzicht bij veel diensten?"
 
 msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
 msgstr "Op de vrijwilligerspagina begint \"Mijn diensten\" met de volgende dienst, toont de daaropvolgende per maand en bewaart de rest achter \"Alle diensten tonen\". Met \"Aan mijn agenda toevoegen\" kunnen vrijwilligers zich ook op hun telefoon of computer op hun diensten abonneren: nieuwe, verplaatste en geannuleerde diensten worden dan vanzelf bijgewerkt. Elke vrijwilliger krijgt een persoonlijk adres met alleen de eigen diensten."
+
+#. translators: %d = number of shifts that are not shown yet
+#, php-format
+msgid "Show more shifts (%d)"
+msgstr "Meer diensten tonen (%d)"

@@ -491,7 +491,8 @@ function eventadmin_passkey_login_button_html(string $redirect_to): string
 }
 
 /**
- * The "log in faster next time?" banner at the top of the cockpit, until the volunteer sets
+ * One quiet line at the top of the cockpit offering passkey login (the shifts are what people
+ * come for; the explanation is in the profile), until the volunteer sets
  * up a passkey or declines. Shown by the script, and only on devices with a fingerprint
  * reader, face recognition or screen lock; it then replaces the password banner.
  */
@@ -508,12 +509,11 @@ function eventadmin_render_passkey_prompt(): string
     eventadmin_enqueue_passkey_script();
 
     ob_start(); ?>
-    <div class="eventadmin-password-prompt" data-eventadmin-passkey="prompt" hidden>
-        <p><strong><?php esc_html_e('Log in faster next time?', 'eventadmin-volunteer-management'); ?></strong><br>
-            <?php esc_html_e('Use your fingerprint, face or screen lock on this device instead of waiting for an email. Your device calls this a "passkey". The login link by email always keeps working.', 'eventadmin-volunteer-management'); ?></p>
-        <div class="eventadmin-form">
+    <div class="eventadmin-passkey-hint" data-eventadmin-passkey="prompt" hidden>
+        <div class="eventadmin-passkey-hint-line">
+            <span><?php esc_html_e('Log in with fingerprint, face or screen lock next time?', 'eventadmin-volunteer-management'); ?></span>
             <button type="button" data-eventadmin-passkey-action="create"><?php esc_html_e('Set up', 'eventadmin-volunteer-management'); ?></button>
-            <button type="button" class="eventadmin-link-button" data-eventadmin-passkey-action="dismiss"><?php esc_html_e('No thanks', 'eventadmin-volunteer-management'); ?></button>
+            <button type="button" data-eventadmin-passkey-action="dismiss"><?php esc_html_e('No thanks', 'eventadmin-volunteer-management'); ?></button>
         </div>
         <p class="eventadmin-passkey-message" role="status" hidden></p>
     </div>

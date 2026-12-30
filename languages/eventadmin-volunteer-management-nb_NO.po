@@ -6534,11 +6534,8 @@ msgstr "Logg inn med fingeravtrykk, ansikt eller skjermlås"
 msgid "or"
 msgstr "eller"
 
-msgid "Log in faster next time?"
-msgstr "Logge inn raskere neste gang?"
-
-msgid "Use your fingerprint, face or screen lock on this device instead of waiting for an email. Your device calls this a \"passkey\". The login link by email always keeps working."
-msgstr "Bruk fingeravtrykk, ansikt eller skjermlås på denne enheten i stedet for å vente på en e-post. Enheten din kaller dette en «passnøkkel». Innloggingslenken på e-post fungerer alltid."
+msgid "Log in with fingerprint, face or screen lock next time?"
+msgstr "Logge inn med fingeravtrykk, ansikt eller skjermlås neste gang?"
 
 msgid "Set up"
 msgstr "Sett opp"
@@ -6623,3 +6620,8 @@ msgstr "Hvordan holder frivillige oversikt over mange vakter?"
 
 msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
 msgstr "På frivilligsiden starter «Mine vakter» med neste vakt, viser de følgende per måned og resten bak «Vis alle». Med «Legg til i kalenderen min» kan frivillige også abonnere på vaktene sine på telefonen eller datamaskinen: nye, flyttede og avlyste vakter oppdateres da av seg selv. Hver frivillig får en personlig adresse som bare inneholder egne vakter."
+
+#. translators: %d = number of shifts that are not shown yet
+#, php-format
+msgid "Show more shifts (%d)"
+msgstr "Vis flere vakter (%d)"

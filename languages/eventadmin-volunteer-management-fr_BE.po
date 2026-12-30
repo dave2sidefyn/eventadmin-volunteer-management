@@ -6911,11 +6911,8 @@ msgstr "Se connecter avec l’empreinte, le visage ou le verrouillage de l’éc
 msgid "or"
 msgstr "ou"
 
-msgid "Log in faster next time?"
-msgstr "Se connecter plus vite la prochaine fois ?"
-
-msgid "Use your fingerprint, face or screen lock on this device instead of waiting for an email. Your device calls this a \"passkey\". The login link by email always keeps working."
-msgstr "Utilisez votre empreinte, votre visage ou le verrouillage de l’écran sur cet appareil au lieu d’attendre un e-mail. Votre appareil appelle cela une « clé d’accès » (passkey). Le lien de connexion par e-mail fonctionne toujours."
+msgid "Log in with fingerprint, face or screen lock next time?"
+msgstr "Se connecter avec empreinte, visage ou verrouillage de l’écran la prochaine fois ?"
 
 msgid "Set up"
 msgstr "Configurer"
@@ -7000,3 +6997,8 @@ msgstr "Comment les bénévoles gardent-ils une vue d’ensemble de leurs nombre
 
 msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
 msgstr "Sur la page des bénévoles, « Mes créneaux » commence par le prochain créneau, affiche les suivants par mois et garde le reste derrière « Afficher les créneaux ». Avec « Ajouter à mon agenda », les bénévoles peuvent aussi s’abonner à leurs créneaux sur leur téléphone ou leur ordinateur : les créneaux nouveaux, déplacés ou annulés se mettent alors à jour automatiquement. Chaque bénévole reçoit une adresse personnelle qui ne contient que ses propres créneaux."
+
+#. translators: %d = number of shifts that are not shown yet
+#, php-format
+msgid "Show more shifts (%d)"
+msgstr "Afficher plus de créneaux (%d)"

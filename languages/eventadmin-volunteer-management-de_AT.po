@@ -6886,11 +6886,8 @@ msgstr "Mit Fingerabdruck, Gesicht oder Displaysperre anmelden"
 msgid "or"
 msgstr "oder"
 
-msgid "Log in faster next time?"
-msgstr "Nächstes Mal schneller anmelden?"
-
-msgid "Use your fingerprint, face or screen lock on this device instead of waiting for an email. Your device calls this a \"passkey\". The login link by email always keeps working."
-msgstr "Melde dich auf diesem Gerät mit Fingerabdruck, Gesicht oder Displaysperre an, statt auf eine E-Mail zu warten. Dein Gerät nennt das „Passkey“. Der Anmeldelink per E-Mail funktioniert weiterhin immer."
+msgid "Log in with fingerprint, face or screen lock next time?"
+msgstr "Nächstes Mal mit Fingerabdruck, Gesicht oder Displaysperre anmelden?"
 
 msgid "Set up"
 msgstr "Einrichten"
@@ -6975,3 +6972,8 @@ msgstr "Wie behalten Volunteers bei vielen Schichten den Überblick?"
 
 msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
 msgstr "Auf der Volunteer-Seite beginnt „Meine Schichten“ mit der nächsten Schicht, zeigt die folgenden nach Monat und den Rest hinter „Alle anzeigen“. Mit „In meinen Kalender“ können Volunteers ihre Schichten auch auf dem Handy oder Computer abonnieren: Neue, verschobene und abgesagte Schichten aktualisieren sich dann in ihrem Kalender von selbst. Alle Volunteers erhalten eine persönliche Adresse, die nur ihre eigenen Schichten enthält."
+
+#. translators: %d = number of shifts that are not shown yet
+#, php-format
+msgid "Show more shifts (%d)"
+msgstr "Mehr Schichten anzeigen (%d)"

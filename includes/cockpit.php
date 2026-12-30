@@ -103,6 +103,8 @@ function eventadmin_enqueue_cockpit_scripts(): void
             'next_shift' => __('Next shift', 'eventadmin-volunteer-management'),
             /* translators: %d = number of shifts */
             'show_all_shifts' => __('Show all %d shifts', 'eventadmin-volunteer-management'),
+            /* translators: %d = number of shifts that are not shown yet */
+            'show_more_shifts' => __('Show more shifts (%d)', 'eventadmin-volunteer-management'),
             'show_fewer' => __('Show fewer', 'eventadmin-volunteer-management'),
             'copied' => __('Copied', 'eventadmin-volunteer-management'),
             'unknown_error' => esc_html__('Unknown error', 'eventadmin-volunteer-management'),

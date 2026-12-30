@@ -112,7 +112,7 @@
         }).then(function (data) {
             remember(data.passkey);
             updateLists(data.list);
-            document.querySelectorAll('[data-eventadmin-passkey="prompt"] .eventadmin-form').forEach(function (el) { el.remove(); });
+            document.querySelectorAll('.eventadmin-passkey-hint-line').forEach(function (el) { el.remove(); });
             show(block, config.i18n.created, 'success');
         }).catch(function (error) {
             if (error.name === 'InvalidStateError') {

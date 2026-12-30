@@ -327,6 +327,8 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         }
     }
     echo '</div>';
+    // Long lists are shown in steps (assets/js/cockpit.js); without JavaScript all are.
+    echo '<button type="button" class="eventadmin-more-shifts" aria-controls="section-open-shifts" hidden></button>';
 
     if (get_option('eventadmin_show_full_shifts', 0)) {
         echo '<h2>' . esc_html__('Full shifts', 'eventadmin-volunteer-management') . '</h2>';

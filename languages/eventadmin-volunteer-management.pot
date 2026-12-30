@@ -4881,10 +4881,7 @@ msgstr ""
 msgid "or"
 msgstr ""
 
-msgid "Log in faster next time?"
-msgstr ""
-
-msgid "Use your fingerprint, face or screen lock on this device instead of waiting for an email. Your device calls this a \"passkey\". The login link by email always keeps working."
+msgid "Log in with fingerprint, face or screen lock next time?"
 msgstr ""
 
 msgid "Set up"
@@ -4969,4 +4966,9 @@ msgid "How do volunteers keep track of many shifts?"
 msgstr ""
 
 msgid "On the volunteer page, \"My shifts\" starts with the next shift, shows the following ones by month, and keeps the rest behind \"Show all\". With \"Add to my calendar\", volunteers can also subscribe to their shifts on their phone or computer: new, moved and cancelled shifts then update in their calendar by themselves. Each volunteer gets a personal address that only contains their own shifts."
+msgstr ""
+
+#. translators: %d = number of shifts that are not shown yet
+#, php-format
+msgid "Show more shifts (%d)"
 msgstr ""
