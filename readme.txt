@@ -144,6 +144,7 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 * New: Available shifts appear in steps ("Show more shifts") instead of one very long list; filters and search still cover all of them
 * Changed: Notifications and profile are now one "Profile" tab with a single save button, side by side if there is room. The phone number no longer has to be filled in to save (volunteers are still reminded)
 * Improvement: All parts of the volunteer page share one look and text size; the open positions list is calmer and more compact to match
+* Fix: The open positions list indented sub-departments even when their parent department wasn't listed, so they seemed to belong to the department above
 * Fix: Shifts lasting 24 hours or more showed only the end time, so a three-day shift looked like a single day. The end date is now shown as well
 * Improvement: The volunteer page uses your website's own font everywhere, including fields and buttons
 * Improvement: After requesting a login link, the page says which email address was used

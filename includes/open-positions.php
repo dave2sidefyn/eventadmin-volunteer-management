@@ -277,7 +277,12 @@ function eventadmin_open_positions_render_list(array $categories, array $groups,
         usort($group['shifts'], 'eventadmin_sort_shifts_by_start');
 
         $color = eventadmin_open_positions_term_color($cat->term_id);
-        $depth = (int) ($cat->eventadmin_depth ?? 0);
+        // Indent only below parents that are listed themselves; otherwise the section would
+        // look like part of whatever department happens to be above it.
+        $depth = count(array_filter(
+            get_ancestors($cat->term_id, 'eventadmin_shift_category', 'taxonomy'),
+            static fn(int $parent_id): bool => !empty($groups[$parent_id]['shifts'])
+        ));
 
         echo '<section class="eaop-ressort' . ($depth > 0 ? ' eaop-ressort--nested' : '') . '"'
             . ' style="--eaop-color:' . esc_attr($color) . ';--eaop-depth:' . esc_attr((string) $depth) . ';">';
