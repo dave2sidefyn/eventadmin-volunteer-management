@@ -1,6 +1,6 @@
-# CLAUDE.md
+# Project instructions
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code and Codex when working with code in this repository. `AGENTS.md` is a link to this file: edit only `CLAUDE.md`, and keep it below 32 KB (Codex cuts off the rest).
 
 ## Project Overview
 
