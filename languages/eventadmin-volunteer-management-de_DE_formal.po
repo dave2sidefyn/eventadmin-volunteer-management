@@ -6910,9 +6910,6 @@ msgstr "Das hat nicht geklappt. Sie können sich weiterhin mit einem Link per E-
 msgid "That didn't work. Please use the login link by email instead."
 msgstr "Das hat nicht geklappt. Bitte nutzen Sie stattdessen den Anmeldelink per E-Mail."
 
-msgid "You are not logged in yet. If you haven't set this up on this device, use the login link by email."
-msgstr "Sie sind noch nicht angemeldet. Falls Sie das auf diesem Gerät nicht eingerichtet haben, nutzen Sie den Anmeldelink per E-Mail."
-
 msgid "Nothing was set up. You can do this any time in your profile."
 msgstr "Es wurde nichts eingerichtet. Sie können das jederzeit in Ihrem Profil nachholen."
 
@@ -7031,3 +7028,51 @@ msgstr "Mehr Schichten anzeigen (%d)"
 
 msgid "My details"
 msgstr "Meine Angaben"
+
+#: includes/admin/documentation.php
+msgid "The first time, they log in the usual way and choose \"Set up on this device\" in their profile."
+msgstr "Beim ersten Mal melden sie sich wie gewohnt an und wählen in ihrem Profil „Auf diesem Gerät einrichten“."
+
+#: includes/admin/documentation.php
+msgid "The steps for Google, Outlook and Thunderbird are on the volunteer page under \"Add to my calendar\". The shifts are always a calendar of their own; they can't be added to an existing one."
+msgstr "Die Schritte für Google, Outlook und Thunderbird stehen auf der Volunteer-Seite unter „In meinen Kalender“. Die Schichten sind immer ein eigener Kalender und lassen sich nicht in einen bestehenden übernehmen."
+
+#: includes/calendar-feed.php
+msgid "How it works in different calendar apps"
+msgstr "So geht es in verschiedenen Kalender-Apps"
+
+#: includes/calendar-feed.php
+msgid "Mac: the button opens the calendar app your Mac uses by default, which may be a different one than Apple Calendar."
+msgstr "Mac: Die Schaltfläche öffnet die Kalender-App, die auf Ihrem Mac als Standard eingestellt ist. Das ist nicht unbedingt Apple Kalender."
+
+#: includes/calendar-feed.php
+msgid "Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
+msgstr "Google: Einmal am Computer hinzufügen. Fehlen Ihre Schichten auf dem Handy, öffnen Sie das Menü der Google-Kalender-App und setzen Sie beim neuen Kalender das Häkchen."
+
+#: includes/calendar-feed.php
+msgid "Outlook: open the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
+msgstr "Outlook: Öffnen Sie den Kalender, wählen Sie „Kalender hinzufügen“, dann „Aus dem Internet abonnieren“, und fügen Sie die Adresse ein."
+
+#: includes/calendar-feed.php
+msgid "Thunderbird: create a new calendar \"On the Network\", paste the address, leave the username empty and tick \"This location doesn't require credentials\"."
+msgstr "Thunderbird: Erstellen Sie einen neuen Kalender „Im Netzwerk“, fügen Sie die Adresse ein, lassen Sie den Benutzernamen leer und setzen Sie das Häkchen bei „Diese Adresse erfordert keine Zugangsdaten“."
+
+#: includes/calendar-feed.php
+msgid "Your shifts are always a calendar of their own. They can't be added to an existing one, such as a family calendar."
+msgstr "Ihre Schichten sind immer ein eigener Kalender. Sie lassen sich nicht in einen bestehenden übernehmen, zum Beispiel einen Familienkalender."
+
+#: includes/passkeys.php
+msgid "You are not logged in yet. First time on this device? Log in the usual way, then open \"Profile\" and choose \"Set up on this device\"."
+msgstr "Sie sind noch nicht angemeldet. Zum ersten Mal auf diesem Gerät? Melden Sie sich wie gewohnt an, öffnen Sie dann „Profil“ und wählen Sie „Auf diesem Gerät einrichten“."
+
+#: includes/passkeys.php
+msgid "First time? Log in the usual way, then set it up in your profile."
+msgstr "Zum ersten Mal? Melden Sie sich wie gewohnt an und richten Sie es dann in Ihrem Profil ein."
+
+#: includes/password-login.php
+msgid "Forgot your password?"
+msgstr "Passwort vergessen?"
+
+#: includes/password-login.php
+msgid "Set a new password"
+msgstr "Neues Passwort festlegen"

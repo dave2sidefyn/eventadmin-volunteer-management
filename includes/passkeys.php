@@ -445,7 +445,7 @@ function eventadmin_enqueue_passkey_script(): void
         'nonce'    => is_user_logged_in() ? wp_create_nonce('eventadmin_passkeys') : '',
         'i18n'     => [
             'login_failed'     => eventadmin_passkey_login_failed_message(),
-            'login_cancelled'  => __('You are not logged in yet. If you haven\'t set this up on this device, use the login link by email.', 'eventadmin-volunteer-management'),
+            'login_cancelled'  => __('You are not logged in yet. First time on this device? Log in the usual way, then open "Profile" and choose "Set up on this device".', 'eventadmin-volunteer-management'),
             'create_failed'    => __('That didn\'t work. You can still log in with a link sent by email.', 'eventadmin-volunteer-management'),
             'create_cancelled' => __('Nothing was set up. You can do this any time in your profile.', 'eventadmin-volunteer-management'),
             'exists'           => __('This device is already set up.', 'eventadmin-volunteer-management'),
@@ -472,6 +472,7 @@ function eventadmin_passkey_login_button_html(string $redirect_to): string
     <div class="eventadmin-form eventadmin-passkey-login" data-eventadmin-passkey="login" data-redirect="<?php echo esc_url($redirect_to); ?>" hidden>
         <p class="eventadmin-passkey-intro"><?php esc_html_e('Already set up login without email?', 'eventadmin-volunteer-management'); ?></p>
         <button type="button" class="eventadmin-link-button" data-eventadmin-passkey-action="login"><?php esc_html_e('Log in with fingerprint, face or screen lock', 'eventadmin-volunteer-management'); ?></button>
+        <p class="eventadmin-passkey-first-time"><?php esc_html_e('First time? Log in the usual way, then set it up in your profile.', 'eventadmin-volunteer-management'); ?></p>
         <p class="eventadmin-passkey-message" role="status" hidden></p>
         <p class="eventadmin-passkey-or"><span><?php esc_html_e('or', 'eventadmin-volunteer-management'); ?></span></p>
     </div>
@@ -480,8 +481,9 @@ function eventadmin_passkey_login_button_html(string $redirect_to): string
 }
 
 /**
- * Remembers that someone just logged in with an emailed link: the one moment when "faster next
- * time" makes sense. Called by eventadmin_magic_login_check().
+ * Remembers that someone just logged in with an emailed link or their password: the one moment
+ * when "faster next time" makes sense. Called by eventadmin_magic_login_check() and
+ * eventadmin_handle_password_login().
  */
 function eventadmin_offer_passkey_after_login(int $user_id): void
 {
@@ -507,7 +509,7 @@ function eventadmin_passkey_offered_now(): bool
 
 /**
  * One quiet line at the top of the cockpit offering passkey login, only on the first page view
- * after logging in with an emailed link. Afterwards it is in the profile. Shown by the script,
+ * after logging in with an emailed link or a password. Afterwards it is in the profile. Shown by the script,
  * and only on devices with a fingerprint reader, face recognition or screen lock; it then
  * replaces the password banner.
  */

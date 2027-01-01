@@ -316,6 +316,12 @@
     margin: 0;
 }
 
+.eventadmin-passkey-login .eventadmin-passkey-first-time {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #50575e;
+}
+
 /* On a device that has used a passkey here before: first and main button */
 .eventadmin-passkey-login.is-main {
     margin-top: 0;
@@ -324,6 +330,7 @@
 }
 
 .eventadmin-passkey-login:not(.is-main) .eventadmin-passkey-or,
+.eventadmin-passkey-login.is-main .eventadmin-passkey-first-time,
 .eventadmin-passkey-login.is-main .eventadmin-passkey-intro {
     display: none;
 }

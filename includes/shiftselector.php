@@ -177,6 +177,11 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
     if (!is_user_logged_in()) return esc_html__('Please log in first.', 'eventadmin-volunteer-management');
     if (!eventadmin_current_user_may_volunteer()) return eventadmin_volunteer_access_notice();
 
+    // A page can hold several lists, e.g. one column per department. IDs must be unique, so only
+    // the first list has the plain ones; scripts and styles use the classes.
+    static $lists = 0;
+    $id_suffix = ++$lists > 1 ? '-' . $lists : '';
+
     $current_user_id = get_current_user_id();
     $shifts = eventadmin_get_current_shifts();
 
@@ -187,6 +192,7 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
     $available_shifts = [];
     $full_shifts = [];
     $shift_slots = [];
+    $offered_again = []; // own shifts this list offers again after cancelling
 
     foreach ($shifts as $shift) {
         if (eventadmin_shift_has_ended($shift->ID)) {
@@ -200,6 +206,10 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
 
         if ($is_assigned) {
             $my_shifts[] = $shift;
+            $offered_again[$shift->ID] = !eventadmin_shift_has_started($shift->ID)
+                && !eventadmin_shift_is_hidden_from_volunteers($shift->ID)
+                && eventadmin_volunteer_can_see_shift($current_user_id, $shift->ID)
+                && ($page_department_ids === null || eventadmin_shift_in_departments($shift->ID, $page_department_ids));
         } elseif (eventadmin_shift_has_started($shift->ID)) {
             continue; // already running — too late to sign up
         } elseif (eventadmin_shift_is_hidden_from_volunteers($shift->ID)) {
@@ -226,20 +236,20 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
     echo '<div class="eventadmin-shifts"><div class="eventadmin-shifts-layout">';
     echo '<div class="eventadmin-my-shifts">';
     echo '<h2>' . esc_html__('My shifts', 'eventadmin-volunteer-management') . '</h2>';
-    echo '<div id="section-my-shifts" class="shift-section">';
+    echo '<div id="section-my-shifts' . esc_attr($id_suffix) . '" class="shift-section section-my-shifts">';
     if (empty($my_shifts)) {
         echo '<p class="no-shifts">' . esc_html__('You have not signed up for any shifts yet.', 'eventadmin-volunteer-management') . '</p>';
     } else {
         foreach ($my_shifts as $shift) {
-            eventadmin_render_shift($shift, $current_user_id);
+            eventadmin_render_shift($shift, $current_user_id, false, $offered_again[$shift->ID]);
         }
     }
     echo '</div>';
     // Only the next few are shown at first (assets/js/cockpit.js); without JavaScript all are.
-    echo '<button type="button" class="eventadmin-toggle-my-shifts" aria-controls="section-my-shifts" hidden></button>';
+    echo '<button type="button" class="eventadmin-toggle-my-shifts" aria-controls="section-my-shifts' . esc_attr($id_suffix) . '" hidden></button>';
     echo eventadmin_calendar_feed_html($current_user_id, !empty($my_shifts)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     if (empty($my_shifts) && !empty($available_shifts)) {
-        echo '<p><a class="eventadmin-find-shift" href="#section-open-shifts">' . esc_html__('Find a shift', 'eventadmin-volunteer-management') . '</a></p>';
+        echo '<p><a class="eventadmin-find-shift" href="#section-open-shifts' . esc_attr($id_suffix) . '">' . esc_html__('Find a shift', 'eventadmin-volunteer-management') . '</a></p>';
     }
 
     echo '</div>'; // .eventadmin-my-shifts
@@ -267,7 +277,7 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
                 $shift_term_ids[$shift->ID] = eventadmin_get_shift_department_ids($shift->ID);
             }
 
-            echo '<select id="shift-category-filter" aria-label="' . esc_attr__('Department', 'eventadmin-volunteer-management') . '">';
+            echo '<select id="shift-category-filter' . esc_attr($id_suffix) . '" class="shift-category-filter" aria-label="' . esc_attr__('Department', 'eventadmin-volunteer-management') . '">';
 
             $all_open = 0;
             $all_total = 0;
@@ -303,12 +313,12 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         }
 
         if (in_array('text_search', $enabled_filters, true)) {
-            echo '<input type="search" id="shift-text-filter" aria-label="' . esc_attr__('Search shifts…', 'eventadmin-volunteer-management') . '" placeholder="' . esc_attr__('Search shifts…', 'eventadmin-volunteer-management') . '">';
+            echo '<input type="search" id="shift-text-filter' . esc_attr($id_suffix) . '" class="shift-text-filter" aria-label="' . esc_attr__('Search shifts…', 'eventadmin-volunteer-management') . '" placeholder="' . esc_attr__('Search shifts…', 'eventadmin-volunteer-management') . '">';
         }
 
         if (in_array('date_filter', $enabled_filters, true)) {
             echo '<label class="shift-filter-date-label">' . esc_html__('Date:', 'eventadmin-volunteer-management') . ' ';
-            echo '<input type="date" id="shift-date-filter">';
+            echo '<input type="date" id="shift-date-filter' . esc_attr($id_suffix) . '" class="shift-date-filter">';
             echo '</label>';
         }
 
@@ -316,8 +326,8 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
         echo '</div>';
     }
     echo '</div>';
-    echo '<p id="eventadmin-filter-empty" role="status" hidden>' . esc_html__('No shifts found.', 'eventadmin-volunteer-management') . '</p>';
-    echo '<div id="section-open-shifts" class="shift-section" tabindex="-1">';
+    echo '<p id="eventadmin-filter-empty' . esc_attr($id_suffix) . '" class="eventadmin-filter-empty" role="status" hidden>' . esc_html__('No shifts found.', 'eventadmin-volunteer-management') . '</p>';
+    echo '<div id="section-open-shifts' . esc_attr($id_suffix) . '" class="shift-section section-open-shifts" tabindex="-1">';
     if (empty($available_shifts)) {
         echo '<p class="no-shifts">' . esc_html__('Currently no open shifts available.', 'eventadmin-volunteer-management') . '</p>';
     } else {
@@ -328,11 +338,11 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
     }
     echo '</div>';
     // Long lists are shown in steps (assets/js/cockpit.js); without JavaScript all are.
-    echo '<button type="button" class="eventadmin-more-shifts" aria-controls="section-open-shifts" hidden></button>';
+    echo '<button type="button" class="eventadmin-more-shifts" aria-controls="section-open-shifts' . esc_attr($id_suffix) . '" hidden></button>';
 
     if (get_option('eventadmin_show_full_shifts', 0)) {
         echo '<h2>' . esc_html__('Full shifts', 'eventadmin-volunteer-management') . '</h2>';
-        echo '<div id="section-full-shifts" class="shift-section">';
+        echo '<div id="section-full-shifts' . esc_attr($id_suffix) . '" class="shift-section">';
         if (empty($full_shifts)) {
             echo '<p class="no-shifts">' . esc_html__('No full shifts at the moment.', 'eventadmin-volunteer-management') . '</p>';
         } else {
@@ -352,7 +362,7 @@ function eventadmin_shiftselector_shortcode($atts = []): bool|string
 
 add_shortcode('eventadmin_shiftselector', 'eventadmin_shiftselector_shortcode');
 
-function eventadmin_render_shift($shift, $user_id, $is_full = false): void
+function eventadmin_render_shift($shift, $user_id, $is_full = false, bool $offered_again = true): void
 {
     $start = get_post_meta($shift->ID, 'shift_start', true);
     $end = get_post_meta($shift->ID, 'shift_end', true);
@@ -381,7 +391,7 @@ function eventadmin_render_shift($shift, $user_id, $is_full = false): void
 
     $hours_left = (strtotime($start) - time()) / 3600;
     $date_label = date_i18n(get_option('date_format'), strtotime($start));
-    echo '<div class="shift-box" data-category="' . esc_attr($data_attr) . '" data-shift-date="' . esc_attr(substr($start, 0, 10)) . '" data-date-label="' . esc_attr($date_label) . '" data-month-label="' . esc_attr(date_i18n('F Y', strtotime($start))) . '" data-shift-id="' . esc_attr($shift->ID) . '" data-hours-left="' . esc_attr(floor($hours_left)) . '">';
+    echo '<div class="shift-box" data-category="' . esc_attr($data_attr) . '" data-shift-date="' . esc_attr(substr($start, 0, 10)) . '" data-date-label="' . esc_attr($date_label) . '" data-month-label="' . esc_attr(date_i18n('F Y', strtotime($start))) . '" data-shift-id="' . esc_attr($shift->ID) . '" data-hours-left="' . esc_attr(floor($hours_left)) . '"' . ($offered_again ? '' : ' data-not-offered="1"') . '>';
 
     echo '<div class="shift-card-header">';
     echo '<div class="shift-datetime" data-start="' . esc_attr($start) . '">' . esc_html(eventadmin_get_formatted_zeitraum($start, $end)) . '</div>';

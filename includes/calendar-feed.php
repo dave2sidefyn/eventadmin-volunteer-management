@@ -156,6 +156,16 @@ function eventadmin_calendar_feed_html(int $user_id, bool $visible): string
             <input type="text" readonly value="<?php echo esc_url($url); ?>" onfocus="this.select()">
         </label>
         <button type="button" class="eventadmin-calendar-copy"><?php esc_html_e('Copy address', 'eventadmin-volunteer-management'); ?></button>
+        <details class="eventadmin-calendar-help">
+            <summary><?php esc_html_e('How it works in different calendar apps', 'eventadmin-volunteer-management'); ?></summary>
+            <ul>
+                <li><?php esc_html_e('Mac: the button opens the calendar app your Mac uses by default, which may be a different one than Apple Calendar.', 'eventadmin-volunteer-management'); ?></li>
+                <li><?php esc_html_e('Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar.', 'eventadmin-volunteer-management'); ?></li>
+                <li><?php esc_html_e('Outlook: open the calendar, choose "Add calendar", then "Subscribe from web", and paste the address.', 'eventadmin-volunteer-management'); ?></li>
+                <li><?php esc_html_e('Thunderbird: create a new calendar "On the Network", paste the address, leave the username empty and tick "This location doesn\'t require credentials".', 'eventadmin-volunteer-management'); ?></li>
+            </ul>
+            <p><?php esc_html_e('Your shifts are always a calendar of their own. They can\'t be added to an existing one, such as a family calendar.', 'eventadmin-volunteer-management'); ?></p>
+        </details>
         <p class="eventadmin-calendar-note"><?php esc_html_e('This address is personal. Anyone who has it can see your shifts.', 'eventadmin-volunteer-management'); ?></p>
     </details>
     <?php

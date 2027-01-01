@@ -168,9 +168,61 @@ function eventadmin_handle_password_login(string $email, string $password, strin
     foreach (eventadmin_failed_login_keys($email) as $key) {
         delete_transient($key);
     }
+    eventadmin_offer_passkey_after_login($user->ID);
 
     wp_safe_redirect(remove_query_arg(['eventadmin_view', 'eventadmin_login', 'eventadmin_login_error'], $redirect_to));
     exit;
+}
+
+/**
+ * Someone with a password of their own asked for a login link on the login form, so they have
+ * probably forgotten it. Without password login there is nothing to remember.
+ */
+function eventadmin_remember_forgotten_password(int $user_id): void
+{
+    if (eventadmin_password_login_enabled() && eventadmin_user_has_own_password($user_id)) {
+        set_transient('eventadmin_password_forgotten_' . $user_id, 1, DAY_IN_SECONDS);
+    }
+}
+
+/**
+ * Called once such a link was used: the next page view then offers to set a new password.
+ *
+ * @return bool Whether it does.
+ */
+function eventadmin_offer_new_password_after_login(int $user_id): bool
+{
+    $key = 'eventadmin_password_forgotten_' . $user_id;
+    if (!eventadmin_password_login_enabled() || !get_transient($key)) {
+        return false;
+    }
+    delete_transient($key);
+    set_transient('eventadmin_new_password_offer_' . $user_id, 1, 10 * MINUTE_IN_SECONDS);
+
+    return true;
+}
+
+/**
+ * One quiet line at the top of the cockpit, only on the first page view after that login.
+ *
+ * @return string HTML (empty when not applicable)
+ */
+function eventadmin_render_new_password_hint(): string
+{
+    static $offered = null;
+    if ($offered === null) {
+        $key     = 'eventadmin_new_password_offer_' . get_current_user_id();
+        $offered = eventadmin_password_login_enabled() && get_transient($key);
+        delete_transient($key);
+    }
+    if (!$offered) {
+        return '';
+    }
+
+    return '<div class="eventadmin-passkey-hint"><div class="eventadmin-passkey-hint-line"><span>'
+        . esc_html__('Forgot your password?', 'eventadmin-volunteer-management') . '</span><a href="'
+        . esc_url(add_query_arg('eventadmin_tab', 'profile', get_permalink()) . '#eventadmin-new-password') . '">'
+        . esc_html__('Set a new password', 'eventadmin-volunteer-management') . '</a></div></div>';
 }
 
 /**

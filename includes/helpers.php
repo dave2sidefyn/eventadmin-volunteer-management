@@ -537,7 +537,10 @@ function eventadmin_magic_login_check(): void
         delete_user_meta($user_id, 'magic_login_token');
         delete_user_meta($user_id, 'magic_login_expire');
         eventadmin_mark_user_verified($user_id);
-        eventadmin_offer_passkey_after_login($user_id);
+        // One question at a time: whoever forgot their password is asked about that first.
+        if (!eventadmin_offer_new_password_after_login($user_id)) {
+            eventadmin_offer_passkey_after_login($user_id);
+        }
 
         // Login links are only sent from the volunteer registration form (or by a manager
         // to a volunteer, via "Send login link"), so whoever uses one has asked to volunteer. An existing account without the volunteer role
@@ -636,6 +639,34 @@ function eventadmin_volunteer_login_duration($length, $user_id, $remember): int
 }
 
 add_filter('auth_cookie_expiration', 'eventadmin_volunteer_login_duration', 10, 3);
+
+/**
+ * Takes volunteers who log in on the WordPress login page to the volunteer page; WordPress
+ * itself would show them their WordPress profile. Only accounts that are nothing but
+ * volunteers, and only when the login wasn't on its way to a particular page. Changes no roles.
+ *
+ * @param string           $redirect_to
+ * @param string           $requested
+ * @param WP_User|WP_Error $user
+ * @return string
+ */
+function eventadmin_volunteer_login_redirect($redirect_to, $requested, $user)
+{
+    if (!$user instanceof WP_User || !in_array((string) $requested, ['', 'wp-admin/', admin_url()], true) || !eventadmin_user_is_only_volunteer($user)) {
+        return $redirect_to;
+    }
+
+    // The page they registered on, if it still exists (a site can have one per department).
+    $registered_from = (string) get_user_meta($user->ID, 'eventadmin_registered_from', true);
+    $page_id         = $registered_from !== '' ? url_to_postid($registered_from) : 0;
+    if (!$page_id || get_post_status($page_id) !== 'publish') {
+        $page_id = eventadmin_get_getting_started_public_page_id();
+    }
+
+    return $page_id ? (string) get_permalink($page_id) : $redirect_to;
+}
+
+add_filter('login_redirect', 'eventadmin_volunteer_login_redirect', 10, 3);
 
 /**
  * Schedules the daily cleanup of unverified volunteer accounts.
