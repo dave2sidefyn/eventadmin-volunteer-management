@@ -6573,8 +6573,8 @@ msgstr "E-mails over mijn diensten"
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nieuwe vrijwilliger wacht op goedkeuring: %s"
 
-msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
-msgstr "Meerdere dienstenlijsten op één pagina (bijvoorbeeld één per afdeling) blijven nu gelijk. Inloggen met vingerafdruk, gezicht of schermvergrendeling is makkelijker in te stellen, en \"Aan mijn agenda toevoegen\" legt de stappen uit voor Google, Outlook en Thunderbird."
+msgid "iPhones no longer zoom in when a field on the volunteer page is tapped, and \"Add to my calendar\" now explains the steps for Android phones too. Several shift lists on one page (for example one per department) stay in sync since 3.17.1."
+msgstr "iPhones zoomen niet meer in wanneer iemand op de vrijwilligerspagina een veld aantikt, en \"Aan mijn agenda toevoegen\" legt nu ook de stappen voor Android-telefoons uit. Meerdere dienstenlijsten op één pagina (bijvoorbeeld één per afdeling) blijven sinds 3.17.1 gelijk."
 
 msgid "News from the organizers"
 msgstr "Nieuws van de organisatoren"
@@ -6895,8 +6895,8 @@ msgstr "Je diensten verschijnen in je eigen agenda. Wijzigingen volgen vanzelf, 
 msgid "iPhone, iPad or Mac"
 msgstr "iPhone, iPad of Mac"
 
-msgid "Google Calendar (on a computer)"
-msgstr "Google Agenda (op een computer)"
+msgid "Google Calendar or Android (on a computer)"
+msgstr "Google Agenda of Android (op een computer)"
 
 msgid "Other calendars: add this address as a calendar subscription"
 msgstr "Andere agenda's: voeg dit adres toe als agenda-abonnement"
@@ -6938,8 +6938,8 @@ msgid "Mac: the button opens the calendar app your Mac uses by default, which ma
 msgstr "Mac: de knop opent de agenda-app die op je Mac als standaard is ingesteld. Dat is niet per se Apple Agenda."
 
 #: includes/calendar-feed.php
-msgid "Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
-msgstr "Google: voeg hem één keer toe op een computer. Ontbreken je diensten op je telefoon, open dan het menu van de Google Agenda-app en vink de nieuwe agenda aan."
+msgid "Google and Android: add it once on a computer, with the Google account you use on your phone. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
+msgstr "Google en Android: voeg hem één keer toe op een computer, met het Google-account dat je op je telefoon gebruikt. Ontbreken je diensten op je telefoon, open dan het menu van de Google Agenda-app en vink de nieuwe agenda aan."
 
 #: includes/calendar-feed.php
 msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       EventAdmin – Volunteer Management
  * Description:       Manage volunteers for events directly in WordPress. Create and schedule shifts, allow volunteers to sign up and cancel independently, and configure individual rules – e.g., maximum shifts per person per year.
- * Version:           3.17.1
+ * Version:           3.17.2
  * Author:            David Wiedmer, sidefyn GmbH
  * Author URI:        https://profiles.wordpress.org/davesidefyn/
  * Requires at least: 5.8
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') or die('No script kiddies please!');
 
-define('EVENTADMIN_VERSION', '3.17.1');
+define('EVENTADMIN_VERSION', '3.17.2');
 define('EVENTADMIN_REVIEW_URL', 'https://wordpress.org/plugins/eventadmin-volunteer-management/#reviews');
 define('EVENTADMIN_DONATE_URL', 'https://revolut.me/davidwiedmer');
 // How long a login link sent by an organizer (invitation, "Send login link", approval,
@@ -312,7 +312,7 @@ function eventadmin_update_notice(): void
             $notice_title = sprintf(__('EventAdmin %s is here!', 'eventadmin-volunteer-management'), EVENTADMIN_VERSION);
             ?>
             <strong><?php echo esc_html($notice_title); ?></strong><br>
-            <?php echo esc_html__('Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and "Add to my calendar" explains the steps for Google, Outlook and Thunderbird.', 'eventadmin-volunteer-management'); ?>
+            <?php echo esc_html__('iPhones no longer zoom in when a field on the volunteer page is tapped, and "Add to my calendar" now explains the steps for Android phones too. Several shift lists on one page (for example one per department) stay in sync since 3.17.1.', 'eventadmin-volunteer-management'); ?>
             <div style="margin-top:10px;">
                 <a href="<?php echo esc_url(EVENTADMIN_REVIEW_URL); ?>" target="_blank" class="button button-primary" style="margin-right:8px;">⭐ <?php echo esc_html__('Rate 5 stars', 'eventadmin-volunteer-management'); ?></a>
                 <a href="<?php echo esc_url(eventadmin_tell_us_mailto()); ?>" class="button" style="margin-right:8px;">💬 <?php echo esc_html__('Tell us how you use EventAdmin', 'eventadmin-volunteer-management'); ?></a>

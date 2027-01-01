@@ -8,8 +8,8 @@
     font-family: inherit;
 }
 
-/* Browsers give form controls their own font; use the website's instead. 1rem also keeps
-   iPhones from zooming in when a field is tapped. */
+/* Browsers give form controls their own font; use the website's instead. iPhones zoom in when
+   a field with text below 16px is tapped, and 1rem is less than that in some themes. */
 .eventadmin-form-wrapper :is(input, select, textarea, button),
 .eventadmin-form :is(input, select, textarea, button),
 .eventadmin-shifts :is(input, select, textarea, button) {
@@ -18,7 +18,7 @@
 
 .eventadmin-form-wrapper :is(input, select, textarea),
 .eventadmin-shifts .shift-filter :is(input, select) {
-    font-size: 1rem;
+    font-size: max(16px, 1rem);
 }
 
 .eventadmin-form label {

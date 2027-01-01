@@ -6655,8 +6655,8 @@ msgstr "E-mails concernant mes créneaux"
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nouveau bénévole en attente de validation : %s"
 
-msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
-msgstr "Plusieurs listes de créneaux sur une même page (par exemple une par département) restent désormais synchronisées. La connexion par empreinte, visage ou verrouillage de l’écran est plus simple à configurer, et « Ajouter à mon agenda » explique les étapes pour Google, Outlook et Thunderbird."
+msgid "iPhones no longer zoom in when a field on the volunteer page is tapped, and \"Add to my calendar\" now explains the steps for Android phones too. Several shift lists on one page (for example one per department) stay in sync since 3.17.1."
+msgstr "Les iPhone ne zooment plus lorsqu’on touche un champ de la page des bénévoles, et « Ajouter à mon agenda » explique désormais aussi les étapes pour les téléphones Android. Plusieurs listes de créneaux sur une même page (par exemple une par département) restent synchronisées depuis la version 3.17.1."
 
 msgid "News from the organizers"
 msgstr "Actualités des organisateurs"
@@ -6977,8 +6977,8 @@ msgstr "Vos créneaux apparaissent dans votre propre agenda. Les modifications s
 msgid "iPhone, iPad or Mac"
 msgstr "iPhone, iPad ou Mac"
 
-msgid "Google Calendar (on a computer)"
-msgstr "Google Agenda (sur un ordinateur)"
+msgid "Google Calendar or Android (on a computer)"
+msgstr "Google Agenda ou Android (sur un ordinateur)"
 
 msgid "Other calendars: add this address as a calendar subscription"
 msgstr "Autres agendas : ajoutez cette adresse comme abonnement"
@@ -7020,8 +7020,8 @@ msgid "Mac: the button opens the calendar app your Mac uses by default, which ma
 msgstr "Mac : le bouton ouvre l’application d’agenda définie par défaut sur votre Mac, qui n’est pas forcément Calendrier d’Apple."
 
 #: includes/calendar-feed.php
-msgid "Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
-msgstr "Google : ajoutez-le une fois sur un ordinateur. Si vos créneaux n’apparaissent pas sur votre téléphone, ouvrez le menu de l’application Google Agenda et cochez le nouvel agenda."
+msgid "Google and Android: add it once on a computer, with the Google account you use on your phone. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
+msgstr "Google et Android : ajoutez-le une fois sur un ordinateur, avec le compte Google que vous utilisez sur votre téléphone. Si vos créneaux n’apparaissent pas sur votre téléphone, ouvrez le menu de l’application Google Agenda et cochez le nouvel agenda."
 
 #: includes/calendar-feed.php
 msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."

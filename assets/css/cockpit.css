@@ -256,7 +256,7 @@ input.button:hover {
 .eventadmin-calendar-feed summary { cursor: pointer; color: #0073aa; font-weight: 600; }
 .eventadmin-calendar-feed p { margin: .7rem 0; }
 .eventadmin-calendar-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
-.eventadmin-calendar-feed input { display: block; width: 100%; box-sizing: border-box; margin: .3rem 0 .5rem; padding: .5rem; border: 1px solid #ccc; border-radius: 4px; font-size: .85rem; }
+.eventadmin-calendar-feed input { display: block; width: 100%; box-sizing: border-box; margin: .3rem 0 .5rem; padding: .5rem; border: 1px solid #ccc; border-radius: 4px; font-size: max(16px, 1rem); }
 .eventadmin-calendar-help { margin: .8rem 0; font-size: .9rem; }
 .eventadmin-calendar-help summary { font-weight: 400; }
 .eventadmin-calendar-help ul { margin: .6rem 0; padding-left: 1.2rem; }

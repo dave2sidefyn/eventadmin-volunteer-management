@@ -4625,7 +4625,7 @@ msgstr ""
 msgid "New volunteer waiting for approval: %s"
 msgstr ""
 
-msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
+msgid "iPhones no longer zoom in when a field on the volunteer page is tapped, and \"Add to my calendar\" now explains the steps for Android phones too. Several shift lists on one page (for example one per department) stay in sync since 3.17.1."
 msgstr ""
 
 msgid "News from the organizers"
@@ -4947,7 +4947,7 @@ msgstr ""
 msgid "iPhone, iPad or Mac"
 msgstr ""
 
-msgid "Google Calendar (on a computer)"
+msgid "Google Calendar or Android (on a computer)"
 msgstr ""
 
 msgid "Other calendars: add this address as a calendar subscription"
@@ -4990,7 +4990,7 @@ msgid "Mac: the button opens the calendar app your Mac uses by default, which ma
 msgstr ""
 
 #: includes/calendar-feed.php
-msgid "Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
+msgid "Google and Android: add it once on a computer, with the Google account you use on your phone. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
 msgstr ""
 
 #: includes/calendar-feed.php

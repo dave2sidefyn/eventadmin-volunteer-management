@@ -150,7 +150,7 @@ function eventadmin_calendar_feed_html(int $user_id, bool $visible): string
         <p><?php esc_html_e('Your shifts appear in your own calendar. Changes follow by themselves, depending on the calendar app within a few hours or a day.', 'eventadmin-volunteer-management'); ?></p>
         <p class="eventadmin-calendar-links">
             <a href="<?php echo esc_url($webcal, ['webcal']); ?>"><?php esc_html_e('iPhone, iPad or Mac', 'eventadmin-volunteer-management'); ?></a>
-            <a href="<?php echo esc_url('https://calendar.google.com/calendar/r?cid=' . rawurlencode($webcal)); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Google Calendar (on a computer)', 'eventadmin-volunteer-management'); ?></a>
+            <a href="<?php echo esc_url('https://calendar.google.com/calendar/r?cid=' . rawurlencode($webcal)); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Google Calendar or Android (on a computer)', 'eventadmin-volunteer-management'); ?></a>
         </p>
         <label><?php esc_html_e('Other calendars: add this address as a calendar subscription', 'eventadmin-volunteer-management'); ?>
             <input type="text" readonly value="<?php echo esc_url($url); ?>" onfocus="this.select()">
@@ -160,7 +160,7 @@ function eventadmin_calendar_feed_html(int $user_id, bool $visible): string
             <summary><?php esc_html_e('How it works in different calendar apps', 'eventadmin-volunteer-management'); ?></summary>
             <ul>
                 <li><?php esc_html_e('Mac: the button opens the calendar app your Mac uses by default, which may be a different one than Apple Calendar.', 'eventadmin-volunteer-management'); ?></li>
-                <li><?php esc_html_e('Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar.', 'eventadmin-volunteer-management'); ?></li>
+                <li><?php esc_html_e('Google and Android: add it once on a computer, with the Google account you use on your phone. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar.', 'eventadmin-volunteer-management'); ?></li>
                 <li><?php esc_html_e('Outlook: open Outlook in your browser, go to the calendar, choose "Add calendar", then "Subscribe from web", and paste the address.', 'eventadmin-volunteer-management'); ?></li>
                 <li><?php esc_html_e('Thunderbird: create a new calendar "On the Network", paste the address, leave the username empty and tick "This location doesn\'t require credentials".', 'eventadmin-volunteer-management'); ?></li>
             </ul>
