@@ -6278,8 +6278,8 @@ msgstr "E-poster om vaktene mine"
 msgid "New volunteer waiting for approval: %s"
 msgstr "Ny frivillig venter på godkjenning: %s"
 
-msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
-msgstr "Nytt: faste frivillige kan logge inn med fingeravtrykk, ansikt eller skjermlås (Innstillinger → Generelt → «Innlogging uten e-post») og forbli innlogget i opptil ett år. «Mine vakter» starter med neste vakt og kan legges til i deres egen kalender."
+msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
+msgstr "Flere vaktlister på én side (for eksempel én per avdeling) holder seg nå like. Innlogging med fingeravtrykk, ansikt eller skjermlås er enklere å sette opp, og «Legg til i kalenderen min» forklarer trinnene for Google, Outlook og Thunderbird."
 
 msgid "News from the organizers"
 msgstr "Nytt fra arrangørene"
@@ -6647,12 +6647,12 @@ msgid "Google: add it once on a computer. If your shifts are missing on your pho
 msgstr "Google: legg den til én gang på en datamaskin. Mangler vaktene på telefonen, åpner du menyen i Google Kalender-appen og huker av for den nye kalenderen."
 
 #: includes/calendar-feed.php
-msgid "Outlook: open the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
-msgstr "Outlook: åpne kalenderen, velg «Legg til kalender», deretter «Abonner fra nettet», og lim inn adressen."
+msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
+msgstr "Outlook: åpne Outlook i nettleseren, gå til kalenderen, velg «Legg til kalender», deretter «Abonner fra nettet», og lim inn adressen."
 
 #: includes/calendar-feed.php
 msgid "Thunderbird: create a new calendar \"On the Network\", paste the address, leave the username empty and tick \"This location doesn't require credentials\"."
-msgstr "Thunderbird: opprett en ny kalender «På nettverket», lim inn adressen, la brukernavnet stå tomt og huk av for at denne adressen ikke krever innlogging."
+msgstr "Thunderbird: opprett en ny kalender «På nettverket», lim inn adressen, la brukernavnet stå tomt og huk av for «Denne adressen krever ikke innlogging»."
 
 #: includes/calendar-feed.php
 msgid "Your shifts are always a calendar of their own. They can't be added to an existing one, such as a family calendar."

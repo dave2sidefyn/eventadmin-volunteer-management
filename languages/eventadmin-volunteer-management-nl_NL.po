@@ -6573,8 +6573,8 @@ msgstr "E-mails over mijn diensten"
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nieuwe vrijwilliger wacht op goedkeuring: %s"
 
-msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
-msgstr "Nieuw: vaste vrijwilligers kunnen inloggen met vingerafdruk, gezicht of schermvergrendeling (Instellingen → Algemeen → \"Inloggen zonder e-mail\") en tot een jaar ingelogd blijven. \"Mijn diensten\" begint met de volgende dienst en kan aan hun eigen agenda worden toegevoegd."
+msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
+msgstr "Meerdere dienstenlijsten op één pagina (bijvoorbeeld één per afdeling) blijven nu gelijk. Inloggen met vingerafdruk, gezicht of schermvergrendeling is makkelijker in te stellen, en \"Aan mijn agenda toevoegen\" legt de stappen uit voor Google, Outlook en Thunderbird."
 
 msgid "News from the organizers"
 msgstr "Nieuws van de organisatoren"
@@ -6942,12 +6942,12 @@ msgid "Google: add it once on a computer. If your shifts are missing on your pho
 msgstr "Google: voeg hem één keer toe op een computer. Ontbreken je diensten op je telefoon, open dan het menu van de Google Agenda-app en vink de nieuwe agenda aan."
 
 #: includes/calendar-feed.php
-msgid "Outlook: open the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
-msgstr "Outlook: open de agenda, kies \"Agenda toevoegen\", daarna \"Abonneren via internet\", en plak het adres."
+msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
+msgstr "Outlook: open Outlook in je browser, ga naar de agenda, kies \"Agenda toevoegen\", daarna \"Abonneren via web\", en plak het adres."
 
 #: includes/calendar-feed.php
 msgid "Thunderbird: create a new calendar \"On the Network\", paste the address, leave the username empty and tick \"This location doesn't require credentials\"."
-msgstr "Thunderbird: maak een nieuwe agenda \"Op het netwerk\", plak het adres, laat de gebruikersnaam leeg en vink aan dat deze locatie geen aanmeldgegevens vereist."
+msgstr "Thunderbird: maak een nieuwe agenda \"Op het netwerk\", plak het adres, laat de gebruikersnaam leeg en vink \"Deze locatie vereist geen referenties\" aan."
 
 #: includes/calendar-feed.php
 msgid "Your shifts are always a calendar of their own. They can't be added to an existing one, such as a family calendar."

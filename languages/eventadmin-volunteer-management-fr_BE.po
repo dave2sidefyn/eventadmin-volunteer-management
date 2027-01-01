@@ -6655,8 +6655,8 @@ msgstr "E-mails concernant mes créneaux"
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nouveau bénévole en attente de validation : %s"
 
-msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
-msgstr "Nouveau : les bénévoles réguliers peuvent se connecter avec leur empreinte, leur visage ou le verrouillage de l’écran (Réglages → Général → « Connexion sans e-mail ») et rester connectés jusqu’à un an. « Mes créneaux » commence par le prochain créneau et peut être ajouté à leur propre agenda."
+msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
+msgstr "Plusieurs listes de créneaux sur une même page (par exemple une par département) restent désormais synchronisées. La connexion par empreinte, visage ou verrouillage de l’écran est plus simple à configurer, et « Ajouter à mon agenda » explique les étapes pour Google, Outlook et Thunderbird."
 
 msgid "News from the organizers"
 msgstr "Actualités des organisateurs"
@@ -7024,12 +7024,12 @@ msgid "Google: add it once on a computer. If your shifts are missing on your pho
 msgstr "Google : ajoutez-le une fois sur un ordinateur. Si vos créneaux n’apparaissent pas sur votre téléphone, ouvrez le menu de l’application Google Agenda et cochez le nouvel agenda."
 
 #: includes/calendar-feed.php
-msgid "Outlook: open the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
-msgstr "Outlook : ouvrez le calendrier, choisissez « Ajouter un calendrier », puis « S’abonner à partir du web », et collez l’adresse."
+msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
+msgstr "Outlook : ouvrez Outlook dans votre navigateur, allez dans le calendrier, choisissez « Ajouter un calendrier », puis « S’abonner à partir du web », et collez l’adresse."
 
 #: includes/calendar-feed.php
 msgid "Thunderbird: create a new calendar \"On the Network\", paste the address, leave the username empty and tick \"This location doesn't require credentials\"."
-msgstr "Thunderbird : créez un nouvel agenda « Sur le réseau », collez l’adresse, laissez le nom d’utilisateur vide et cochez la case indiquant que cet emplacement ne nécessite pas d’identifiants."
+msgstr "Thunderbird : créez un nouvel agenda « Sur le réseau », collez l’adresse, laissez le nom d’utilisateur vide et cochez « Cette adresse ne demande pas d’identifiants de connexion »."
 
 #: includes/calendar-feed.php
 msgid "Your shifts are always a calendar of their own. They can't be added to an existing one, such as a family calendar."

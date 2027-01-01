@@ -4,7 +4,7 @@ Tags: volunteer, volunteer management, shift scheduling, event management, roste
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.17.0
+Stable tag: 3.17.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://revolut.me/davidwiedmer
@@ -133,6 +133,15 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 9. Registration page — one-click sign-in via Google, Facebook, or X through the free Nextend Social Login plugin, or a password-free magic email link for everyone else
 
 == Changelog ==
+
+= Version 3.17.1 =
+* Fix: With several shift lists on one page (for example one column per department), a cancelled shift stayed visible in the other lists and clicking it there said "You are not signed up for this shift". All lists on a page now stay in sync
+* Fix: With several shift lists on one page, the second list could show no available shifts, only "Show more shifts". Each list now has its own filters and steps
+* Fix: On a page limited to one department, cancelling a shift of another department no longer lists it there as available until the page is reloaded
+* Improvement: Login with fingerprint, face or screen lock: the login form explains what to do the first time, and setting it up is also offered after logging in with a password
+* Improvement: With password login turned on, volunteers who ask for a login link because they forgot their password are offered to set a new one
+* Improvement: Volunteers who log in on the WordPress login page now land on the volunteer page instead of their WordPress profile. Managers and everyone who can edit the website are not affected
+* Improvement: "Add to my calendar" explains the steps for Mac, Google, Outlook and Thunderbird
 
 = Version 3.17.0 =
 * New: Login without email. Volunteers can log in with their fingerprint, face or screen lock (a passkey) on their own device. Turn it on under Settings → General → "Login without email" (off by default, needs https). It is optional for each volunteer, the login link by email always keeps working, and it is only available to accounts that are nothing but volunteers
@@ -328,6 +337,9 @@ The optional deactivation survey sends nothing unless you press "Send & deactiva
 For older versions, see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 3.17.1 =
+Fixes pages with several shift lists, makes login with fingerprint or face easier to set up, and explains how to add shifts to different calendar apps. No breaking changes.
 
 = 3.17.0 =
 Optional login with fingerprint, face or screen lock, longer logins for volunteers, shifts in their own calendar, a wider volunteer page, and a fix for login links requested after a wrong password. No breaking changes.

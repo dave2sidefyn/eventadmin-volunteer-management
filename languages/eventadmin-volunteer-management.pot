@@ -4625,7 +4625,7 @@ msgstr ""
 msgid "New volunteer waiting for approval: %s"
 msgstr ""
 
-msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
+msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
 msgstr ""
 
 msgid "News from the organizers"
@@ -4994,7 +4994,7 @@ msgid "Google: add it once on a computer. If your shifts are missing on your pho
 msgstr ""
 
 #: includes/calendar-feed.php
-msgid "Outlook: open the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
+msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
 msgstr ""
 
 #: includes/calendar-feed.php
