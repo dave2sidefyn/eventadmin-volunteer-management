@@ -6278,8 +6278,8 @@ msgstr "E-poster om vaktene mine"
 msgid "New volunteer waiting for approval: %s"
 msgstr "Ny frivillig venter på godkjenning: %s"
 
-msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
-msgstr "Flere vaktlister på én side (for eksempel én per avdeling) holder seg nå like. Innlogging med fingeravtrykk, ansikt eller skjermlås er enklere å sette opp, og «Legg til i kalenderen min» forklarer trinnene for Google, Outlook og Thunderbird."
+msgid "iPhones no longer zoom in when a field on the volunteer page is tapped, and \"Add to my calendar\" now explains the steps for Android phones too. Several shift lists on one page (for example one per department) stay in sync since 3.17.1."
+msgstr "iPhone zoomer ikke lenger inn når noen trykker på et felt på frivilligsiden, og «Legg til i kalenderen min» forklarer nå også trinnene for Android-telefoner. Flere vaktlister på én side (for eksempel én per avdeling) holder seg like siden 3.17.1."
 
 msgid "News from the organizers"
 msgstr "Nytt fra arrangørene"
@@ -6600,8 +6600,8 @@ msgstr "Vaktene dine vises i din egen kalender. Endringer følger av seg selv, i
 msgid "iPhone, iPad or Mac"
 msgstr "iPhone, iPad eller Mac"
 
-msgid "Google Calendar (on a computer)"
-msgstr "Google Kalender (på en datamaskin)"
+msgid "Google Calendar or Android (on a computer)"
+msgstr "Google Kalender eller Android (på en datamaskin)"
 
 msgid "Other calendars: add this address as a calendar subscription"
 msgstr "Andre kalendere: legg til denne adressen som kalenderabonnement"
@@ -6643,8 +6643,8 @@ msgid "Mac: the button opens the calendar app your Mac uses by default, which ma
 msgstr "Mac: knappen åpner kalenderappen som er standard på Mac-en din. Det er ikke nødvendigvis Apple Kalender."
 
 #: includes/calendar-feed.php
-msgid "Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
-msgstr "Google: legg den til én gang på en datamaskin. Mangler vaktene på telefonen, åpner du menyen i Google Kalender-appen og huker av for den nye kalenderen."
+msgid "Google and Android: add it once on a computer, with the Google account you use on your phone. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
+msgstr "Google og Android: legg den til én gang på en datamaskin, med Google-kontoen du bruker på telefonen. Mangler vaktene på telefonen, åpner du menyen i Google Kalender-appen og huker av for den nye kalenderen."
 
 #: includes/calendar-feed.php
 msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."

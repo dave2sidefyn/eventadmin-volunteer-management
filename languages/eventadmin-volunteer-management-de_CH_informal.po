@@ -6631,8 +6631,8 @@ msgstr "E-Mails zu meinen Schichten"
 msgid "New volunteer waiting for approval: %s"
 msgstr "Neuer Volunteer wartet auf Freigabe: %s"
 
-msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
-msgstr "Mehrere Schichtlisten auf einer Seite (zum Beispiel eine pro Abteilung) bleiben jetzt synchron. Die Anmeldung mit Fingerabdruck, Gesicht oder Displaysperre ist einfacher einzurichten, und «In meinen Kalender» erklärt die Schritte für Google, Outlook und Thunderbird."
+msgid "iPhones no longer zoom in when a field on the volunteer page is tapped, and \"Add to my calendar\" now explains the steps for Android phones too. Several shift lists on one page (for example one per department) stay in sync since 3.17.1."
+msgstr "iPhones zoomen nicht mehr hinein, wenn jemand auf der Volunteer-Seite ein Feld antippt, und «In meinen Kalender» erklärt jetzt auch die Schritte für Android-Handys. Mehrere Schichtlisten auf einer Seite (zum Beispiel eine pro Abteilung) bleiben seit 3.17.1 synchron."
 
 msgid "News from the organizers"
 msgstr "Neuigkeiten der Organisatoren"
@@ -6953,8 +6953,8 @@ msgstr "Deine Schichten erscheinen in deinem eigenen Kalender. Änderungen komme
 msgid "iPhone, iPad or Mac"
 msgstr "iPhone, iPad oder Mac"
 
-msgid "Google Calendar (on a computer)"
-msgstr "Google Kalender (am Computer)"
+msgid "Google Calendar or Android (on a computer)"
+msgstr "Google Kalender oder Android (am Computer)"
 
 msgid "Other calendars: add this address as a calendar subscription"
 msgstr "Andere Kalender: diese Adresse als Kalender-Abo hinzufügen"
@@ -6996,8 +6996,8 @@ msgid "Mac: the button opens the calendar app your Mac uses by default, which ma
 msgstr "Mac: Die Schaltfläche öffnet die Kalender-App, die auf deinem Mac als Standard eingestellt ist. Das ist nicht unbedingt Apple Kalender."
 
 #: includes/calendar-feed.php
-msgid "Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
-msgstr "Google: Einmal am Computer hinzufügen. Fehlen deine Schichten auf dem Handy, öffne das Menü der Google-Kalender-App und setze beim neuen Kalender das Häkchen."
+msgid "Google and Android: add it once on a computer, with the Google account you use on your phone. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
+msgstr "Google und Android: Einmal am Computer hinzufügen, mit dem Google-Konto, das du auf dem Handy verwendest. Fehlen deine Schichten auf dem Handy, öffne das Menü der Google-Kalender-App und setze beim neuen Kalender das Häkchen."
 
 #: includes/calendar-feed.php
 msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
