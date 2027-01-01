@@ -184,7 +184,7 @@ input.button:hover {
 .eventadmin-tabs button.tab-item { color: #1d2327; font: inherit; text-align: left; margin: 0; }
 .eventadmin-tabs .tab-item:focus-visible { outline: 3px solid #2271b1; outline-offset: 2px; }
 .eventadmin-tabs [hidden], .shift-section [hidden], .eventadmin-clear-shift-filters[hidden],
-#eventadmin-filter-empty[hidden] { display: none !important; }
+:is(#eventadmin-filter-empty, .eventadmin-filter-empty)[hidden] { display: none !important; }
 .eventadmin-profile-warning { display: block; font-size: .75em; color: #765000; font-weight: normal; }
 .eventadmin-tabs .shift-section { margin-bottom: 1.5rem; }
 .eventadmin-tabs .shift-box { padding: .85rem; margin-bottom: .65rem; }
@@ -244,9 +244,9 @@ input.button:hover {
 }
 
 /* "My shifts": next shift first, the rest on request, calendar subscription */
-#section-my-shifts .shift-open, #section-my-shifts .shift-open + br { display: none; } /* irrelevant once signed up */
-#section-my-shifts input.button-red { border: 1px solid #aa3700; background: #fff; color: #aa3700; }
-#section-my-shifts input.button-red:hover { background: #fdf3ee; color: #882b00; }
+:is(#section-my-shifts, .section-my-shifts) .shift-open, :is(#section-my-shifts, .section-my-shifts) .shift-open + br { display: none; } /* irrelevant once signed up */
+:is(#section-my-shifts, .section-my-shifts) input.button-red { border: 1px solid #aa3700; background: #fff; color: #aa3700; }
+:is(#section-my-shifts, .section-my-shifts) input.button-red:hover { background: #fdf3ee; color: #882b00; }
 .eventadmin-my-shifts .shift-section > .shift-day-heading:first-child { margin-top: 0; }
 .eventadmin-toggle-my-shifts, .eventadmin-more-shifts, .eventadmin-calendar-copy { padding: .55rem .9rem; border: 1px solid #0073aa; border-radius: 4px; background: #fff; color: #0073aa; font: inherit; font-size: .95rem; cursor: pointer; }
 .eventadmin-toggle-my-shifts, .eventadmin-more-shifts { width: 100%; margin-bottom: 1rem; }
@@ -257,4 +257,8 @@ input.button:hover {
 .eventadmin-calendar-feed p { margin: .7rem 0; }
 .eventadmin-calendar-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
 .eventadmin-calendar-feed input { display: block; width: 100%; box-sizing: border-box; margin: .3rem 0 .5rem; padding: .5rem; border: 1px solid #ccc; border-radius: 4px; font-size: .85rem; }
+.eventadmin-calendar-help { margin: .8rem 0; font-size: .9rem; }
+.eventadmin-calendar-help summary { font-weight: 400; }
+.eventadmin-calendar-help ul { margin: .6rem 0; padding-left: 1.2rem; }
+.eventadmin-calendar-help li { margin: .4rem 0; }
 .eventadmin-calendar-note { font-size: .85rem; color: #50575e; }

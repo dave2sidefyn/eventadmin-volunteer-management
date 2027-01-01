@@ -1084,6 +1084,7 @@ function eventadmin_handle_login_link_request(): void
 
     $user = get_user_by('email', $email);
     if ($user) {
+        eventadmin_remember_forgotten_password((int) $user->ID);
         $throttle_key = 'eventadmin_link_request_' . md5(strtolower($email));
         if (!get_transient($throttle_key)) {
             set_transient($throttle_key, 1, MINUTE_IN_SECONDS);

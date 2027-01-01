@@ -6573,8 +6573,8 @@ msgstr "E-mails over mijn diensten"
 msgid "New volunteer waiting for approval: %s"
 msgstr "Nieuwe vrijwilliger wacht op goedkeuring: %s"
 
-msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
-msgstr "Nieuw: vaste vrijwilligers kunnen inloggen met vingerafdruk, gezicht of schermvergrendeling (Instellingen → Algemeen → \"Inloggen zonder e-mail\") en tot een jaar ingelogd blijven. \"Mijn diensten\" begint met de volgende dienst en kan aan hun eigen agenda worden toegevoegd."
+msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
+msgstr "Meerdere dienstenlijsten op één pagina (bijvoorbeeld één per afdeling) blijven nu gelijk. Inloggen met vingerafdruk, gezicht of schermvergrendeling is makkelijker in te stellen, en \"Aan mijn agenda toevoegen\" legt de stappen uit voor Google, Outlook en Thunderbird."
 
 msgid "News from the organizers"
 msgstr "Nieuws van de organisatoren"
@@ -6802,9 +6802,6 @@ msgstr "Dat is niet gelukt. Je kunt nog steeds inloggen met een link per e-mail.
 msgid "That didn't work. Please use the login link by email instead."
 msgstr "Dat is niet gelukt. Gebruik in plaats daarvan de inloglink per e-mail."
 
-msgid "You are not logged in yet. If you haven't set this up on this device, use the login link by email."
-msgstr "Je bent nog niet ingelogd. Heb je dit niet ingesteld op dit apparaat, gebruik dan de inloglink per e-mail."
-
 msgid "Nothing was set up. You can do this any time in your profile."
 msgstr "Er is niets ingesteld. Je kunt dit altijd nog doen in je profiel."
 
@@ -6923,3 +6920,51 @@ msgstr "Meer diensten tonen (%d)"
 
 msgid "My details"
 msgstr "Mijn gegevens"
+
+#: includes/admin/documentation.php
+msgid "The first time, they log in the usual way and choose \"Set up on this device\" in their profile."
+msgstr "De eerste keer loggen ze in zoals gewoonlijk en kiezen ze in hun profiel \"Instellen op dit apparaat\"."
+
+#: includes/admin/documentation.php
+msgid "The steps for Google, Outlook and Thunderbird are on the volunteer page under \"Add to my calendar\". The shifts are always a calendar of their own; they can't be added to an existing one."
+msgstr "De stappen voor Google, Outlook en Thunderbird staan op de vrijwilligerspagina onder \"Aan mijn agenda toevoegen\". De diensten zijn altijd een aparte agenda; ze kunnen niet aan een bestaande agenda worden toegevoegd."
+
+#: includes/calendar-feed.php
+msgid "How it works in different calendar apps"
+msgstr "Zo werkt het in verschillende agenda-apps"
+
+#: includes/calendar-feed.php
+msgid "Mac: the button opens the calendar app your Mac uses by default, which may be a different one than Apple Calendar."
+msgstr "Mac: de knop opent de agenda-app die op je Mac als standaard is ingesteld. Dat is niet per se Apple Agenda."
+
+#: includes/calendar-feed.php
+msgid "Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
+msgstr "Google: voeg hem één keer toe op een computer. Ontbreken je diensten op je telefoon, open dan het menu van de Google Agenda-app en vink de nieuwe agenda aan."
+
+#: includes/calendar-feed.php
+msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
+msgstr "Outlook: open Outlook in je browser, ga naar de agenda, kies \"Agenda toevoegen\", daarna \"Abonneren via web\", en plak het adres."
+
+#: includes/calendar-feed.php
+msgid "Thunderbird: create a new calendar \"On the Network\", paste the address, leave the username empty and tick \"This location doesn't require credentials\"."
+msgstr "Thunderbird: maak een nieuwe agenda \"Op het netwerk\", plak het adres, laat de gebruikersnaam leeg en vink \"Deze locatie vereist geen referenties\" aan."
+
+#: includes/calendar-feed.php
+msgid "Your shifts are always a calendar of their own. They can't be added to an existing one, such as a family calendar."
+msgstr "Je diensten zijn altijd een aparte agenda. Ze kunnen niet aan een bestaande agenda worden toegevoegd, zoals een gezinsagenda."
+
+#: includes/passkeys.php
+msgid "You are not logged in yet. First time on this device? Log in the usual way, then open \"Profile\" and choose \"Set up on this device\"."
+msgstr "Je bent nog niet ingelogd. Eerste keer op dit apparaat? Log in zoals gewoonlijk, open daarna \"Profiel\" en kies \"Instellen op dit apparaat\"."
+
+#: includes/passkeys.php
+msgid "First time? Log in the usual way, then set it up in your profile."
+msgstr "Eerste keer? Log in zoals gewoonlijk en stel het daarna in je profiel in."
+
+#: includes/password-login.php
+msgid "Forgot your password?"
+msgstr "Wachtwoord vergeten?"
+
+#: includes/password-login.php
+msgid "Set a new password"
+msgstr "Nieuw wachtwoord instellen"

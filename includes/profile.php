@@ -84,7 +84,7 @@ function eventadmin_profile_shortcode($atts = []): bool|string|null
                 <label><?php echo eventadmin_user_has_own_password($user->ID)
                         ? esc_html__('New password (leave empty to keep your current one)', 'eventadmin-volunteer-management')
                         : esc_html__('Password (optional)', 'eventadmin-volunteer-management'); ?>
-                    <input type="password" name="eventadmin_new_password" autocomplete="new-password"
+                    <input type="password" id="eventadmin-new-password" name="eventadmin_new_password" autocomplete="new-password"
                            minlength="<?php echo esc_attr(EVENTADMIN_MIN_PASSWORD_LENGTH); ?>">
                 </label>
                 <p class="eventadmin-field-hint"><?php esc_html_e('You can always log in with a link sent by email instead.', 'eventadmin-volunteer-management'); ?></p>

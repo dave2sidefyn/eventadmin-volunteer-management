@@ -4625,7 +4625,7 @@ msgstr ""
 msgid "New volunteer waiting for approval: %s"
 msgstr ""
 
-msgid "New: regular volunteers can log in with fingerprint, face or screen lock (Settings → General → \"Login without email\") and stay logged in for up to a year. \"My shifts\" starts with the next shift and can be added to their own calendar."
+msgid "Several shift lists on one page (for example one per department) now stay in sync. Login with fingerprint, face or screen lock is easier to set up, and \"Add to my calendar\" explains the steps for Google, Outlook and Thunderbird."
 msgstr ""
 
 msgid "News from the organizers"
@@ -4854,9 +4854,6 @@ msgstr ""
 msgid "That didn't work. Please use the login link by email instead."
 msgstr ""
 
-msgid "You are not logged in yet. If you haven't set this up on this device, use the login link by email."
-msgstr ""
-
 msgid "Nothing was set up. You can do this any time in your profile."
 msgstr ""
 
@@ -4974,4 +4971,52 @@ msgid "Show more shifts (%d)"
 msgstr ""
 
 msgid "My details"
+msgstr ""
+
+#: includes/admin/documentation.php
+msgid "The first time, they log in the usual way and choose \"Set up on this device\" in their profile."
+msgstr ""
+
+#: includes/admin/documentation.php
+msgid "The steps for Google, Outlook and Thunderbird are on the volunteer page under \"Add to my calendar\". The shifts are always a calendar of their own; they can't be added to an existing one."
+msgstr ""
+
+#: includes/calendar-feed.php
+msgid "How it works in different calendar apps"
+msgstr ""
+
+#: includes/calendar-feed.php
+msgid "Mac: the button opens the calendar app your Mac uses by default, which may be a different one than Apple Calendar."
+msgstr ""
+
+#: includes/calendar-feed.php
+msgid "Google: add it once on a computer. If your shifts are missing on your phone, open the menu of the Google Calendar app and tick the new calendar."
+msgstr ""
+
+#: includes/calendar-feed.php
+msgid "Outlook: open Outlook in your browser, go to the calendar, choose \"Add calendar\", then \"Subscribe from web\", and paste the address."
+msgstr ""
+
+#: includes/calendar-feed.php
+msgid "Thunderbird: create a new calendar \"On the Network\", paste the address, leave the username empty and tick \"This location doesn't require credentials\"."
+msgstr ""
+
+#: includes/calendar-feed.php
+msgid "Your shifts are always a calendar of their own. They can't be added to an existing one, such as a family calendar."
+msgstr ""
+
+#: includes/passkeys.php
+msgid "You are not logged in yet. First time on this device? Log in the usual way, then open \"Profile\" and choose \"Set up on this device\"."
+msgstr ""
+
+#: includes/passkeys.php
+msgid "First time? Log in the usual way, then set it up in your profile."
+msgstr ""
+
+#: includes/password-login.php
+msgid "Forgot your password?"
+msgstr ""
+
+#: includes/password-login.php
+msgid "Set a new password"
 msgstr ""

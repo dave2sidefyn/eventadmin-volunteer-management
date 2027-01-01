@@ -11,6 +11,7 @@ if ($argc === 1) {
 $scenario = $argv[1];
 define('ABSPATH', __DIR__);
 define('DAY_IN_SECONDS', 86400);
+define('EVENTADMIN_INVITE_LINK_LIFETIME', 7 * DAY_IN_SECONDS);
 define('EVENTADMIN_VERSION', 'test');
 $options = [];
 $actions = [];
